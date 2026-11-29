@@ -44,22 +44,32 @@
   .feat { background: rgba(30,26,20,0.7); border: 1px solid var(--line); border-radius: 14px; padding: 9px 6px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.25; color: rgba(255,255,255,0.85); }
   .feat svg { width: 20px; height: 20px; color: var(--gold); display: block; margin: 0 auto 5px; }
 
-  .slide .sample { width: 270px; }
-  .sample { display: flex; align-items: center; gap: 12px; width: 100%; border: 1px solid var(--line); background: rgba(30,26,20,0.7); color: #fff; border-radius: 14px; padding: 8px 12px 8px 8px; font: inherit; text-align: left; cursor: pointer; }
-  .sample .pp { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--gold); color: var(--dark); display: grid; place-items: center; }
-  .sample .pp svg { width: 16px; height: 16px; }
+  /* odtwarzacz próbki: leży na dole ekranu telefonu (jak panel audio w apce), szklany, z rozmytym tłem */
+  .phone { position: relative; }
+  .sample { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; color: #fff; text-align: left; padding: 12px 13px 10px; border-radius: 27px; background: rgba(20,17,13,0.74); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+  .sample button { border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .sample .s-head { display: flex; align-items: flex-start; gap: 8px; }
+  .sample .txt { flex: 1; min-width: 0; }
+  .sample b { display: block; font-size: 13.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sample small { display: block; color: var(--dim); font-size: 11px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sample .s-rate { flex: none; min-width: 38px; height: 22px; padding: 0 7px; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sample .s-rate.on { color: var(--gold); border-color: rgba(242,176,30,0.5); }
+  .sample .bar { display: block; position: relative; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.18); margin-top: 11px; touch-action: none; cursor: pointer; }
+  .sample .bar::after { content: ""; position: absolute; left: -6px; right: -6px; top: -12px; bottom: -12px; }
+  .sample .fill { display: block; position: relative; height: 100%; width: 0; border-radius: 2px; background: var(--gold); }
+  .sample .fill::after { content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(242,176,30,0.35); }
+  .sample .time { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .sample .s-ctl { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 2px; }
+  .sample .s-back, .sample .s-fwd { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: rgba(255,255,255,0.9); }
+  .sample .s-back svg, .sample .s-fwd svg { width: 26px; height: 26px; }
+  .sample .s-back:active, .sample .s-fwd:active { background: rgba(255,255,255,0.1); }
+  .sample .pp { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--gold); color: var(--dark); display: grid; place-items: center; box-shadow: 0 6px 16px rgba(242,176,30,0.35); transition: transform .12s; }
+  .sample .pp:active { transform: scale(0.93); }
+  .sample .pp svg { width: 20px; height: 20px; }
   .sample .i-pause, .sample.playing .i-play { display: none; }
   .sample.playing .i-pause { display: block; }
-  .sample b { display: block; font-size: 14px; }
-  .sample small { display: block; color: var(--dim); font-size: 12px; }
-  .sample .bar { display: block; position: relative; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.18); margin-top: 9px; touch-action: none; cursor: pointer; }
-  .sample .bar::after { content: ""; position: absolute; left: -6px; right: -6px; top: -12px; bottom: -12px; }
   .sample.unavail { opacity: .55; pointer-events: none; }
   .sample.unavail .bar, .sample.unavail .time { visibility: hidden; }
-  .sample .time { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); margin-top: 5px; font-variant-numeric: tabular-nums; }
-  .sample .fill { display: block; position: relative; height: 100%; width: 0; border-radius: 2px; background: var(--gold); }
-  .sample .fill::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(242,176,30,0.25); }
-  .sample .txt { flex: 1; min-width: 0; }
 
   .opts { display: grid; gap: 8px; margin-top: 4px; }
   .rdesc { margin-left: 0; }
@@ -192,10 +202,10 @@
   <div>
     <div class="carousel">
       <div class="slides" id="slides">
-        <div class="slide"><div class="phone"><img src="/www/img/apka-rynek.webp" fetchpriority="high" alt="" width="560" height="1192" decoding="async"></div><div class="sample" data-src="/audio/pl/3_1_Legenda_o_trebaczu.mp3" role="group">      <span class="pp"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>      <span class="txt"><b data-i18n="sampleT"></b><small data-i18n="sampleS"></small><span class="bar"><span class="fill"></span></span><span class="time"><span class="cur">0:00</span><span class="dur"></span></span></span>    </div></div>
-        <div class="slide"><div class="phone"><img data-src="/www/img/apka-punkt.webp" alt="" width="560" height="1192" decoding="async"></div><div class="sample" data-src="/audio/pl/10_1_Piwnice_tortury_i_kat.mp3" role="group">      <span class="pp"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>      <span class="txt"><b data-i18n="sample2T"></b><small data-i18n="sample2S"></small><span class="bar"><span class="fill"></span></span><span class="time"><span class="cur">0:00</span><span class="dur"></span></span></span>    </div></div>
-        <div class="slide"><div class="phone"><img data-src="/www/img/apka-cegielki.webp" alt="" width="560" height="1192" decoding="async"></div><div class="sample" data-src="/audio/pl/dodatkowe/Cegielki_Wawelskie.mp3" role="group">      <span class="pp"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>      <span class="txt"><b data-i18n="cegT"></b><small data-i18n="cegS"></small><span class="bar"><span class="fill"></span></span><span class="time"><span class="cur">0:00</span><span class="dur"></span></span></span>    </div></div>
-        <div class="slide"><div class="phone"><img data-src="/www/img/apka-lancuchy.webp" alt="" width="560" height="1192" decoding="async"></div><div class="sample" data-src="/audio/pl/dodatkowe/Lancuchy_na_rogu_ulic.mp3" role="group">      <span class="pp"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>      <span class="txt"><b data-i18n="lanT"></b><small data-i18n="lanS"></small><span class="bar"><span class="fill"></span></span><span class="time"><span class="cur">0:00</span><span class="dur"></span></span></span>    </div></div>
+        <div class="slide"><div class="phone"><img src="/www/img/apka-rynek.webp" fetchpriority="high" alt="" width="560" height="1192" decoding="async"><div class="sample" data-src="/audio/pl/3_1_Legenda_o_trebaczu.mp3" role="group"><div class="s-head"><span class="txt"><b data-i18n="sampleT"></b><small data-i18n="sampleS"></small></span><button type="button" class="s-rate" aria-label="Speed">1x</button></div><span class="bar"><span class="fill"></span></span><span class="time"><span class="cur">0:00</span><span class="dur">–:––</span></span><div class="s-ctl"><button type="button" class="s-back" aria-label="-10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M6.6 2.8v4h4"/><text x="12.6" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button type="button" class="s-fwd" aria-label="+10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M17.4 2.8v4h-4"/><text x="11.4" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button></div></div></div></div>
+        <div class="slide"><div class="phone"><img data-src="/www/img/apka-punkt.webp" alt="" width="560" height="1192" decoding="async"><div class="sample" data-src="/audio/pl/10_1_Piwnice_tortury_i_kat.mp3" role="group"><div class="s-head"><span class="txt"><b data-i18n="sample2T"></b><small data-i18n="sample2S"></small></span><button type="button" class="s-rate" aria-label="Speed">1x</button></div><span class="bar"><span class="fill"></span></span><span class="time"><span class="cur">0:00</span><span class="dur">–:––</span></span><div class="s-ctl"><button type="button" class="s-back" aria-label="-10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M6.6 2.8v4h4"/><text x="12.6" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button type="button" class="s-fwd" aria-label="+10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M17.4 2.8v4h-4"/><text x="11.4" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button></div></div></div></div>
+        <div class="slide"><div class="phone"><img data-src="/www/img/apka-cegielki.webp" alt="" width="560" height="1192" decoding="async"><div class="sample" data-src="/audio/pl/dodatkowe/Cegielki_Wawelskie.mp3" role="group"><div class="s-head"><span class="txt"><b data-i18n="cegT"></b><small data-i18n="cegS"></small></span><button type="button" class="s-rate" aria-label="Speed">1x</button></div><span class="bar"><span class="fill"></span></span><span class="time"><span class="cur">0:00</span><span class="dur">–:––</span></span><div class="s-ctl"><button type="button" class="s-back" aria-label="-10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M6.6 2.8v4h4"/><text x="12.6" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button type="button" class="s-fwd" aria-label="+10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M17.4 2.8v4h-4"/><text x="11.4" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button></div></div></div></div>
+        <div class="slide"><div class="phone"><img data-src="/www/img/apka-lancuchy.webp" alt="" width="560" height="1192" decoding="async"><div class="sample" data-src="/audio/pl/dodatkowe/Lancuchy_na_rogu_ulic.mp3" role="group"><div class="s-head"><span class="txt"><b data-i18n="lanT"></b><small data-i18n="lanS"></small></span><button type="button" class="s-rate" aria-label="Speed">1x</button></div><span class="bar"><span class="fill"></span></span><span class="time"><span class="cur">0:00</span><span class="dur">–:––</span></span><div class="s-ctl"><button type="button" class="s-back" aria-label="-10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M6.6 2.8v4h4"/><text x="12.6" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button type="button" class="s-fwd" aria-label="+10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M17.4 2.8v4h-4"/><text x="11.4" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button></div></div></div></div>
         <div class="slide"><div class="phone"><img data-src="/www/img/apka-nawigacja.webp" alt="" width="560" height="1192" decoding="async"></div></div>
         <div class="slide"><div class="phone"><img data-src="/www/img/apka-lista.webp" alt="" width="560" height="1192" decoding="async"></div></div>
         <div class="slide"><div class="phone"><img data-src="/www/img/apka-trasy.webp" alt="" width="560" height="1192" decoding="async"></div></div>
@@ -309,10 +319,10 @@
         t1a: 'Ciekawostki', t1b: 'ukryte na widoku', t1s: 'Mijasz je codziennie. Posłuchaj, skąd łańcuchy na rogach ulic.',
         t2a: 'Miejsca, które', t2b: 'mają swoją historię', t2s: 'Każda cegiełka na Wawelu ma swojego darczyńcę. Posłuchaj dlaczego.',
         s4a: 'Wybierasz trasę', s4b: 'albo zwiedzasz bez trasy', s4s: 'Stare Miasto, Kazimierz lub dowolne punkty z całego Krakowa.',
-        lanT: 'Łańcuchy na rogu ulic', lanS: 'Próbka · 0:32',
-        cegT: 'Cegiełki wawelskie', cegS: 'Próbka · 0:55',
+        lanT: 'Łańcuchy na rogu ulic', lanS: 'Próbka',
+        cegT: 'Cegiełki wawelskie', cegS: 'Próbka',
         f1: 'Mapa z GPS', f2: '60+ nagrań', f3: 'Trasy z linią',
-        sampleT: 'Legenda o Trębaczu', sampleS: 'Próbka · 1:23',
+        sampleT: 'Legenda o Trębaczu', sampleS: 'Próbka',
         oneT: '1 trasa', oneS: 'Dostęp na 7 dni · wybierz trasę', rOld: 'Stare Miasto', rGhetto: 'Podgórze – Getto',
         allT: 'Całe miasto', allS: 'Wszystkie trasy · dostęp na 7 dni', best: 'Okazja',
         email2Ph: 'Powtórz e-mail', warn: 'Sprawdź, czy adres jest poprawny. Na niego wyślemy hasło dostępu do aplikacji.',
@@ -325,7 +335,7 @@
         kF: 'Co dostajesz',
         kR: 'Trasy',
         sample2T: 'Wieża Ratuszowa: tortury i kat',
-        sample2S: 'Próbka · 1:29',
+        sample2S: 'Próbka',
         c1t: 'Mapa z GPS',
         c1p: 'Widzisz, gdzie jesteś i co ciekawego jest obok.',
         c2t: '60+ nagrań',
@@ -579,17 +589,27 @@
         if (au.getAttribute('src') === want) { au.currentTime = 0; return; }
         au.src = want; au.load();
         var d = sampleBtns[i].querySelector('.dur'), c = sampleBtns[i].querySelector('.cur'), f = sampleBtns[i].querySelector('.fill');
-        if (c) c.textContent = '0:00'; if (f) f.style.width = '0%'; if (d) d.textContent = '';
+        if (c) c.textContent = '0:00'; if (f) f.style.width = '0%'; if (d) d.textContent = '–:––';
       });
     };
     setTimeout(function () { window.sampleLang(lang); }, 0); // start strony: jeśli język to angielski, od razu podmieniamy nagrania na angielskie
-    document.querySelectorAll('.sample').forEach(function (btn) {
+    document.querySelectorAll('.slide:not([aria-hidden]) .sample').forEach(function (btn) {
       var au = new Audio(); au.preload = 'metadata'; au.src = btn.dataset.src; players.push(au); sampleBtns.push(btn);
       var fill = btn.querySelector('.fill'), bar = btn.querySelector('.bar'), cur = btn.querySelector('.cur'), dur = btn.querySelector('.dur'), dragging = false;
-      btn.addEventListener('click', function (e) {
-        if (e.target.closest('.bar')) return;
-        if (au.paused) { players.forEach(function (o) { if (o !== au) o.pause(); }); au.play(); } else au.pause();
+      var RATES = [1, 1.25, 1.5, 0.75], rateI = 0, rateBtn = btn.querySelector('.s-rate');
+      function toggle() { if (au.paused) { players.forEach(function (o) { if (o !== au) o.pause(); }); au.play(); } else au.pause(); }
+      function skip(d) { stopAuto(); if (!au.duration) return; au.currentTime = Math.max(0, Math.min(au.duration - 0.2, au.currentTime + d)); }
+      btn.querySelector('.pp').addEventListener('click', function () { stopAuto(); toggle(); });
+      btn.querySelector('.s-back').addEventListener('click', function () { skip(-10); });
+      btn.querySelector('.s-fwd').addEventListener('click', function () { skip(10); });
+      // prędkość: 1x → 1,25x → 1,5x → 0,75x → 1x
+      rateBtn.addEventListener('click', function () {
+        stopAuto(); rateI = (rateI + 1) % RATES.length; au.playbackRate = au.defaultPlaybackRate = RATES[rateI];
+        rateBtn.textContent = (lang === 'en' ? String(RATES[rateI]) : String(RATES[rateI]).replace('.', ',')) + 'x';
+        rateBtn.classList.toggle('on', rateI !== 0);
       });
+      // przy dotknięciu odtwarzacza karuzela nie przewija się palcem
+      btn.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
       au.addEventListener('play', function () { btn.classList.add('playing'); stopAuto(); });
       au.addEventListener('pause', function () { btn.classList.remove('playing'); });
       au.addEventListener('loadedmetadata', function () { dur.textContent = fmt(au.duration); });
@@ -599,6 +619,7 @@
         fill.style.width = au.duration ? (au.currentTime / au.duration * 100) + '%' : '0';
       });
       au.addEventListener('ended', function () { au.currentTime = 0; });
+      au.addEventListener('ratechange', function () { if (au.playbackRate !== RATES[rateI]) au.playbackRate = RATES[rateI]; }); // load() przy zmianie języka zeruje prędkość
       // suwak: stuknięcie albo przeciągnięcie palcem przewija nagranie
       function seek(e, commit) {
         if (!au.duration) return;
