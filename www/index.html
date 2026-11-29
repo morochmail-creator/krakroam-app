@@ -251,13 +251,14 @@
 
 <script>
   (function () {
-    // Te same języki co w aplikacji (TRANSLATIONS w /index.html): pl, ua, en, de, es.
+    // Te same języki co w aplikacji (TRANSLATIONS w app.html): pl, en, de.
     var FLAGS = {
       pl: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/></svg>',
       en: '<svg viewBox="0 0 60 40"><clipPath id="gbc"><rect width="60" height="40"/></clipPath><g clip-path="url(#gbc)"><rect width="60" height="40" fill="#012169"/><path d="M0,0 60,40M60,0 0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 60,40M60,0 0,40" stroke="#c8102e" stroke-width="3"/><path d="M30,0V40M0,20H60" stroke="#fff" stroke-width="12"/><path d="M30,0V40M0,20H60" stroke="#c8102e" stroke-width="7"/></g></svg>',
+      de: '<svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg>',
     };
-    var NAMES = { pl: 'Polski', en: 'English' };
-    var HTML_LANG = { pl: 'pl', en: 'en' };
+    var NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch' };
+    var HTML_LANG = { pl: 'pl', en: 'en', de: 'de' };
     var T = {
       pl: {
         title: 'KrakRoam – audioprzewodnik po Krakowie',
@@ -313,8 +314,35 @@
         a3: "I write all the texts myself and check the facts, because Kraków doesn't need made-up stories. The true ones are good enough.",
         a4: "Put on your headphones, pick a route or just start walking. The city will tell you the rest."
       },
+      de: {
+        title: 'KrakRoam – Audioguide für Krakau',
+        mHome: "Start", mFeat: "Hörprobe anhören", mGal: "Galerie", mPart: "Für Partner", mLang: "Sprache", mMenu: "Menü",
+        h1a: 'Krakau in deinen Kopfhörern.', h1b: 'Entdecke die Stadt in deinem Tempo.',
+        heroP: 'Ein Audioguide auf deinem Handy: Karte, GPS, fertige Routen und spannende Geschichten zu den Sehenswürdigkeiten. Ohne App-Installation.',
+        chooseLang: 'Wähle die Sprache des Guides', worksIn: 'Läuft im Browser deines Handys',
+        k1: "Kostenlos reinhören",
+        h2a: "So klingt KrakRoam",
+        what: "Eine Karte mit GPS, fertige Routen und über 60 kurze Aufnahmen über Sehenswürdigkeiten, Legenden und die dunklen Geschichten der Stadt. Ohne App-Installation, ohne Gruppe, in deinem eigenen Tempo.",
+        check: "Audioguide ansehen",
+        p1w: "Marienkirche",
+        p1t: "Die Legende vom Trompeter",
+        p2w: "Rathausturm",
+        p2t: "Folter und der Henker",
+        note: "",
+        h2b: 'Eine Stadt, die man hören sollte', g1: 'Altstadt', g2: 'Hauptmarkt', g3: 'Kościuszko-Hügel',
+        k4: 'Für Partner', h2d: 'Du hast ein Hotel, Hostel oder Reisebüro?',
+        partP: 'Stell unseren QR-Code bei dir auf und verdiene an jedem verkauften Zugang eine Provision.',
+        contact: 'Schreib uns', h2e: 'Bereit für einen Spaziergang?',
+        nav: "Über uns",
+        ak: "Über uns",
+        ah: "Wer hinter KrakRoam steckt",
+        a1: "Hallo! Ich heiße Roch, bin 24 Jahre alt, gebürtiger Krakauer und lizenzierter Stadtführer in Krakau. Geschichte war schon immer meine Leidenschaft, und diese Stadt ist dafür der beste Ort, den ich kenne. Hier bin ich aufgewachsen, hier habe ich studiert, und hier entdecke ich immer noch Neues.",
+        a2: "KrakRoam entstand aus einem einfachen Gedanken: Nicht jeder will in einer Gruppe hinter einem Regenschirm herlaufen. Manchmal willst du die Stadt auf deine Art entdecken, in deinem Tempo, und so viel erfahren, wie du gerade Lust hast. Deshalb hat jeder Punkt in der App mehrere kurze Aufnahmen. Hör dir eine an und geh weiter, oder bleib etwas länger.",
+        a3: "Alle Texte schreibe ich selbst und prüfe die Fakten, denn Krakau braucht keine erfundenen Geschichten. Die wahren sind gut genug.",
+        a4: "Setz die Kopfhörer auf, wähle eine Route oder lauf einfach los. Den Rest erzählt dir die Stadt."
+      },
     };
-    var ORDER = ['pl', 'en'];
+    var ORDER = ['pl', 'en', 'de'];
     var row = document.getElementById('langs-row');
     var hdr = document.getElementById('hdr-flag');
     ORDER.forEach(function (l) {
@@ -400,7 +428,7 @@
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     var saved = null;
     try { saved = localStorage.getItem('krakroam_site_lang'); } catch (e) {}
-    // język telefonu: bierzemy pierwszy z listy preferowanych języków, który obsługujemy (uk = ukraiński), inaczej angielski
+    // język telefonu: bierzemy pierwszy z listy preferowanych języków, który obsługujemy (pl, en, de), inaczej angielski
     var nav = 'en', prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
     for (var i = 0; i < prefs.length; i++) {
       var c = String(prefs[i]).slice(0, 2).toLowerCase();

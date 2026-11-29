@@ -50,7 +50,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 **JS** (nagłówki sekcji to komentarze `/* ===… NAZWA`)
 - ~2097 **HASŁO DOSTĘPU**: `ACCESS_PASSWORD`, `unlockApp`, `tryUnlock`, `lockApp` (localStorage `krakroam_unlocked`)
 - ~2140 **Dodaj do ekranu głównego**: `maybeShowA2HS`, `getMobilePlatform`
-- ~2184 **TŁUMACZENIA UI**: `TRANSLATIONS` {pl,en}, `t(key)`, `applyTranslations` (~2610), atrybuty `data-t`
+- ~2184 **TŁUMACZENIA UI**: `TRANSLATIONS` {pl,en,de}, `t(key)`, `applyTranslations` (~2610), atrybuty `data-t`
 - ~2456 **Tłumaczenia nazw zabytków/nagrań**: `PLACE_NAMES`, `TITLE_TR`, `trName`, `pointName`, `trackLabel`
 - ~2693 **DANE PUNKTÓW**: `ROUTE_KEYS` (stare-miasto, kazimierz, free-roam), `CURRENT_ROUTE`, `POINTS_STARE_MIASTO` (~2742), `ROUTE_LINE_STARE_MIASTO` (~3347), `POINTS_KAZIMIERZ` (~3350), `ROUTE_LINE_KAZIMIERZ` (~3884), `POINTS`/`ROUTE_LINE` (~3885/3900)
 - ~3903 **MAPA**: inicjalizacja Leaflet, kafelki `makeTileLayers`, `showTiles`, `KRAKOW_REGION`
@@ -74,5 +74,9 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 
 ## Dodawanie punktu / nagrania (skrót)
 1. MP3 do `audio/pl/` (i `audio/en/`), nazwa = pole `audio` w obiekcie punktu w `POINTS_…`.
-2. Tłumaczenie nazwy do `PLACE_NAMES` / `TITLE_TR`.
+2. Tłumaczenie nazwy (en + de) do `PLACE_NAMES` / `TITLE_TR`.
 3. Zdjęcie do `foto/` + miniatura `foto/mini/`, wpis w `PHOTO_FILES` i `PHOTO_INFO`.
+
+## Języki
+- Apka, strona www i /audio: **pl, en, de**. Każdy nowy tekst dopisz we wszystkich trzech (`TRANSLATIONS`, `T` w www/audio, `PLACE_NAMES`/`TITLE_TR`, `ROUTE_INTRO_CONTENT`, `PHOTO_INFO` cap/desc).
+- Nagrania są tylko pl i en. Po niemiecku apka i próbki na /audio grają **angielskie** nagrania (getter `audio` przy `EN_AUDIO`).

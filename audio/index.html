@@ -294,9 +294,10 @@
     var FLAGS = {
       pl: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/></svg>',
       en: '<svg viewBox="0 0 60 40"><clipPath id="gbc"><rect width="60" height="40"/></clipPath><g clip-path="url(#gbc)"><rect width="60" height="40" fill="#012169"/><path d="M0,0 60,40M60,0 0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 60,40M60,0 0,40" stroke="#c8102e" stroke-width="3"/><path d="M30,0V40M0,20H60" stroke="#fff" stroke-width="12"/><path d="M30,0V40M0,20H60" stroke="#c8102e" stroke-width="7"/></g></svg>',
+      de: '<svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg>',
     };
-    var NAMES = { pl: 'Polski', en: 'English' };
-    var HTML_LANG = { pl: 'pl', en: 'en' };
+    var NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch' };
+    var HTML_LANG = { pl: 'pl', en: 'en', de: 'de' };
     var T = {
       pl: {
         title: 'KrakRoam – kup audioprzewodnik', home: 'Strona główna',
@@ -390,8 +391,54 @@
         fine2: 'BLIK · card · Apple Pay · Google Pay',
         pickRoute: 'Choose a route', badEmail: 'Enter a valid email address', soon: 'Payments are coming very soon.'
       },
+      de: {
+        title: 'KrakRoam – Audioguide kaufen', home: 'Startseite',
+        h1a: 'Audioguide für Krakau', h1b: 'auf deinem Handy',
+        sub: 'Ohne App und ohne Gruppe. Du entdeckst die Stadt in deinem Tempo.',
+        s1a: 'Mehrere Geschichten', s1b: 'zu jeder Sehenswürdigkeit', s1s: 'Geschichte, Legenden und Kurioses in kurzen Aufnahmen.',
+        s2a: 'Führt dich', s2b: 'von Punkt zu Punkt', s2s: 'Eine blaue Linie zeigt dir den Weg zum nächsten Ort.',
+        s3a: 'Alle Orte', s3b: 'auf einer Liste', s3s: 'Du siehst, was du schon besucht hast, und suchst nach Namen.',
+        t1a: 'Kleine Kuriositäten', t1b: 'direkt vor deinen Augen', t1s: 'Du gehst jeden Tag an ihnen vorbei. Hör, woher die Ketten an den Straßenecken kommen.',
+        t2a: 'Orte, die', t2b: 'ihre eigene Geschichte haben', t2s: 'Jeder Ziegel auf dem Wawel hat seinen Spender. Hör, warum.',
+        s4a: 'Wähle eine Route', s4b: 'oder erkunde frei', s4s: 'Altstadt, Kazimierz oder beliebige Punkte aus ganz Krakau.',
+        lanT: 'Ketten an den Straßenecken', lanS: 'Hörprobe auf Englisch',
+        cegT: 'Die Wawel-Ziegel', cegS: 'Hörprobe auf Englisch',
+        f1: 'Karte mit GPS', f2: '60+ Aufnahmen', f3: 'Routen mit Linie',
+        sampleT: 'Die Legende vom Trompeter', sampleS: 'Hörprobe auf Englisch',
+        oneT: '1 Route', oneS: '7 Tage Zugang · Route wählen', rOld: 'Altstadt', rGhetto: 'Podgórze – Ghetto',
+        allT: 'Ganze Stadt', allS: 'Alle Routen · 7 Tage Zugang', best: 'Angebot',
+        email2Ph: 'E-Mail wiederholen', warn: 'Prüfe, ob die Adresse stimmt. Dorthin schicken wir dein Passwort für die App.',
+        allD: 'Alle 3 Routen: Altstadt, Kazimierz und das Ghetto. Über 60 Aufnahmen, eine Karte mit GPS und eine Linie, die dich von Punkt zu Punkt führt.',
+        rdOld: 'Einer der ersten Orte auf der UNESCO-Welterbeliste, eingetragen 1978. Ein mittelalterlicher Hauptmarkt, das Trompetensignal vom Turm der Marienkirche und Legenden, die hier seit Jahrhunderten lebendig sind.',
+        rdKaz: 'Eine Stadt zweier Kulturen, in der jahrhundertelang Juden und Christen Seite an Seite lebten. Alte Synagogen, stimmungsvolle Gassen und Abende auf dem Plac Nowy.',
+        rdGhetto: 'Der Stadtteil Podgórze auf der anderen Seite der Weichsel und das Ghetto aus der Kriegszeit. Bewegende Geschichten von Menschen, der Platz der Ghettohelden und Schindlers Fabrik.',
+        mismatch: 'Die E-Mail-Adressen stimmen nicht überein',
+        kS: 'Hörprobe anhören',
+        kF: 'Was du bekommst',
+        kR: 'Routen',
+        sample2T: 'Rathausturm: Folter und der Henker',
+        sample2S: 'Hörprobe auf Englisch',
+        c1t: 'Karte mit GPS',
+        c1p: 'Du siehst, wo du bist und was es in der Nähe Spannendes gibt.',
+        c2t: '60+ Aufnahmen',
+        c2p: 'Kurze Geschichten, Legenden und Kurioses zu den Sehenswürdigkeiten.',
+        c3t: 'Free Roaming',
+        c3p: 'Geh, wohin du willst. Kaffeepause? Einfach anhalten und weitermachen, wann du willst.',
+        c4t: 'Offline-Modus',
+        c4p: 'Lade die Route aufs Handy und erkunde die Stadt ohne Internet.',
+        days7: '7 Tage Zugang',
+        buyNow: 'Zugang kaufen', fromPrice: '· ab 29 zł',
+        offerT: 'Bereit für einen Spaziergang?',
+        offerP: 'Die ganze Stadt für 39 zł (statt 49 zł) oder eine Route für 29 zł. 7 Tage Zugang, Link und Passwort sofort per E-Mail.',
+        rec60: '60+ Aufnahmen',
+        buy: 'Kaufen',
+        chooseT: 'Wähle deinen Zugang',
+        emailPh: 'Deine E-Mail', pay: 'Bezahlen', fine1: 'Link und Passwort kommen sofort per E-Mail.',
+        fine2: 'BLIK · Karte · Apple Pay · Google Pay',
+        pickRoute: 'Wähle eine Route', badEmail: 'Gib eine gültige E-Mail-Adresse ein', soon: 'Die Zahlung ist bald möglich.'
+      },
     };
-    var ORDER = ['pl', 'en'], PRICE = { one: 29, all: 39 }, OLD_PRICE = { all: 49 };
+    var ORDER = ['pl', 'en', 'de'], PRICE = { one: 29, all: 39 }, OLD_PRICE = { all: 49 };
     var lang = 'en', opt = 'all', route = null;
     var flag = document.getElementById('flag'), langs = document.getElementById('langs'), pay = document.getElementById('pay');
 
@@ -519,14 +566,14 @@
 
     var players = [], sampleBtns = [];
     function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
-    // próbki: po angielsku grają angielskie nagrania (audio/en/), po polsku polskie (audio/pl/)
+    // próbki: po polsku grają polskie nagrania (audio/pl/), po angielsku i niemiecku angielskie (audio/en/) — niemieckich nagrań jeszcze nie ma
     window.sampleLang = function (l) {
       players.forEach(function (au, i) {
         au.pause(); // zmiana języka zawsze zatrzymuje nagranie
         sampleBtns[i].classList.remove('playing'); // load() może połknąć zdarzenie 'pause', więc guzik zerujemy sami
-        var pl = sampleBtns[i].dataset.src, want = l === 'en' ? pl.replace('/audio/pl/', '/audio/en/') : pl;
+        var pl = sampleBtns[i].dataset.src, want = l !== 'pl' ? pl.replace('/audio/pl/', '/audio/en/') : pl;
         if (sampleBtns[i].dataset.noen) { // te nagrania nie mają jeszcze angielskiej wersji — po angielsku nie gramy polskiego
-          var off = l === 'en'; sampleBtns[i].classList.toggle('unavail', off);
+          var off = l !== 'pl'; sampleBtns[i].classList.toggle('unavail', off);
           if (off) { au.pause(); return; }
         }
         if (au.getAttribute('src') === want) { au.currentTime = 0; return; }
