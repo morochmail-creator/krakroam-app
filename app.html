@@ -2321,7 +2321,7 @@ const TRANSLATIONS = {
     soonText: "Nad tą trasą właśnie pracujemy.\nWkrótce znajdziesz tu opis, zdjęcia, mapę i nagrania. Zajrzyj niedługo!",
     gpsUnsupported: "Twoja przeglądarka nie obsługuje lokalizacji GPS.",
     playLabel: "Odtwórz", playPauseLabel: "Odtwórz/Pauza", stopLabel: "Stop",
-    prevTrackLabel: "Poprzednie nagranie", nextTrackLabel: "Następne nagranie",
+    prevTrackLabel: "Poprzednie nagranie", nextTrackLabel: "Następne nagranie", prevRouteLabel: "Poprzednia trasa", nextRouteLabel: "Następna trasa",
     back10Label: "Cofnij o 10 sekund", volumeLabel: "Głośność", speedLabel: "Prędkość odtwarzania",
     photoLabel: "Zdjęcie", creditsRow: "Źródła zdjęć i muzyki", creditsTitle: "Źródła zdjęć i muzyki", creditsSub: "Zdjęcia pochodzą z Wikimedia Commons. Pod każdym linkiem znajdziesz autora i licencję.", musicCredits: "Muzyka w tle", expandNavLabel: "Rozwiń nawigację"
   },
@@ -2447,7 +2447,7 @@ const TRANSLATIONS = {
     soonText: "We are working on this route right now.\nSoon you will find a description, photos, a map and recordings here. Check back soon!",
     gpsUnsupported: "Your browser doesn't support GPS location.",
     playLabel: "Play", playPauseLabel: "Play/Pause", stopLabel: "Stop",
-    prevTrackLabel: "Previous recording", nextTrackLabel: "Next recording",
+    prevTrackLabel: "Previous recording", nextTrackLabel: "Next recording", prevRouteLabel: "Previous route", nextRouteLabel: "Next route",
     back10Label: "Back 10 seconds", volumeLabel: "Volume", speedLabel: "Playback speed",
     photoLabel: "Photo", creditsRow: "Photo & music credits", creditsTitle: "Photo & music credits", creditsSub: "Photos come from Wikimedia Commons. Each link shows the author and licence.", musicCredits: "Background music", expandNavLabel: "Expand navigation"
   },
@@ -2592,7 +2592,17 @@ const TITLE_TR = {
   "Zaczarowane gołębie":          { en: "The Enchanted Pigeons" },
   "Św. Jan z Kęt":                { en: "St. John of Kanty" },
   "Wnętrze Kolegiaty":            { en: "Inside the Collegiate Church" },
-  "Wnętrze kościoła":             { en: "Inside the Church" }
+  "Wnętrze kościoła":             { en: "Inside the Church" },
+  "Polichromia Wyspiańskiego":    { en: "Wyspiański's Wall Paintings" },
+  "Witraże Wyspiańskiego":        { en: "Wyspiański's Stained Glass" },
+  "Arcybractwo Męki Pańskiej":    { en: "The Archconfraternity of the Passion" },
+  "Pałac Biskupi":                { en: "The Bishop's Palace" },
+  "Muzeum Archeologiczne":        { en: "The Archaeological Museum" },
+  "Drewniany dyliżans":           { en: "The Wooden Stagecoach" },
+  "Legenda o Twardowskim":        { en: "The Legend of Twardowski" },
+  "Historia kościoła":            { en: "History of the Church" },
+  "Wnętrze":                      { en: "The Interior" },
+  "Pierwszy polski kabaret":      { en: "The First Polish Cabaret" }
 };
 
 // polska nazwa → nazwa w aktualnym języku
@@ -2614,6 +2624,7 @@ function trackLabel(track) {
 }
 
 function applyTranslations() {
+  document.documentElement.lang = currentLang;
   if (typeof fillRouteCardStats === 'function' && typeof ROUTE_LINE !== 'undefined') try { fillRouteCardStats(); } catch (_) {}
   document.getElementById('pw-sub').textContent = t('pwSub');
   document.getElementById('pw-submit').textContent = t('pwSubmit');
@@ -2672,7 +2683,7 @@ function applyTranslations() {
     'peek-play-btn': 'playPauseLabel', 'peek-back-btn': 'back10Label', 'peek-next-btn': 'nextTrackLabel',
     'sheet-photo-btn': 'photoLabel', 'vol-btn': 'volumeLabel', 'volume': 'volumeLabel', 'speed-toggle': 'speedLabel',
     'prev-btn': 'prevTrackLabel', 'back-btn': 'back10Label', 'play-btn': 'playLabel', 'stop-btn': 'stopLabel',
-    'next-track-btn': 'nextTrackLabel'
+    'next-track-btn': 'nextTrackLabel', 'rc-prev': 'prevRouteLabel', 'rc-next': 'nextRouteLabel'
   };
   Object.keys(ARIA).forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('aria-label', t(ARIA[id])); });
   if (typeof updateSpeedUI === 'function') updateSpeedUI();
@@ -6565,7 +6576,7 @@ document.getElementById('settings-credits-row').addEventListener('click', () => 
     html += '<div class="credit-item">' + esc(name) + '<br><a href="' + esc(info.src) + '" target="_blank" rel="noopener">' +
       esc(decodeURIComponent(info.src.replace('https://commons.wikimedia.org/wiki/File:', ''))) + '</a></div>';
   })));
-  html += '<div class="credit-item"><b>' + esc(t('musicCredits')) + '</b><br>' + MUSIC_TRACKS.map(m => esc(m.title)).join('<br>') + '</div>';
+  html += '<div class="credit-item"><b>' + esc(t('musicCredits')) + '</b><br>' + MUSIC_TRACKS.map(m => esc(currentLang === 'en' && m.titleEn ? m.titleEn : m.title)).join('<br>') + '</div>';
   document.getElementById('perm-title').textContent = t('creditsTitle');
   document.getElementById('perm-sub').textContent = t('creditsSub');
   document.getElementById('perm-body').innerHTML = html;
@@ -7570,15 +7581,15 @@ function wakeAudioCtx() { if (audioCtx && audioCtx.state !== 'running') { try { 
 
 /* ---------- Muzyka w tle: losowa kolejność (bez powtórki, aż zagrają wszystkie), cicho pod lektorem ---------- */
 const MUSIC_TRACKS = [
-  { f: 'vivaldi-wiosna', title: 'Antonio Vivaldi – Wiosna (Cztery pory roku)' },
-  { f: 'vivaldi-wiosna-largo', title: 'Antonio Vivaldi – Wiosna, II. Largo (Cztery pory roku)' },
-  { f: 'vivaldi-zima-largo', title: 'Antonio Vivaldi – Zima, Largo (Cztery pory roku)' },
+  { f: 'vivaldi-wiosna', title: 'Antonio Vivaldi – Wiosna (Cztery pory roku)', titleEn: 'Antonio Vivaldi – Spring (The Four Seasons)' },
+  { f: 'vivaldi-wiosna-largo', title: 'Antonio Vivaldi – Wiosna, II. Largo (Cztery pory roku)', titleEn: 'Antonio Vivaldi – Spring, II. Largo (The Four Seasons)' },
+  { f: 'vivaldi-zima-largo', title: 'Antonio Vivaldi – Zima, Largo (Cztery pory roku)', titleEn: 'Antonio Vivaldi – Winter, Largo (The Four Seasons)' },
   { f: 'mozart-eine-kleine-nachtmusik', title: 'W. A. Mozart – Eine kleine Nachtmusik' },
-  { f: 'mozart-marsz-turecki', title: 'W. A. Mozart – Marsz turecki' },
-  { f: 'czajkowski-czerwiec', title: 'P. Czajkowski – Pory roku, Czerwiec (wersja na skrzypce)' },
-  { f: 'chopin-nokturn-es', title: 'Fryderyk Chopin – Nokturn Es-dur op. 9 nr 2' },
-  { f: 'handel-krolowa-saby', title: 'G. F. Händel – Przybycie Królowej Saby (Academy of Ancient Music)' },
-  { f: 'brahms-taniec-wegierski-5', title: 'Johannes Brahms – Taniec węgierski nr 5 (Maxim Vengerov)' }
+  { f: 'mozart-marsz-turecki', title: 'W. A. Mozart – Marsz turecki', titleEn: 'W. A. Mozart – Turkish March' },
+  { f: 'czajkowski-czerwiec', title: 'P. Czajkowski – Pory roku, Czerwiec (wersja na skrzypce)', titleEn: 'P. Tchaikovsky – The Seasons, June (violin version)' },
+  { f: 'chopin-nokturn-es', title: 'Fryderyk Chopin – Nokturn Es-dur op. 9 nr 2', titleEn: 'Frédéric Chopin – Nocturne in E-flat major, Op. 9 No. 2' },
+  { f: 'handel-krolowa-saby', title: 'G. F. Händel – Przybycie Królowej Saby (Academy of Ancient Music)', titleEn: 'G. F. Handel – The Arrival of the Queen of Sheba (Academy of Ancient Music)' },
+  { f: 'brahms-taniec-wegierski-5', title: 'Johannes Brahms – Taniec węgierski nr 5 (Maxim Vengerov)', titleEn: 'Johannes Brahms – Hungarian Dance No. 5 (Maxim Vengerov)' }
 ];
 var musicOn = true; // var — applyTranslations() woła updateMusicUI() wcześniej w kodzie
 try { musicOn = localStorage.getItem('krakroam_music') !== '0'; } catch (_) {}
