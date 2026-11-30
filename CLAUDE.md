@@ -15,7 +15,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 | Ścieżka | Co to |
 |---|---|
 | `app.html` | Cała apka (HTML+CSS+JS w jednym pliku) → app.krakroam.pl |
-| `www/index.html` (+`www/img/`) | Strona-wizytówka → krakroam.pl / www.krakroam.pl |
+| `www/index.html` (+`www/img/`) | Strona główna firmy → krakroam.pl. Karty usług per język w JS `SERVICES` {pl,en,de} (każdy język ma inną ofertę), galeria `GALLERY` (zdjęcia z `foto/` + link do źródła Wikimedia), teksty `T` |
 | `audio/index.html` | Strona sprzedaży („kup audioprzewodnik”) → `/audio` (`/kup` = 404) |
 | `audio/pl/`, `audio/en/`, `audio/de/` (+`dodatkowe/`) | Nagrania MP3 (mono, 64 kbps). Nazwa = pole `audio` w POINTS (de: lista `DE_AUDIO`) |
 | `foto/<nazwa mp3>.webp`, `foto/mini/` | Zdjęcia do nagrań (max 800 px, WebP) i miniatury; `trasa-*.jpg` = zdjęcia tras |

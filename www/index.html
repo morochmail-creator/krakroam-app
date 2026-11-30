@@ -2,34 +2,48 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KrakRoam – audioprzewodnik po Krakowie</title>
-<meta name="description" content="KrakRoam – audioprzewodnik po Krakowie w telefonie. Mapa, GPS, trasy i nagrania o zabytkach.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KrakRoam – zwiedzanie Krakowa z lokalnym przewodnikiem</title>
+<meta name="description" content="KrakRoam – audioprzewodnik po Krakowie i prywatne wycieczki z licencjonowanym przewodnikiem. Kraków opowiedziany przez krakowianina.">
 <meta name="theme-color" content="#14110d">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
-<meta property="og:title" content="KrakRoam – audioprzewodnik po Krakowie">
-<meta property="og:description" content="Zwiedzaj Kraków z mapą, GPS i nagraniami o zabytkach.">
-<meta property="og:image" content="/icon-512.png">
+<meta property="og:title" content="KrakRoam – Kraków opowiedziany przez krakowianina">
+<meta property="og:description" content="Audioprzewodnik w telefonie i wycieczki z licencjonowanym przewodnikiem po Krakowie.">
+<meta property="og:image" content="/www/img/wawel.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="/www/img/wawel-m.jpg" media="(max-width: 720px)">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --dark: #14110d; --dark-2: #1f1a14; --paper: #fafaf8; --paper-2: #f1efe9;
-    --ink: #1b1a17; --ink-dim: #716b60; --line: #e4e0d6;
-    --gold: #f2b01e; --gold-deep: #a9802f; --gold-tint: #f3e6c8;
+    --dark: #14110d; --dark-2: #1f1a14; --paper: #fbfaf7; --paper-2: #f2efe8;
+    --ink: #1b1a17; --ink-dim: #6f685c; --line: #e6e1d6;
+    --gold: #f2b01e; --gold-deep: #9c7426; --gold-tint: #f6ecd3;
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --r: 22px;
   }
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-  header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .2s, box-shadow .2s; }
-  header.solid, header.open { background: rgba(20,17,13,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
-  .burger { width: 46px; height: 46px; border: 0; border-radius: 14px; background: var(--gold); cursor: pointer; display: grid; place-items: center; padding: 0; box-shadow: 0 6px 18px rgba(242,176,30,0.35); }
+  /* ---------- NAGŁÓWEK ---------- */
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .2s, box-shadow .2s; padding-top: env(safe-area-inset-top); }
+  header.solid, header.open, header.langs { background: rgba(20,17,13,0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+  header > .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .hdr-right { display: flex; align-items: center; gap: 10px; }
+  .hdr-links { display: flex; gap: 26px; margin-right: 14px; }
+  .hdr-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .hdr-links a:hover { color: var(--gold); }
+  .hdr-flag { border: 0; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; font-size: 14px; background: rgba(255,255,255,0.12); padding: 6px 12px 6px 6px; border-radius: 999px; }
+  .hdr-flag svg { width: 26px; height: 17px; border-radius: 3px; }
+  .burger { width: 46px; height: 46px; border: 0; border-radius: 14px; background: var(--gold); cursor: pointer; display: none; place-items: center; padding: 0; }
   .burger span { display: block; width: 22px; height: 2.5px; background: var(--dark); border-radius: 2px; position: relative; transition: background .2s; }
   .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 22px; height: 2.5px; background: var(--dark); border-radius: 2px; transition: transform .2s, top .2s; }
   .burger span::before { top: -7px; } .burger span::after { top: 7px; }
@@ -39,114 +53,156 @@
   .menu { display: none; border-top: 1px solid rgba(255,255,255,0.08); }
   header.open .menu { display: block; }
   .menu ul { list-style: none; padding: 10px 0 22px; margin: 0; display: grid; gap: 2px; }
-  .menu a { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-size: 20px; font-weight: 700; padding: 12px 4px; border-radius: 12px; }
+  .menu a { display: flex; align-items: center; color: #fff; text-decoration: none; font-size: 20px; font-weight: 700; padding: 12px 4px; border-radius: 12px; }
   .menu a:hover { color: var(--gold); }
-  .menu a.hl { color: var(--gold); }
   .menu .mcta { max-width: 360px; margin-top: 10px; justify-content: center; background: var(--gold); color: var(--dark); border-radius: 999px; font-size: 18px; }
-  .menu .mcta:hover { color: var(--dark); }
-  main [id] { scroll-margin-top: 84px; }
-  header > .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: -0.01em; }
-  .brand img { width: 36px; height: 36px; border-radius: 9px; }
-
-  .hero { background: linear-gradient(180deg, rgba(20,17,13,0.82) 0%, rgba(20,17,13,0.62) 45%, rgba(20,17,13,0.92) 100%), url('/www/img/wawel.jpg') center/cover no-repeat, var(--dark); color: #fff; text-align: center; padding: 100px 0 56px; overflow: hidden; }
-  .hero h1 { font-size: clamp(30px, 6vw, 54px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; max-width: 760px; margin: 0 auto; }
-  .hero .logo { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 12px 36px rgba(242,176,30,0.18); margin-bottom: 18px; }
-  .hero h1 em { font-style: normal; color: var(--gold); }
-  .hero p { color: rgba(255,255,255,0.72); font-size: clamp(16px, 2.2vw, 19px); max-width: 560px; margin: 18px auto 0; }
-  .cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; background: var(--gold); color: var(--dark); text-decoration: none; font-weight: 800; font-size: 18px; padding: 18px 30px; border-radius: 999px; box-shadow: 0 10px 30px rgba(242,176,30,0.35); transition: transform .15s, box-shadow .15s; }
-  .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(242,176,30,0.45); }
-  .cta svg { width: 24px; height: 24px; }
-  .cta .ver { font-size: 12px; font-weight: 700; background: var(--dark); color: var(--gold); border-radius: 999px; padding: 4px 8px; }
-  .hero .cta { margin-top: 24px; }
-  .hero small { display: block; margin-top: 14px; color: rgba(255,255,255,0.5); font-size: 13px; }
-
   .lang-pop { display: none; border-top: 1px solid rgba(255,255,255,0.08); padding: 14px 0 18px; }
   header.langs .lang-pop { display: block; }
-  header.langs { background: rgba(20,17,13,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
   .langs-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .lang-btn { display: inline-flex; align-items: center; gap: 9px; border: 2px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #fff; font: 600 15px/1 'Inter', -apple-system, sans-serif; padding: 9px 15px 9px 9px; border-radius: 999px; cursor: pointer; transition: background .15s, border-color .15s; }
-  .lang-btn:hover { background: rgba(255,255,255,0.16); }
+  .lang-btn { display: inline-flex; align-items: center; gap: 9px; border: 2px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #fff; font: 600 15px/1 'Inter', -apple-system, sans-serif; padding: 9px 15px 9px 9px; border-radius: 999px; cursor: pointer; }
   .lang-btn.on { border-color: var(--gold); background: rgba(242,176,30,0.18); }
-  .lang-btn svg { width: 30px; height: 20px; border-radius: 4px; flex: none; box-shadow: 0 0 0 1px rgba(0,0,0,0.25); }
-  .hdr-flag { border: 0; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; background: rgba(255,255,255,0.1); padding: 6px 12px 6px 6px; border-radius: 999px; }
-  .hdr-flag svg { width: 26px; height: 17px; border-radius: 3px; }
-  .hdr-right { display: flex; align-items: center; gap: 14px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (max-width: 520px) { .hdr-link { display: none; } }
-  .hdr-link { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; opacity: .9; }
-  .hdr-link:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-  html { scroll-behavior: smooth; }
-  #o-nas { scroll-margin-top: 24px; }
-  .about { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; margin-top: 8px; }
-  .about-badge { background: var(--dark); border-radius: 24px; padding: 28px; display: grid; place-items: center; }
-  .about-badge img { width: 100%; max-width: 160px; border-radius: 20px; }
-  .about-text p { color: var(--ink); font-size: 17px; margin-top: 16px; max-width: 640px; }
-  .about-text p.last { font-weight: 700; color: var(--gold-deep); }
-  @media (max-width: 720px) { .about { grid-template-columns: 1fr; gap: 20px; } .about-badge { display: none; } }
-  section { padding: 80px 0; }
-  .kicker { color: var(--gold-deep); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
-  h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.02em; line-height: 1.15; margin-top: 8px; font-weight: 800; }
-  .lead { color: var(--ink-dim); margin-top: 12px; max-width: 600px; font-size: 17px; }
+  .lang-btn svg { width: 30px; height: 20px; border-radius: 4px; flex: none; }
+  @media (max-width: 860px) { .hdr-links { display: none; } .burger { display: grid; } }
 
-  .samples-how { margin: 18px auto 0; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 14px 16px; font-size: 15px; max-width: 640px; text-align: left; color: rgba(255,255,255,0.85); }
-  .samples-how b { display: block; margin-bottom: 4px; color: var(--gold); }
-  .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 16px auto 0; max-width: 760px; text-align: left; }
-  .sample { background: rgba(20,17,13,0.72); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; border-radius: 22px; padding: 18px; display: grid; gap: 12px; }
-  .sample .where { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-  .sample h3 { font-size: 18px; font-weight: 800; margin-top: 2px; }
-  .hero .sample p { color: rgba(255,255,255,0.7); font-size: 15px; margin: 4px 0 0; max-width: none; }
-  .player { display: flex; align-items: center; gap: 14px; }
-  .play { width: 56px; height: 56px; flex: none; border: 0; border-radius: 50%; background: var(--gold); color: var(--dark); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 22px rgba(242,176,30,0.35); }
-  .play svg { width: 24px; height: 24px; }
-  .play .i-pause, .playing .play .i-play { display: none; }
-  .playing .play .i-pause { display: block; }
-  .bar { flex: 1; min-width: 0; }
-  .track { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.18); position: relative; cursor: pointer; touch-action: none; }
-  .track::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
-  .fill { height: 100%; width: 0; border-radius: 3px; background: var(--gold); position: relative; }
-  .fill::after { content: ""; position: absolute; right: -8px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(242,176,30,0.25); }
-  .time { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 8px; font-variant-numeric: tabular-nums; }
-  .samples-note:empty { display: none; }
-  .samples-note { color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 12px; }
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: 92vh; min-height: 92svh; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: linear-gradient(180deg, rgba(20,17,13,0.55) 0%, rgba(20,17,13,0.35) 35%, rgba(20,17,13,0.92) 100%), url('/www/img/wawel.jpg') center/cover no-repeat, var(--dark); padding: 120px 0 0; }
+  .hero-in { padding-bottom: 40px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); background: rgba(20,17,13,0.55); border: 1px solid rgba(242,176,30,0.4); padding: 7px 14px; border-radius: 999px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 8vw, 76px); line-height: 1.04; letter-spacing: -0.01em; max-width: 820px; margin-top: 18px; text-shadow: 0 2px 30px rgba(0,0,0,0.35); }
+  .hero h1 em { color: var(--gold); }
+  .hero p { color: rgba(255,255,255,0.82); font-size: clamp(16px, 2.2vw, 20px); max-width: 600px; margin-top: 18px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 17px; padding: 16px 26px; border-radius: 999px; transition: transform .15s, box-shadow .15s, background .15s; border: 2px solid transparent; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-gold { background: var(--gold); color: var(--dark); box-shadow: 0 10px 30px rgba(242,176,30,0.35); }
+  .btn-gold:hover { transform: translateY(-2px); }
+  .btn-ghost { border-color: rgba(255,255,255,0.5); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+  .trust { border-top: 1px solid rgba(255,255,255,0.14); background: rgba(20,17,13,0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .trust ul { list-style: none; padding: 18px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .trust li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.3; }
+  .trust li b { display: block; color: #fff; font-size: 15px; }
+  .trust .ic { width: 40px; height: 40px; flex: none; border-radius: 12px; background: rgba(242,176,30,0.16); color: var(--gold); display: grid; place-items: center; }
+  .trust .ic svg { width: 20px; height: 20px; }
+  @media (max-width: 720px) {
+    .hero { background-image: linear-gradient(180deg, rgba(20,17,13,0.55) 0%, rgba(20,17,13,0.35) 30%, rgba(20,17,13,0.94) 100%), url('/www/img/wawel-m.jpg'); }
+    .btns .btn { flex: 1 1 100%; }
+    .trust ul { grid-template-columns: 1fr; gap: 12px; }
+  }
 
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 12px; margin-top: 40px; }
+  /* ---------- SEKCJE ---------- */
+  section { padding: 88px 0; }
+  main [id] { scroll-margin-top: 76px; }
+  .kicker { color: var(--gold-deep); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+  h2 { font-family: var(--serif); font-size: clamp(30px, 5vw, 46px); letter-spacing: -0.01em; line-height: 1.1; margin-top: 10px; font-weight: 700; }
+  .lead { color: var(--ink-dim); margin-top: 14px; max-width: 620px; font-size: 17px; }
+  .sec-head { margin-bottom: 40px; }
+  @media (max-width: 720px) { section { padding: 64px 0; } .sec-head { margin-bottom: 28px; } .wrap { padding: 0 16px; } }
+
+  /* ---------- KARTY USŁUG ---------- */
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .svc { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: transform .2s, box-shadow .2s; }
+  a.svc:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20,17,13,0.12); }
+  .svc-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--dark-2); }
+  .svc-media > img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  a.svc:hover .svc-media > img { transform: scale(1.04); }
+  .svc-media.night > img { filter: brightness(0.55) saturate(1.2) hue-rotate(-12deg); }
+  .svc-media.night::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,30,90,0.35), rgba(20,17,13,0.2)); }
+  .svc-media .phone { position: absolute; right: 7%; bottom: -18%; width: 31%; border-radius: 18px; border: 5px solid #111; box-shadow: 0 16px 40px rgba(0,0,0,0.5); transform: rotate(6deg); z-index: 1; }
+  .tag { position: absolute; top: 14px; left: 14px; z-index: 2; background: rgba(20,17,13,0.78); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .tag.gold { background: var(--gold); color: var(--dark); }
+  .svc-body { padding: 22px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .svc h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+  .svc p { color: var(--ink-dim); font-size: 15.5px; margin-top: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--paper-2); color: var(--ink); font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 999px; }
+  .chip svg { width: 15px; height: 15px; color: var(--gold-deep); }
+  .svc-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 20px; }
+  .price { font-size: 15px; color: var(--ink-dim); line-height: 1.2; }
+  .price b { display: block; font-size: 24px; color: var(--ink); font-weight: 800; letter-spacing: -0.02em; }
+  .go { display: inline-flex; align-items: center; gap: 8px; background: var(--dark); color: #fff; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 999px; white-space: nowrap; }
+  .go svg { width: 16px; height: 16px; }
+  a.svc:hover .go { background: var(--gold); color: var(--dark); }
+  /* pierwsza karta (audioprzewodnik) szeroka na komputerze */
+  .svc.feat { grid-column: 1 / -1; flex-direction: row; background: var(--dark); color: #fff; border-color: var(--dark); }
+  .svc.feat .svc-media { flex: 1.15; aspect-ratio: auto; min-height: 340px; }
+  .svc.feat .svc-body { flex: 1; padding: 36px; justify-content: center; }
+  .svc.feat h3 { font-size: 30px; }
+  .svc.feat p { color: rgba(255,255,255,0.72); font-size: 16.5px; }
+  .svc.feat .chip { background: rgba(255,255,255,0.1); color: #fff; }
+  .svc.feat .chip svg { color: var(--gold); }
+  .svc.feat .price { color: rgba(255,255,255,0.6); }
+  .svc.feat .price b { color: var(--gold); }
+  .svc.feat .go { background: var(--gold); color: var(--dark); }
+  .svc.feat .svc-foot { margin-top: 26px; }
+  @media (max-width: 860px) {
+    .services { grid-template-columns: 1fr; gap: 18px; }
+    .svc.feat { flex-direction: column; }
+    .svc.feat .svc-media { min-height: 0; aspect-ratio: 16 / 11; flex: none; }
+    .svc.feat .svc-body { padding: 24px 22px; }
+    .svc.feat h3 { font-size: 25px; }
+    .svc-media .phone { width: 30%; bottom: -26%; }
+  }
+
+  /* ---------- O NAS ---------- */
+  .about-sec { background: var(--paper-2); }
+  .about { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; }
+  .about-card { position: relative; background: var(--dark); border-radius: 28px; padding: 30px; color: #fff; overflow: hidden; }
+  .about-card::before { content: ""; position: absolute; inset: 0; background: url('/www/img/stare-miasto.jpg') center/cover; opacity: 0.28; }
+  .about-card > * { position: relative; }
+  .about-card .logo { width: 84px; height: 84px; border-radius: 20px; }
+  .about-card .who { font-family: var(--serif); font-size: 30px; margin-top: 18px; line-height: 1.1; }
+  .about-card .role { color: var(--gold); font-weight: 600; font-size: 15px; margin-top: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
+  .stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px 8px; text-align: center; }
+  .stat b { display: block; font-size: 20px; color: var(--gold); }
+  .stat span { font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.25; display: block; margin-top: 2px; }
+  .about-text p { font-size: 17px; margin-top: 16px; max-width: 640px; }
+  .about-text p.last { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--gold-deep); line-height: 1.35; margin-top: 22px; }
+  .sign { margin-top: 10px; font-weight: 700; color: var(--ink-dim); }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 28px; } }
+
+  /* ---------- GALERIA ---------- */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; grid-auto-flow: dense; gap: 12px; }
   .gallery figure { position: relative; margin: 0; border-radius: 18px; overflow: hidden; background: var(--paper-2); }
-  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
-  .gallery figure:hover img { transform: scale(1.04); }
-  .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; color: #fff; font-weight: 700; font-size: 14px; background: linear-gradient(transparent, rgba(0,0,0,0.6)); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .gallery figure:hover img { transform: scale(1.05); }
+  .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px 12px; color: #fff; font-weight: 700; font-size: 14px; background: linear-gradient(transparent, rgba(0,0,0,0.65)); pointer-events: none; }
+  .gallery .src { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,0.45); color: #fff; font: 700 13px/26px Georgia, serif; text-align: center; text-decoration: none; opacity: .75; }
+  .gallery .src:hover { opacity: 1; }
   .gallery .big { grid-column: span 2; grid-row: span 2; }
   .gallery .wide { grid-column: span 2; }
+  .gallery .tall { grid-row: span 2; }
+  .credits { color: var(--ink-dim); font-size: 13px; margin-top: 16px; }
   @media (max-width: 720px) {
-    .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
-    .gallery .big { grid-column: span 2; grid-row: span 2; }
-    .gallery .wide { grid-column: span 2; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; gap: 8px; }
+    .gallery figure { border-radius: 14px; }
+    .gallery figcaption { font-size: 13px; padding: 28px 10px 9px; }
   }
 
-  .partners { background: var(--dark); color: #fff; border-radius: 28px; padding: 48px 32px; display: grid; gap: 24px; grid-template-columns: 1.4fr 1fr; align-items: center; }
+  /* ---------- PARTNERZY / KONTAKT ---------- */
+  .partners { background: var(--dark); color: #fff; border-radius: 28px; padding: 48px 40px; display: grid; gap: 24px; grid-template-columns: 1.4fr 1fr; align-items: center; }
   .partners .lead { color: rgba(255,255,255,0.7); }
   .partners .kicker { color: var(--gold); }
-  .btn2 { display: inline-block; text-align: center; border: 2px solid var(--gold); color: var(--gold); text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 999px; }
-  .btn2:hover { background: var(--gold); color: var(--dark); }
+  .btn-line { border-color: var(--gold); color: var(--gold); }
+  .btn-line:hover { background: var(--gold); color: var(--dark); }
+  .contact { text-align: center; padding-top: 0; }
+  .contact .lead { margin-left: auto; margin-right: auto; }
+  .contact .btns { justify-content: center; }
+  .contact .btn-dark { background: var(--dark); color: #fff; }
+  .contact .btn-dark:hover { background: var(--gold); color: var(--dark); }
+  @media (max-width: 720px) { .partners { grid-template-columns: 1fr; padding: 36px 22px; } }
 
-  .final { text-align: center; padding-top: 0; }
-  .final .cta { margin-top: 24px; }
-
-  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--ink-dim); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-
-  @media (max-width: 720px) {
-    .partners { grid-template-columns: 1fr; padding: 36px 22px; }
-    section { padding: 60px 0; }
-    .hero { padding: 88px 0 44px; background-image: linear-gradient(180deg, rgba(20,17,13,0.82) 0%, rgba(20,17,13,0.62) 45%, rgba(20,17,13,0.92) 100%), url('/www/img/wawel-m.jpg'); }
-    .partners .btn2 { display: block; }
-    .wrap { padding: 0 16px; }
-  }
+  footer { background: var(--dark); color: rgba(255,255,255,0.65); padding: 40px 0 calc(28px + env(safe-area-inset-bottom)); font-size: 14px; }
+  footer .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+  footer .bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 26px; padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
   /* duży monitor: cała strona proporcjonalnie większa (telefon bez zmian) */
-  @media (min-width: 1280px) and (min-height: 680px) { html { zoom: 1.1; } }
-  @media (min-width: 1600px) and (min-height: 820px) { html { zoom: 1.15; } }
-  @media (min-width: 2200px) and (min-height: 1100px) { html { zoom: 1.4; } }
+  @media (min-width: 1600px) and (min-height: 820px) { html { zoom: 1.1; } }
+  @media (min-width: 2200px) and (min-height: 1100px) { html { zoom: 1.35; } }
 </style>
 </head>
 <body>
@@ -154,22 +210,28 @@
 <header>
   <div class="wrap">
     <a class="brand" href="/"><img src="/icon-192.png" alt="">KrakRoam</a>
-    <nav class="hdr-right">
-      <a class="hdr-link" href="#o-nas" data-i18n="nav"></a>
+    <div class="hdr-right">
+      <nav class="hdr-links">
+        <a href="#oferta" data-i18n="mOffer"></a>
+        <a href="#o-nas" data-i18n="mAbout"></a>
+        <a href="#galeria" data-i18n="mGal"></a>
+        <a href="#kontakt" data-i18n="mContact"></a>
+      </nav>
       <button type="button" class="hdr-flag" id="hdr-flag" aria-label="Language" aria-expanded="false"></button>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span></span><b class="sr" data-i18n="mMenu"></b></button>
-    </nav>
+    </div>
   </div>
   <div class="lang-pop" id="jezyk"><div class="wrap"><div class="langs-row" id="langs-row"></div></div></div>
   <nav class="menu" id="menu">
     <div class="wrap">
       <ul>
-        <li><a href="#start" data-i18n="mHome"></a></li>
-        <li><a href="#o-nas" class="hl" data-i18n="nav"></a></li>
+        <li><a href="#oferta" data-i18n="mOffer"></a></li>
+        <li><a href="#o-nas" data-i18n="mAbout"></a></li>
         <li><a href="#galeria" data-i18n="mGal"></a></li>
         <li><a href="#partnerzy" data-i18n="mPart"></a></li>
+        <li><a href="#kontakt" data-i18n="mContact"></a></li>
         <li><a href="#start" id="menu-lang" data-i18n="mLang"></a></li>
-        <li><a class="mcta app-link" href="https://app.krakroam.pl">Audioguide 1.0</a></li>
+        <li><a class="mcta kup-link" href="/audio" data-i18n="mAudio"></a></li>
       </ul>
     </div>
   </nav>
@@ -177,22 +239,49 @@
 
 <main>
   <div class="hero" id="start">
-    <div class="wrap">
-      <img class="logo" src="/icon-192.png" width="84" height="84" alt="KrakRoam">
+    <div class="wrap hero-in">
+      <span class="eyebrow" data-i18n="eyebrow"></span>
       <h1><span data-i18n="h1a"></span> <em data-i18n="h1b"></em></h1>
-      <p data-i18n="what"></p>
-      <a class="cta app-link" href="https://app.krakroam.pl">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>
-        Audioguide <span class="ver">1.0</span>
-      </a>
-      <small data-i18n="worksIn"></small>
+      <p data-i18n="heroP"></p>
+      <div class="btns">
+        <a class="btn btn-gold" href="#oferta"><span data-i18n="ctaOffer"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn btn-ghost mail-link" href="mailto:krakow.view@gmail.com" data-i18n="ctaContact"></a>
+      </div>
+    </div>
+    <div class="trust">
+      <ul class="wrap">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></span><span><b data-i18n="t1b"></b><span data-i18n="t1"></span></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.5 7-12a7 7 0 0 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b data-i18n="t2b"></b><span data-i18n="t2"></span></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2.5zM4 19.5A2 2 0 0 0 6 22h14"/><path d="M9 7h7M9 11h5"/></svg></span><span><b data-i18n="t3b"></b><span data-i18n="t3"></span></span></li>
+      </ul>
     </div>
   </div>
 
-  <section id="o-nas">
+  <section id="oferta">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="offK"></div>
+        <h2 data-i18n="offH"></h2>
+        <p class="lead" data-i18n="offP"></p>
+      </div>
+      <div class="services" id="services"></div>
+    </div>
+  </section>
+
+  <section id="o-nas" class="about-sec">
     <div class="wrap">
       <div class="about">
-        <div class="about-badge"><img src="/icon-512.png" alt="KrakRoam" loading="lazy"></div>
+        <div class="about-card">
+          <img class="logo" src="/icon-192.png" width="84" height="84" alt="KrakRoam" loading="lazy">
+          <div class="who" data-i18n="who"></div>
+          <div class="role" data-i18n="role"></div>
+          <div class="stats">
+            <div class="stat"><b>24</b><span data-i18n="s1"></span></div>
+            <div class="stat"><b>100%</b><span data-i18n="s2"></span></div>
+            <div class="stat"><b data-i18n="s3b"></b><span data-i18n="s3"></span></div>
+          </div>
+        </div>
         <div class="about-text">
           <div class="kicker" data-i18n="ak"></div>
           <h2 data-i18n="ah"></h2>
@@ -200,25 +289,24 @@
           <p data-i18n="a2"></p>
           <p data-i18n="a3"></p>
           <p class="last" data-i18n="a4"></p>
+          <div class="sign">— Roch, KrakRoam</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="galeria" style="padding-top:0">
+  <section id="galeria">
     <div class="wrap">
-      <div class="kicker">Kraków</div>
-      <h2 data-i18n="h2b"></h2>
-      <div class="gallery">
-        <figure class="big"><img src="/www/img/stare-miasto.jpg" alt="" loading="lazy"><figcaption data-i18n="g1"></figcaption></figure>
-        <figure><img src="/www/img/rynek.jpg" alt="" loading="lazy"><figcaption data-i18n="g2"></figcaption></figure>
-        <figure><img src="/www/img/kopiec.jpg" alt="" loading="lazy"><figcaption data-i18n="g3"></figcaption></figure>
-        <figure class="wide"><img src="/www/img/kazimierz.jpg" alt="" loading="lazy"><figcaption>Kazimierz</figcaption></figure>
+      <div class="sec-head">
+        <div class="kicker" data-i18n="galK"></div>
+        <h2 data-i18n="galH"></h2>
       </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="credits" data-i18n="credits"></p>
     </div>
   </section>
 
-  <section id="partnerzy">
+  <section id="partnerzy" style="padding-top:0">
     <div class="wrap">
       <div class="partners">
         <div>
@@ -226,31 +314,46 @@
           <h2 data-i18n="h2d"></h2>
           <p class="lead" data-i18n="partP"></p>
         </div>
-        <a class="btn2" href="mailto:krakow.view@gmail.com" data-i18n="contact"></a>
+        <a class="btn btn-line mail-link" href="mailto:krakow.view@gmail.com" data-i18n="contact"></a>
       </div>
     </div>
   </section>
 
-  <section class="final">
+  <section id="kontakt" class="contact">
     <div class="wrap">
-      <h2 data-i18n="h2e"></h2>
-      <a class="cta app-link" href="https://app.krakroam.pl">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>
-        Audioguide <span class="ver">1.0</span>
-      </a>
+      <div class="kicker" data-i18n="mContact"></div>
+      <h2 data-i18n="cH"></h2>
+      <p class="lead" data-i18n="cP"></p>
+      <div class="btns">
+        <a class="btn btn-dark mail-link" href="mailto:krakow.view@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          krakow.view@gmail.com</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 KrakRoam</span>
-    <a href="mailto:krakow.view@gmail.com">krakow.view@gmail.com</a>
+    <div class="top">
+      <a class="brand" href="/"><img src="/icon-192.png" alt="">KrakRoam</a>
+      <nav>
+        <a href="#oferta" data-i18n="mOffer"></a>
+        <a href="#o-nas" data-i18n="mAbout"></a>
+        <a class="kup-link" href="/audio" data-i18n="mAudio"></a>
+        <a class="app-link" href="https://app.krakroam.pl" data-i18n="mApp"></a>
+      </nav>
+    </div>
+    <div class="bottom">
+      <span>© 2026 KrakRoam · Kraków</span>
+      <a class="mail-link" href="mailto:krakow.view@gmail.com">krakow.view@gmail.com</a>
+    </div>
   </div>
 </footer>
 
 <script>
   (function () {
+    var MAIL = 'krakow.view@gmail.com';
     // Te same języki co w aplikacji (TRANSLATIONS w app.html): pl, en, de.
     var FLAGS = {
       pl: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/></svg>',
@@ -258,90 +361,199 @@
       de: '<svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg>',
     };
     var NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch' };
-    var HTML_LANG = { pl: 'pl', en: 'en', de: 'de' };
+
+    // ikonki do „chipsów” na kartach
+    var IC = {
+      people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>',
+      pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.5 7-12a7 7 0 0 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+      head: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>',
+      clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+      moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+      gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>'
+    };
+    var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+    /* ===== USŁUGI – każdy język ma własną listę (kolejność = kolejność na stronie) =====
+       href: 'audio' = strona /audio; 'mail' = mail z tematem = tytuł usługi */
+    var SERVICES = {
+      pl: [
+        { feat: 1, img: '/www/img/rynek.jpg', phone: '/www/img/apka-punkt.webp', tag: 'Na własną rękę',
+          title: 'Audioprzewodnik KrakRoam',
+          desc: 'Kraków w Twoich słuchawkach. Mapa z GPS, gotowe trasy i ponad 60 krótkich nagrań o zabytkach, legendach i mrocznych historiach miasta. Bez instalowania aplikacji, bez grupy, we własnym tempie.',
+          chips: [['head', 'Telefon + słuchawki'], ['pin', 'Mapa z GPS'], ['clock', 'Dostęp na 14 dni']],
+          priceL: 'od', price: '29 zł', cta: 'Sprawdź', href: 'audio' },
+        { img: '/foto/trasa-stare-miasto-2.jpg', tag: 'Z przewodnikiem', tagGold: 1,
+          title: 'Prywatna piesza wycieczka z przewodnikiem – Stare Miasto',
+          desc: 'Spacer z licencjonowanym przewodnikiem tylko dla Ciebie i Twoich bliskich. Rynek, Kościół Mariacki, Droga Królewska i historie, których nie ma w książkach.',
+          chips: [['people', '1–10 osób'], ['pin', 'Stare Miasto'], ['star', 'Tylko Twoja grupa']],
+          priceL: 'za grupę', price: '300 zł', cta: 'Zarezerwuj', href: 'mail' }
+      ],
+      en: [
+        { feat: 1, img: '/www/img/rynek.jpg', phone: '/www/img/apka-punkt.webp', tag: 'Self-guided',
+          title: 'KrakRoam Audio Guide',
+          desc: 'Kraków in your headphones. A GPS map, ready-made routes and 60+ short recordings about landmarks, legends and the city’s darker stories. Nothing to install, no group, at your own pace.',
+          chips: [['head', 'Phone + headphones'], ['pin', 'GPS map'], ['clock', '14-day access']],
+          priceL: 'from', price: '29 zł', cta: 'Check it out', href: 'audio' },
+        { img: '/www/img/stare-miasto.jpg', tag: 'Tip-based',
+          title: 'Free City Walks',
+          desc: 'Join a relaxed group walk through the Old Town with a local guide. Pay what you think it was worth.',
+          chips: [['people', 'Small groups'], ['gift', 'Pay what you want']],
+          cta: 'Ask us', href: 'mail' },
+        { img: '/foto/trasa-stare-miasto-2.jpg', tag: 'Private', tagGold: 1,
+          title: 'Private Guided Tours',
+          desc: 'A licensed guide just for you, your family or friends. Your pace, your questions, your Kraków.',
+          chips: [['people', 'Only your group'], ['star', 'Licensed guide']],
+          cta: 'Ask us', href: 'mail' },
+        { img: '/foto/6_1_Teatr_Slowackiego.webp', tag: 'Nightlife',
+          title: 'Night Pub Crawls',
+          desc: 'See Kraków after dark: the best bars and hidden spots of Kazimierz and the Old Town with a local.',
+          chips: [['moon', 'Evenings'], ['pin', 'Kazimierz & Old Town']],
+          cta: 'Ask us', href: 'mail' },
+        { img: '/foto/Ulica_Kanonicza.webp', tag: 'Easy & comfy',
+          title: 'Golf Cart Tours',
+          desc: 'Ride through the Old Town, Kazimierz and along Wawel in an electric cart. See more, walk less.',
+          chips: [['clock', 'See more in less time'], ['people', 'Great for families']],
+          cta: 'Ask us', href: 'mail' }
+      ],
+      de: [
+        { feat: 1, img: '/www/img/rynek.jpg', phone: '/www/img/apka-punkt.webp', tag: 'Auf eigene Faust',
+          title: 'KrakRoam Audioguide',
+          desc: 'Krakau in deinen Kopfhörern. Eine Karte mit GPS, fertige Routen und über 60 kurze Aufnahmen über Sehenswürdigkeiten, Legenden und die dunklen Geschichten der Stadt. Ohne App-Installation, ohne Gruppe, in deinem eigenen Tempo.',
+          chips: [['head', 'Handy + Kopfhörer'], ['pin', 'Karte mit GPS'], ['clock', '14 Tage Zugang']],
+          priceL: 'ab', price: '29 zł', cta: 'Ansehen', href: 'audio' }
+      ]
+    };
+
+    /* ===== GALERIA – zdjęcia z apki (źródła z PHOTO_INFO w app.html, Wikimedia Commons) ===== */
+    var WM = 'https://commons.wikimedia.org/wiki/File:';
+    var GALLERY = [
+      { img: '/www/img/stare-miasto.jpg', cls: 'big', c: ['Stare Miasto', 'Old Town', 'Altstadt'] },
+      { img: '/foto/3_0_Historia_Kosciola_Mariackiego.webp', c: ['Kościół Mariacki', 'St. Mary’s Basilica', 'Marienkirche'], src: WM + 'Church_of_Our_Lady_Assumed_into_Heaven,_view_from_SW,_5_Mariacki_square,_Old_Town,_Krak%C3%B3w,_Poland.jpg' },
+      { img: '/foto/3_3_Oltarz_Wita_Stwosza.webp', cls: 'tall', c: ['Ołtarz Wita Stwosza', 'Veit Stoss Altarpiece', 'Veit-Stoß-Altar'], src: WM + 'Krak%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_Mariacki_079.jpg' },
+      { img: '/foto/8_2_Barbakan.webp', c: ['Barbakan', 'Barbican', 'Barbakane'], src: WM + 'Krak%C3%B3w_-_Barbakan_Krakowski.jpg' },
+      { img: '/www/img/kopiec.jpg', cls: 'wide', c: ['Kopiec Kościuszki', 'Kościuszko Mound', 'Kościuszko-Hügel'] },
+      { img: '/foto/12_3_Witraze_Wyspianskiego.webp', cls: 'tall', c: ['Witraże Wyspiańskiego', 'Wyspiański’s stained glass', 'Wyspiańskis Glasfenster'], src: WM + 'Interior_of_the_Church_of_St._Francis_in_Krak%C3%B3w,_2022,_04.jpg' },
+      { img: '/foto/11_1_Dziedziniec.webp', c: ['Collegium Maius', 'Collegium Maius', 'Collegium Maius'], src: WM + 'Collegium_Maius_2017.jpg' },
+      { img: '/foto/18_0_Renesansowy_zamek.webp', c: ['Zamek na Wawelu', 'Wawel Castle', 'Wawelschloss'], src: WM + 'Krak%C3%B3w_Wawel_dziedziniec_01.jpg' },
+      { img: '/www/img/kazimierz.jpg', cls: 'wide', c: ['Kazimierz', 'Kazimierz', 'Kazimierz'] },
+      { img: '/foto/Smok_Wawelski.webp', cls: 'tall', c: ['Smok Wawelski', 'Wawel Dragon', 'Wawel-Drache'], src: WM + 'Wawel_Dragon_monument._Krakow,_Poland.jpg' },
+      { img: '/foto/6_1_Teatr_Slowackiego.webp', c: ['Teatr Słowackiego', 'Słowacki Theatre', 'Słowacki-Theater'], src: WM + 'Krak%C3%B3w_-_Juliusz_S%C5%82owacki_Theatre_by_night_01.jpg' },
+      { img: '/foto/Ulica_Kanonicza.webp', c: ['Ulica Kanonicza', 'Kanonicza Street', 'Kanonicza-Straße'], src: WM + 'Krak%C3%B3w_Kanonicza_Wawel.JPG' },
+      { img: '/foto/4_0_Ulica_Szeroka.webp', cls: 'wide', c: ['Ulica Szeroka', 'Szeroka Street', 'Szeroka-Straße'], src: WM + '20200512_Ulica_Szeroka_w_Krakowie_1812_9945.jpg' },
+      { img: '/foto/1_0_Rynek_Glowny.webp', cls: 'wide', c: ['Rynek Główny', 'Main Square', 'Hauptmarkt'], src: WM + 'Sukiennice_and_Main_Market_Square_Krakow_Poland.JPG' }
+    ];
+    var LI = { pl: 0, en: 1, de: 2 };
+
     var T = {
       pl: {
-        title: 'KrakRoam – audioprzewodnik po Krakowie',
-        mHome: "Start", mFeat: "Posłuchaj próbki", mGal: "Galeria", mPart: "Dla partnerów", mLang: "Język", mMenu: "Menu",
-        h1a: 'Kraków w Twoich słuchawkach.', h1b: 'Zwiedzaj w swoim tempie.',
-        heroP: 'Audioprzewodnik w telefonie: mapa, GPS, gotowe trasy i ciekawe historie o zabytkach. Bez instalowania aplikacji.',
-        chooseLang: 'Wybierz język przewodnika', worksIn: 'Działa w przeglądarce telefonu',
-        k1: "Posłuchaj za darmo",
-        h2a: "Tak brzmi KrakRoam",
-        what: "Mapa z GPS, gotowe trasy i ponad 60 krótkich nagrań o zabytkach, legendach i mrocznych historiach miasta. Bez instalowania aplikacji, bez grupy, we własnym tempie.",
-        check: "Sprawdź audioprzewodnik",
-        p1w: "Kościół Mariacki",
-        p1t: "Legenda o Trębaczu",
-        p2w: "Wieża Ratuszowa",
-        p2t: "Tortury i kat",
-        note: "",
-        h2b: 'Miasto, które warto usłyszeć', g1: 'Stare Miasto', g2: 'Rynek Główny', g3: 'Kopiec Kościuszki',
+        title: 'KrakRoam – zwiedzanie Krakowa z lokalnym przewodnikiem',
+        mOffer: 'Oferta', mAbout: 'O nas', mGal: 'Galeria', mPart: 'Dla partnerów', mContact: 'Kontakt', mLang: 'Język', mMenu: 'Menu',
+        mAudio: 'Audioprzewodnik', mApp: 'Aplikacja',
+        eyebrow: 'Kraków · lokalny przewodnik',
+        h1a: 'Kraków opowiedziany', h1b: 'przez krakowianina.',
+        heroP: 'Audioprzewodnik w telefonie i prywatne spacery z licencjonowanym przewodnikiem. Prawdziwe historie, bez zmyślania.',
+        ctaOffer: 'Zobacz ofertę', ctaContact: 'Napisz do nas',
+        t1b: 'Licencjonowany przewodnik', t1: 'Uprawnienia przewodnika po Krakowie',
+        t2b: 'Rodowity krakowianin', t2: 'Tu się urodziłem i tu mieszkam',
+        t3b: 'Sprawdzone fakty', t3: 'Prawdziwe historie, nie legendy z internetu',
+        offK: 'Oferta', offH: 'Jak chcesz poznać Kraków?', offP: 'Sam z telefonem albo z przewodnikiem u boku. Wybierz to, co Ci pasuje.',
+        ak: 'O nas', ah: 'Kto stoi za KrakRoam',
+        who: 'Cześć, jestem Roch', role: 'Licencjonowany przewodnik po Krakowie',
+        s1: 'lata', s2: 'krakowianin', s3b: '3', s3: 'języki audio',
+        a1: 'Mam 24 lata, jestem rodowitym krakowianinem i licencjonowanym przewodnikiem po Krakowie. Historia to moja pasja od zawsze, a to miasto jest dla niej najlepszym miejscem, jakie znam. Tutaj dorastałem, tutaj się uczyłem i tutaj wciąż odkrywam coś nowego.',
+        a2: 'KrakRoam powstał z prostej myśli: każdy zwiedza inaczej. Jedni wolą iść we własnym tempie ze słuchawkami, inni chcą mieć przewodnika obok i zadawać pytania. Dlatego robię jedno i drugie.',
+        a3: 'Wszystkie teksty piszę sam i sprawdzam fakty, bo Kraków nie potrzebuje zmyślonych historii. Te prawdziwe są wystarczająco dobre.',
+        a4: 'Załóż słuchawki albo umów się na spacer. Miasto opowie resztę.',
+        galK: 'Galeria', galH: 'Miasto, które warto usłyszeć',
+        credits: 'Część zdjęć pochodzi z Wikimedia Commons (licencje CC). Autora i licencję zobaczysz po kliknięciu „i” na zdjęciu.',
         k4: 'Dla partnerów', h2d: 'Masz hotel, hostel lub biuro turystyczne?',
         partP: 'Postaw u siebie nasz kod QR i zarabiaj prowizję od każdego sprzedanego dostępu.',
-        contact: 'Napisz do nas', h2e: 'Gotowy na spacer?',
-        nav: "O nas",
-        ak: "O nas",
-        ah: "Kto stoi za KrakRoam",
-        a1: "Cześć! Mam na imię Roch. Mam 24 lata, jestem rodowitym krakowianinem i licencjonowanym przewodnikiem po Krakowie. Historia to moja pasja od zawsze, a to miasto jest dla niej najlepszym miejscem, jakie znam. Tutaj dorastałem, tutaj się uczyłem i tutaj wciąż odkrywam coś nowego.",
-        a2: "KrakRoam powstał z prostej myśli: nie każdy chce iść za parasolką w grupie. Czasem chcesz zwiedzać po swojemu, we własnym tempie, i dowiedzieć się tyle, ile akurat masz ochotę. Dlatego każdy punkt w aplikacji ma kilka krótkich nagrań. Posłuchasz jednego i pójdziesz dalej albo zostaniesz na dłużej.",
-        a3: "Wszystkie teksty piszę sam i sprawdzam fakty, bo Kraków nie potrzebuje zmyślonych historii. Te prawdziwe są wystarczająco dobre.",
-        a4: "Załóż słuchawki, wybierz trasę albo po prostu idź przed siebie. Miasto opowie resztę."
+        contact: 'Napisz do nas',
+        cH: 'Masz pytanie? Napisz.', cP: 'Rezerwacje, wycieczki dla grup, współpraca.'
       },
       en: {
-        title: 'KrakRoam – Kraków audio guide',
-        mHome: "Home", mFeat: "Listen to a sample", mGal: "Gallery", mPart: "For partners", mLang: "Language", mMenu: "Menu",
-        h1a: 'Kraków in your headphones.', h1b: 'Explore at your own pace.',
-        heroP: 'An audio guide on your phone: map, GPS, ready-made routes and stories about every landmark. Nothing to install.',
-        chooseLang: 'Choose your guide language', worksIn: "Works in your phone's browser",
-        k1: "Listen for free",
-        h2a: "This is what KrakRoam sounds like",
-        what: "A GPS map, ready-made routes and 60+ short recordings about landmarks, legends and the city's darker stories. Nothing to install, no group, at your own pace.",
-        check: "Check out the audio guide",
-        p1w: "St. Mary's Basilica",
-        p1t: "The Legend of the Trumpeter",
-        p2w: "Town Hall Tower",
-        p2t: "Torture and the Executioner",
-        note: "Samples are in Polish.",
-        h2b: 'A city worth listening to', g1: 'Old Town', g2: 'Main Square', g3: 'Kościuszko Mound',
+        title: 'KrakRoam – Kraków tours with a local guide',
+        mOffer: 'Tours', mAbout: 'About us', mGal: 'Gallery', mPart: 'For partners', mContact: 'Contact', mLang: 'Language', mMenu: 'Menu',
+        mAudio: 'Audio guide', mApp: 'App',
+        eyebrow: 'Kraków · local guide',
+        h1a: 'Kraków, told by', h1b: 'a local.',
+        heroP: 'Audio guide on your phone, free walks, private tours, pub crawls and golf cart rides with a licensed Kraków guide. True stories, nothing made up.',
+        ctaOffer: 'See our tours', ctaContact: 'Contact us',
+        t1b: 'Licensed guide', t1: 'Officially licensed Kraków tour guide',
+        t2b: 'Born and raised here', t2: 'A real local, not a tourist',
+        t3b: 'Fact-checked', t3: 'True stories, not internet myths',
+        offK: 'What we do', offH: 'How do you want to see Kraków?', offP: 'On your own with your phone, or with a guide by your side. Pick what suits you.',
+        ak: 'About us', ah: 'Who’s behind KrakRoam',
+        who: 'Hi, my name is Roch', role: 'Licensed Kraków tour guide',
+        s1: 'years old', s2: 'Cracovian', s3b: '3', s3: 'audio languages',
+        a1: 'I’m 24, a born-and-raised Cracovian and a licensed Kraków tour guide. History has always been my passion, and this city is the best place for it that I know. I grew up here, I studied here, and I still discover something new here.',
+        a2: 'KrakRoam started with a simple thought: everyone explores differently. Some like to wander at their own pace with headphones, others want a guide by their side to ask questions. So I do both.',
+        a3: 'I write all the texts myself and check the facts, because Kraków doesn’t need made-up stories. The true ones are good enough.',
+        a4: 'Put on your headphones or book a walk. The city will tell you the rest.',
+        galK: 'Gallery', galH: 'A city worth listening to',
+        credits: 'Some photos come from Wikimedia Commons (CC licences). Tap the “i” on a photo to see its author and licence.',
         k4: 'For partners', h2d: 'Run a hotel, hostel or tourist office?',
         partP: 'Display our QR code and earn a commission on every access sold.',
-        contact: 'Contact us', h2e: 'Ready for a walk?',
-        nav: "About us",
-        ak: "About us",
-        ah: "Who's behind KrakRoam",
-        a1: "Hi! My name is Roch. I'm 24, a born-and-raised Cracovian and a licensed Kraków tour guide. History has always been my passion, and this city is the best place for it that I know. I grew up here, I studied here, and I still discover something new here.",
-        a2: "KrakRoam started with a simple thought: not everyone wants to follow an umbrella in a group. Sometimes you want to explore your own way, at your own pace, and learn as much as you feel like. That's why every point in the app has a few short recordings. Listen to one and move on, or stay a little longer.",
-        a3: "I write all the texts myself and check the facts, because Kraków doesn't need made-up stories. The true ones are good enough.",
-        a4: "Put on your headphones, pick a route or just start walking. The city will tell you the rest."
+        contact: 'Contact us',
+        cH: 'Got a question? Write to us.', cP: 'Bookings, group tours, partnerships.'
       },
       de: {
         title: 'KrakRoam – Audioguide für Krakau',
-        mHome: "Start", mFeat: "Hörprobe anhören", mGal: "Galerie", mPart: "Für Partner", mLang: "Sprache", mMenu: "Menü",
-        h1a: 'Krakau in deinen Kopfhörern.', h1b: 'Entdecke die Stadt in deinem Tempo.',
-        heroP: 'Ein Audioguide auf deinem Handy: Karte, GPS, fertige Routen und spannende Geschichten zu den Sehenswürdigkeiten. Ohne App-Installation.',
-        chooseLang: 'Wähle die Sprache des Guides', worksIn: 'Läuft im Browser deines Handys',
-        k1: "Kostenlos reinhören",
-        h2a: "So klingt KrakRoam",
-        what: "Eine Karte mit GPS, fertige Routen und über 60 kurze Aufnahmen über Sehenswürdigkeiten, Legenden und die dunklen Geschichten der Stadt. Ohne App-Installation, ohne Gruppe, in deinem eigenen Tempo.",
-        check: "Audioguide ansehen",
-        p1w: "Marienkirche",
-        p1t: "Die Legende vom Trompeter",
-        p2w: "Rathausturm",
-        p2t: "Folter und der Henker",
-        note: "",
-        h2b: 'Eine Stadt, die man hören sollte', g1: 'Altstadt', g2: 'Hauptmarkt', g3: 'Kościuszko-Hügel',
+        mOffer: 'Angebot', mAbout: 'Über uns', mGal: 'Galerie', mPart: 'Für Partner', mContact: 'Kontakt', mLang: 'Sprache', mMenu: 'Menü',
+        mAudio: 'Audioguide', mApp: 'App',
+        eyebrow: 'Krakau · lokaler Guide',
+        h1a: 'Krakau, erzählt von', h1b: 'einem Einheimischen.',
+        heroP: 'Ein Audioguide auf deinem Handy, geschrieben von einem lizenzierten Krakauer Stadtführer. Wahre Geschichten, nichts erfunden.',
+        ctaOffer: 'Zum Angebot', ctaContact: 'Schreib uns',
+        t1b: 'Lizenzierter Guide', t1: 'Offizieller Stadtführer in Krakau',
+        t2b: 'Gebürtiger Krakauer', t2: 'Hier geboren und zu Hause',
+        t3b: 'Geprüfte Fakten', t3: 'Wahre Geschichten statt Internet-Mythen',
+        offK: 'Angebot', offH: 'Entdecke Krakau auf eigene Faust', offP: 'Nur dein Handy und Kopfhörer, und los geht’s.',
+        ak: 'Über uns', ah: 'Wer hinter KrakRoam steckt',
+        who: 'Hallo, ich bin Roch', role: 'Lizenzierter Stadtführer in Krakau',
+        s1: 'Jahre alt', s2: 'Krakauer', s3b: '3', s3: 'Audio-Sprachen',
+        a1: 'Ich bin 24 Jahre alt, gebürtiger Krakauer und lizenzierter Stadtführer in Krakau. Geschichte war schon immer meine Leidenschaft, und diese Stadt ist dafür der beste Ort, den ich kenne. Hier bin ich aufgewachsen, hier habe ich studiert, und hier entdecke ich immer noch Neues.',
+        a2: 'KrakRoam entstand aus einem einfachen Gedanken: Nicht jeder will in einer Gruppe hinter einem Regenschirm herlaufen. Manchmal willst du die Stadt auf deine Art entdecken, in deinem Tempo. Deshalb hat jeder Punkt im Audioguide mehrere kurze Aufnahmen.',
+        a3: 'Alle Texte schreibe ich selbst und prüfe die Fakten, denn Krakau braucht keine erfundenen Geschichten. Die wahren sind gut genug.',
+        a4: 'Setz die Kopfhörer auf, wähle eine Route oder lauf einfach los. Den Rest erzählt dir die Stadt.',
+        galK: 'Galerie', galH: 'Eine Stadt, die man hören sollte',
+        credits: 'Einige Fotos stammen von Wikimedia Commons (CC-Lizenzen). Tippe auf das „i“ am Foto, um Autor und Lizenz zu sehen.',
         k4: 'Für Partner', h2d: 'Du hast ein Hotel, Hostel oder Reisebüro?',
         partP: 'Stell unseren QR-Code bei dir auf und verdiene an jedem verkauften Zugang eine Provision.',
-        contact: 'Schreib uns', h2e: 'Bereit für einen Spaziergang?',
-        nav: "Über uns",
-        ak: "Über uns",
-        ah: "Wer hinter KrakRoam steckt",
-        a1: "Hallo! Ich heiße Roch, bin 24 Jahre alt, gebürtiger Krakauer und lizenzierter Stadtführer in Krakau. Geschichte war schon immer meine Leidenschaft, und diese Stadt ist dafür der beste Ort, den ich kenne. Hier bin ich aufgewachsen, hier habe ich studiert, und hier entdecke ich immer noch Neues.",
-        a2: "KrakRoam entstand aus einem einfachen Gedanken: Nicht jeder will in einer Gruppe hinter einem Regenschirm herlaufen. Manchmal willst du die Stadt auf deine Art entdecken, in deinem Tempo, und so viel erfahren, wie du gerade Lust hast. Deshalb hat jeder Punkt in der App mehrere kurze Aufnahmen. Hör dir eine an und geh weiter, oder bleib etwas länger.",
-        a3: "Alle Texte schreibe ich selbst und prüfe die Fakten, denn Krakau braucht keine erfundenen Geschichten. Die wahren sind gut genug.",
-        a4: "Setz die Kopfhörer auf, wähle eine Route oder lauf einfach los. Den Rest erzählt dir die Stadt."
-      },
+        contact: 'Schreib uns',
+        cH: 'Fragen? Schreib uns.', cP: 'Fragen zum Audioguide oder zur Zusammenarbeit.'
+      }
     };
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    function renderServices(l) {
+      var box = document.getElementById('services');
+      box.innerHTML = SERVICES[l].map(function (s) {
+        var href = s.href === 'audio' ? '/audio?lang=' + l : 'mailto:' + MAIL + '?subject=' + encodeURIComponent('KrakRoam – ' + s.title);
+        var media = '<div class="svc-media' + (s.night ? ' night' : '') + '">' +
+          '<img src="' + s.img + '" alt="" loading="lazy">' +
+          (s.phone ? '<img class="phone" src="' + s.phone + '" alt="" loading="lazy">' : '') +
+          '<span class="tag' + (s.tagGold ? ' gold' : '') + '">' + esc(s.tag) + '</span></div>';
+        var chips = (s.chips || []).map(function (c) { return '<span class="chip">' + IC[c[0]] + esc(c[1]) + '</span>'; }).join('');
+        var price = s.price ? '<div class="price">' + esc(s.priceL || '') + '<b>' + esc(s.price) + '</b></div>' : '<div></div>';
+        return '<a class="svc' + (s.feat ? ' feat' : '') + '" href="' + href + '">' + media +
+          '<div class="svc-body"><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' +
+          '<div class="chips">' + chips + '</div>' +
+          '<div class="svc-foot">' + price + '<span class="go">' + esc(s.cta) + ARROW + '</span></div></div></a>';
+      }).join('');
+    }
+
+    function renderGallery(l) {
+      var i = LI[l];
+      document.getElementById('gallery').innerHTML = GALLERY.map(function (g) {
+        return '<figure' + (g.cls ? ' class="' + g.cls + '"' : '') + '><img src="' + g.img + '" alt="' + esc(g.c[i]) + '" loading="lazy">' +
+          '<figcaption>' + esc(g.c[i]) + '</figcaption>' +
+          (g.src ? '<a class="src" href="' + g.src + '" target="_blank" rel="noopener" aria-label="Źródło zdjęcia / photo source">i</a>' : '') + '</figure>';
+      }).join('');
+    }
+
     var ORDER = ['pl', 'en', 'de'];
     var row = document.getElementById('langs-row');
     var hdr = document.getElementById('hdr-flag');
@@ -352,54 +564,23 @@
       b.addEventListener('click', function () { set(l); closeLangs(); });
       row.appendChild(b);
     });
+    var current = null;
     function set(l) {
       var d = T[l];
-      document.documentElement.lang = HTML_LANG[l];
+      current = l;
+      document.documentElement.lang = l;
       document.title = d.title;
       document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = d[el.dataset.i18n]; });
       row.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
       hdr.innerHTML = FLAGS[l] + l.toUpperCase();
+      renderServices(l);
+      renderGallery(l);
       // aplikacja czyta ?lang= i od razu startuje w tym języku
       document.querySelectorAll('.app-link').forEach(function (a) { a.href = 'https://app.krakroam.pl/?lang=' + l; });
       document.querySelectorAll('.kup-link').forEach(function (a) { a.href = '/audio?lang=' + l; });
       try { localStorage.setItem('krakroam_site_lang', l); } catch (e) {}
     }
-    // próbki audio: jeden odtwarzacz naraz
-    function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
-    var players = [];
-    document.querySelectorAll('.sample').forEach(function (box) {
-      var au = new Audio(); au.preload = 'metadata'; au.src = box.dataset.src;
-      var dragging = false;
-      var fill = box.querySelector('.fill'), cur = box.querySelector('.cur'), dur = box.querySelector('.dur'), track = box.querySelector('.track');
-      players.push(au);
-      box.querySelector('.play').addEventListener('click', function () {
-        if (au.paused) { players.forEach(function (o) { if (o !== au) o.pause(); }); au.play(); } else au.pause();
-      });
-      au.addEventListener('play', function () { box.classList.add('playing'); });
-      au.addEventListener('pause', function () { box.classList.remove('playing'); });
-      au.addEventListener('loadedmetadata', function () { dur.textContent = fmt(au.duration); });
-      au.addEventListener('timeupdate', function () {
-        if (dragging) return;
-        cur.textContent = fmt(au.currentTime);
-        fill.style.width = au.duration ? (au.currentTime / au.duration * 100) + '%' : '0';
-      });
-      au.addEventListener('ended', function () { au.currentTime = 0; });
-      function seekTo(e, commit) {
-        if (!au.duration) return;
-        var r = track.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        fill.style.width = (f * 100) + '%'; cur.textContent = fmt(f * au.duration);
-        if (commit) au.currentTime = f * au.duration;
-      }
-      track.addEventListener('pointerdown', function (e) {
-        if (!au.duration) { au.load(); return; }
-        dragging = true; try { track.setPointerCapture(e.pointerId); } catch (x) {}
-        seekTo(e, false);
-      });
-      track.addEventListener('pointermove', function (e) { if (dragging) seekTo(e, false); });
-      function endDrag(e) { if (!dragging) return; dragging = false; seekTo(e, true); }
-      track.addEventListener('pointerup', endDrag);
-      track.addEventListener('pointercancel', function () { dragging = false; });
-    });
+
     var header = document.querySelector('header'), burger = document.getElementById('burger');
     function closeMenu() { header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
     function closeLangs() { header.classList.remove('langs'); hdr.setAttribute('aria-expanded', 'false'); }
@@ -410,25 +591,26 @@
       closeLangs(); var o = header.classList.toggle('open'); burger.setAttribute('aria-expanded', o ? 'true' : 'false');
     });
     // przewijanie do sekcji liczone ręcznie (na części telefonów samo #kotwica przy zamykaniu menu nie działało)
-    document.querySelectorAll('#menu a[href^="#"]:not(#menu-lang), .hdr-link').forEach(function (a) {
+    document.querySelectorAll('a[href^="#"]:not(#menu-lang)').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var t = document.querySelector(a.getAttribute('href'));
         closeMenu(); closeLangs();
         if (!t) return;
         e.preventDefault();
         requestAnimationFrame(function () {
-          var y = a.getAttribute('href') === '#start' ? 0 : t.getBoundingClientRect().top + window.pageYOffset - 80;
+          var y = a.getAttribute('href') === '#start' ? 0 : t.getBoundingClientRect().top + window.pageYOffset - 70;
           window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
           try { history.replaceState(null, '', a.getAttribute('href')); } catch (x) {}
         });
       });
     });
-    document.querySelectorAll('#menu a.app-link').forEach(function (a) { a.addEventListener('click', closeMenu); });
+    document.querySelectorAll('#menu a.kup-link').forEach(function (a) { a.addEventListener('click', closeMenu); });
     function onScroll() { header.classList.toggle('solid', window.scrollY > 40); }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
     var saved = null;
     try { saved = localStorage.getItem('krakroam_site_lang'); } catch (e) {}
-    // język telefonu: bierzemy pierwszy z listy preferowanych języków, który obsługujemy (pl, en, de), inaczej angielski
+    // język telefonu: pierwszy z preferowanych, który obsługujemy (pl, en, de), inaczej angielski
     var nav = 'en', prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
     for (var i = 0; i < prefs.length; i++) {
       var c = String(prefs[i]).slice(0, 2).toLowerCase();
