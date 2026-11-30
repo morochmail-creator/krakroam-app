@@ -1584,10 +1584,17 @@
   html.standalone #sheet.open:not(.peek) { padding-bottom: 6px; }
   html.standalone #sheet.open:not(.peek) #sheet-full-content { padding-bottom: 0; }
   html.standalone #sheet.open:not(.peek) #player {
-    gap: 10px; padding-top: 12px;
-    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px) * 0.75);
+    gap: 14px; padding-top: 12px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px) * 0.35);
     border-radius: 16px 16px 26px 26px;
   }
+  /* wolne miejsce wypełniają większe przyciski (zamiast pustego pasa w środku szarego pola) */
+  html.standalone #sheet.open:not(.peek) .ctl-btn { width: 50px; height: 50px; }
+  html.standalone #sheet.open:not(.peek) .ctl-btn svg { width: 20px; height: 20px; }
+  html.standalone #sheet.open:not(.peek) .ctl-btn svg.skip { width: 28px; height: 28px; }
+  html.standalone #sheet.open:not(.peek) #play-btn { width: 62px; height: 62px; }
+  html.standalone #sheet.open:not(.peek) #play-btn svg { width: 25px; height: 25px; }
+  html.standalone #sheet.open:not(.peek) #seek-row .mini-btn { height: 36px; min-width: 36px; }
   #player.no-audio #progress-wrap, #player.no-audio #play-btn, #player.no-audio #stop-btn,
   #player.no-audio #speed-toggle, #player.no-audio #vol-btn { opacity: 0.4; pointer-events: none; }
   /* wiersz: [głośnik] 0:00 ——pasek—— 1:09 [prędkość] */
