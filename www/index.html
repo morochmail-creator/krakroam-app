@@ -126,12 +126,26 @@
   .svc.feat .chip svg { color: var(--gold); }
   .svc.feat .price { color: rgba(255,255,255,0.6); }
   .svc.feat .price b { color: var(--gold); }
-  .svc.feat .go { background: var(--gold); color: var(--dark); }
+  .svc.feat .go { background: var(--gold); color: var(--dark); text-decoration: none; }
+  .svc .media-link { display: flex; flex-direction: column; flex: 1.15; }
+  .svc.feat .media-link .svc-media { flex: 1; }
+  .go.big { font-size: 18px; font-weight: 800; padding: 16px 28px; box-shadow: 0 10px 26px rgba(242,176,30,0.3); transition: transform .15s; }
+  .go.big:hover { transform: translateY(-2px); }
+  .go.big svg { width: 19px; height: 19px; }
+  .free { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed rgba(242,176,30,0.55); color: #fff; text-decoration: none; font-size: 15px; line-height: 1.3; }
+  .free b { color: var(--gold); }
+  .free span { flex: 1; }
+  .free svg { width: 20px; height: 20px; flex: none; color: var(--gold); }
+  .free:hover { background: rgba(242,176,30,0.1); }
   .svc.feat .svc-foot { margin-top: 26px; }
   @media (max-width: 860px) {
     .services { grid-template-columns: 1fr; gap: 18px; }
     .svc.feat { flex-direction: column; }
-    .svc.feat .svc-media { min-height: 0; aspect-ratio: 16 / 8.5; flex: none; }
+    .svc.feat .svc-media { min-height: 0; aspect-ratio: 16 / 7.6; flex: none; }
+    .svc .media-link { flex: none; }
+    .svc.feat .chip:nth-child(3) { display: none; }
+    .free { font-size: 14px; padding: 10px 12px; margin-top: 12px; }
+    .go.big { padding: 15px 24px; }
     .svc.feat h3 { font-size: 23px; }
     .svc.feat p { font-size: 15px; line-height: 1.5; }
     .svc.feat .svc-body { padding: 18px 18px 18px; }
@@ -369,7 +383,7 @@
           title: 'Audioprzewodnik KrakRoam',
           desc: 'Kraków w Twoich słuchawkach. Mapa z GPS, gotowe trasy i ponad 60 krótkich nagrań o zabytkach, legendach i mrocznych historiach miasta. Bez instalowania aplikacji, bez grupy, we własnym tempie.',
           chips: [['head', 'Telefon + słuchawki'], ['pin', 'Mapa z GPS'], ['clock', 'Dostęp na 14 dni']],
-          priceL: 'od', price: '29 zł', cta: 'Sprawdź', href: 'audio' },
+          priceL: 'od', price: '29 zł', cta: 'Sprawdź', href: 'audio', free: ['Za darmo:', 'posłuchaj 4 nagrań'] },
         { img: '/foto/trasa-stare-miasto-2.jpg', tag: 'Z przewodnikiem', tagGold: 1,
           title: 'Prywatna piesza wycieczka z przewodnikiem – Stare Miasto',
           desc: 'Spacer z licencjonowanym przewodnikiem tylko dla Ciebie i Twoich bliskich. Rynek, Kościół Mariacki, Droga Królewska i historie, których nie ma w książkach.',
@@ -381,7 +395,7 @@
           title: 'KrakRoam Audio Guide',
           desc: 'Kraków in your headphones. A GPS map, ready-made routes and 60+ short recordings about landmarks, legends and the city’s darker stories. Nothing to install, no group, at your own pace.',
           chips: [['head', 'Phone + headphones'], ['pin', 'GPS map'], ['clock', '14-day access']],
-          priceL: 'from', price: '29 zł', cta: 'Check it out', href: 'audio' },
+          priceL: 'from', price: '29 zł', cta: 'Check it out', href: 'audio', free: ['Free test:', 'listen to 4 recordings'] },
         { img: '/www/img/stare-miasto.jpg', tag: 'Tip-based',
           title: 'Free City Walks',
           desc: 'Join a relaxed group walk through the Old Town with a local guide. Pay what you think it was worth.',
@@ -408,7 +422,7 @@
           title: 'KrakRoam Audioguide',
           desc: 'Krakau in deinen Kopfhörern. Eine Karte mit GPS, fertige Routen und über 60 kurze Aufnahmen über Sehenswürdigkeiten, Legenden und die dunklen Geschichten der Stadt. Ohne App-Installation, ohne Gruppe, in deinem eigenen Tempo.',
           chips: [['head', 'Handy + Kopfhörer'], ['pin', 'Karte mit GPS'], ['clock', '14 Tage Zugang']],
-          priceL: 'ab', price: '29 zł', cta: 'Ansehen', href: 'audio' }
+          priceL: 'ab', price: '29 zł', cta: 'Ansehen', href: 'audio', free: ['Gratis testen:', '4 Aufnahmen anhören'] }
       ]
     };
 
@@ -513,9 +527,16 @@
           '<span class="tag' + (s.tagGold ? ' gold' : '') + '">' + esc(s.tag) + '</span></div>';
         var chips = (s.chips || []).map(function (c) { return '<span class="chip">' + IC[c[0]] + esc(c[1]) + '</span>'; }).join('');
         var price = s.price ? '<div class="price">' + esc(s.priceL || '') + '<b>' + esc(s.price) + '</b></div>' : '<div></div>';
-        return '<a class="svc' + (s.feat ? ' feat' : '') + '" href="' + href + '">' + media +
-          '<div class="svc-body"><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' +
-          '<div class="chips">' + chips + '</div>' +
+        var body = '<div class="svc-body"><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' +
+          '<div class="chips">' + chips + '</div>';
+        // karta z darmowym testem: dwa osobne linki, więc cała karta nie jest jednym <a>
+        if (s.free) {
+          var freeHref = '/audio?lang=' + l;
+          return '<div class="svc' + (s.feat ? ' feat' : '') + '"><a class="media-link" href="' + href + '">' + media + '</a>' + body +
+            '<div class="svc-foot">' + price + '<a class="go big" href="' + href + '">' + esc(s.cta) + ARROW + '</a></div>' +
+            '<a class="free" href="' + freeHref + '">' + IC.head + '<span><b>' + esc(s.free[0]) + '</b> ' + esc(s.free[1]) + '</span>' + ARROW + '</a></div></div>';
+        }
+        return '<a class="svc' + (s.feat ? ' feat' : '') + '" href="' + href + '">' + media + body +
           '<div class="svc-foot">' + price + '<span class="go">' + esc(s.cta) + ARROW + '</span></div></div></a>';
       }).join('');
     }
