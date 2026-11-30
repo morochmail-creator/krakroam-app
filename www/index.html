@@ -131,10 +131,13 @@
   @media (max-width: 860px) {
     .services { grid-template-columns: 1fr; gap: 18px; }
     .svc.feat { flex-direction: column; }
-    .svc.feat .svc-media { min-height: 0; aspect-ratio: 16 / 11; flex: none; }
-    .svc.feat .svc-body { padding: 24px 22px; }
-    .svc.feat h3 { font-size: 25px; }
-    .svc-media .phone { width: 30%; bottom: -26%; }
+    .svc.feat .svc-media { min-height: 0; aspect-ratio: 16 / 8.5; flex: none; }
+    .svc.feat h3 { font-size: 23px; }
+    .svc.feat p { font-size: 15px; line-height: 1.5; }
+    .svc.feat .svc-body { padding: 18px 18px 18px; }
+    .svc.feat .chips { margin-top: 12px; gap: 6px; }
+    .svc.feat .svc-foot { margin-top: 0; padding-top: 16px; }
+    .svc-media .phone { width: 26%; bottom: -40%; }
   }
 
   /* ---------- O NAS ---------- */
@@ -236,7 +239,7 @@
       <h1><span data-i18n="h1a"></span> <em data-i18n="h1b"></em></h1>
       <p data-i18n="heroP"></p>
       <div class="btns">
-        <a class="btn btn-gold" href="#oferta"><span data-i18n="ctaOffer"></span>
+        <a class="btn btn-gold" href="#services"><span data-i18n="ctaOffer"></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       </div>
     </div>
@@ -570,7 +573,7 @@
         if (!t) return;
         e.preventDefault();
         requestAnimationFrame(function () {
-          var y = a.getAttribute('href') === '#start' ? 0 : t.getBoundingClientRect().top + window.pageYOffset - 70;
+          var y = a.getAttribute('href') === '#start' ? 0 : t.getBoundingClientRect().top + window.pageYOffset - 82;
           window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
           try { history.replaceState(null, '', a.getAttribute('href')); } catch (x) {}
         });
