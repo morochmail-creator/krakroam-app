@@ -1579,6 +1579,15 @@
     position: relative; display: flex; flex-direction: column; gap: 6px;
     background: var(--paper-2); border-radius: 16px; padding: 8px 10px 8px;
   }
+  /* Pektus (2026-11-30): apka z ekranu głównego (bez paska adresu) — na dole zostawał pusty pas nad kreską iPhone'a.
+     Tam odtwarzacz schodzi niżej i wypełnia ten pas; w zwykłej przeglądarce nic się nie zmienia (brak klasy standalone) */
+  html.standalone #sheet.open:not(.peek) { padding-bottom: 6px; }
+  html.standalone #sheet.open:not(.peek) #sheet-full-content { padding-bottom: 0; }
+  html.standalone #sheet.open:not(.peek) #player {
+    gap: 10px; padding-top: 12px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px) * 0.75);
+    border-radius: 16px 16px 26px 26px;
+  }
   #player.no-audio #progress-wrap, #player.no-audio #play-btn, #player.no-audio #stop-btn,
   #player.no-audio #speed-toggle, #player.no-audio #vol-btn { opacity: 0.4; pointer-events: none; }
   /* wiersz: [głośnik] 0:00 ——pasek—— 1:09 [prędkość] */
