@@ -6206,7 +6206,7 @@ function loadRouteIntroPhotos(key) {
     b.className = 'ri-photo';
     const img = document.createElement('img');
     img.alt = it.label; img.decoding = 'async';
-    if (i > 1) img.loading = 'lazy';
+    // bez loading='lazy': w poziomym pasku iOS Safari potrafił nie doładować zdjęcia po przewinięciu
     b.classList.add('is-loading');
     img.onload = img.onerror = () => b.classList.remove('is-loading');
     img.src = it.src;
