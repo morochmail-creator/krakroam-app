@@ -1305,42 +1305,79 @@
   }
   #sheet { touch-action: none; } /* panel da się przeciągać palcem z dowolnego miejsca */
   #sheet.open { transform: translateY(0); }
-  #sheet.peek { padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
-  /* apka dodana do ekranu głównego (pełny ekran): zwinięty pasek bez dużej pustki pod spodem — w przeglądarce zostaje po staremu */
-  html.standalone #sheet.peek { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px) * 0.5); }
-  #sheet.peek #sheet-peek-bar,
-  #sheet.peek #sheet-grab,
-  #sheet.peek #sheet-close { pointer-events: auto; }
+  /* ---------- Zwinięty panel = pływający mini-odtwarzacz (karta nad mapą, jak w aplikacjach muzycznych) ---------- */
+  #sheet.peek {
+    background: transparent; border: none; box-shadow: none; border-radius: 0;
+    padding: 0 10px calc(14px + env(safe-area-inset-bottom, 0px));
+    pointer-events: none; /* puste brzegi wokół karty nie zasłaniają mapy */
+  }
+  /* apka dodana do ekranu głównego (pełny ekran): karta bliżej dołu */
+  html.standalone #sheet.peek { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px) * 0.6); }
+  #sheet.peek #sheet-peek-bar { pointer-events: auto; }
+  #sheet.peek #sheet-grab, #sheet.peek #sheet-close { display: none; } /* stuknięcie w kartę = rozwinięcie */
   #sheet.peek #sheet-full-content { display: none; }
   @keyframes sheet-fade-in { from { opacity: 0; } to { opacity: 1; } }
-  #sheet-full-content.fade-in, #sheet-peek-bar.fade-in { animation: sheet-fade-in 0.22s ease both; }
+  @keyframes peek-pop-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+  #sheet-full-content.fade-in { animation: sheet-fade-in 0.22s ease both; }
+  #sheet-peek-bar.fade-in { animation: peek-pop-in 0.26s cubic-bezier(.32,.72,0,1) both; }
   #sheet-peek-bar {
-    display: none; align-items: center; gap: 8px; position: relative;
-    min-height: 54px;
-    padding: 4px 2px 12px; color: var(--ink); font-size: 14.5px; font-weight: 700;
-    cursor: pointer; touch-action: none;
+    display: none; align-items: center; gap: 6px; position: relative; overflow: hidden;
+    min-height: 68px; padding: 9px 8px 12px 9px;
+    background: var(--paper); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(20,17,13,0.28), 0 2px 6px rgba(20,17,13,0.12);
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent;
   }
+  :root[data-theme="dark"] #sheet-peek-bar { background: #26231f; border-color: #3b372f; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
   #sheet.peek #sheet-peek-bar { display: flex; }
+  /* miniatura zdjęcia nagrania (gdy brak zdjęcia: słuchawki na złotym tle) */
+  #peek-thumb {
+    flex-shrink: 0; position: relative; width: 50px; height: 50px; border-radius: 13px; margin-right: 4px;
+    background: var(--brass-tint) center / cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+  }
+  #peek-thumb > svg { width: 24px; height: 24px; stroke: var(--brass-deep); fill: none; }
+  #peek-thumb.has-photo > svg { display: none; }
+  /* "teraz gra": skaczące paski na miniaturze */
+  #peek-eq {
+    position: absolute; inset: 0; border-radius: inherit; background: rgba(20,17,13,0.42);
+    display: none; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 14px;
+  }
+  #peek-eq i { width: 4px; height: 18px; border-radius: 2px; background: #fff; transform-origin: bottom; animation: peek-eq 0.9s ease-in-out infinite; }
+  #peek-eq i:nth-child(2) { animation-delay: -0.3s; }
+  #peek-eq i:nth-child(3) { animation-delay: -0.6s; }
+  @keyframes peek-eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+  #sheet-peek-bar.is-playing #peek-eq { display: flex; }
+  #peek-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  #sheet-peek-label, #sheet-peek-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #sheet-peek-sub { font-size: 12.5px; font-weight: 600; color: var(--ink-dim); letter-spacing: 0; }
+  #peek-time { font-variant-numeric: tabular-nums; }
+  #peek-time:empty { display: none; }
+  #peek-place:not(:empty) + #peek-time:not(:empty)::before { content: " · "; }
+  #peek-next-btn, #peek-back-btn {
+    flex-shrink: 0; width: 38px; height: 44px; border-radius: 12px;
+    background: none; border: none; cursor: pointer; color: var(--ink); padding: 0;
+    display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent;
+  }
+  #peek-next-btn:active, #peek-back-btn:active { background: var(--paper-2); }
+  #peek-next-btn svg { width: 19px; height: 19px; fill: currentColor; }
+  #peek-back-btn svg { width: 22px; height: 22px; fill: currentColor; }
+  #peek-next-btn:disabled { opacity: 0.3; cursor: default; }
   #peek-play-btn {
     flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%;
     background: var(--brass); border: none; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(217,162,57,0.45); transition: transform 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
   }
+  #peek-play-btn:active { transform: scale(0.92); }
   #peek-play-btn svg { width: 18px; height: 18px; fill: #14110d; }
-  #peek-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  #sheet-peek-label, #sheet-peek-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #sheet-peek-sub { font-size: 12px; font-weight: 600; color: var(--ink-dim); }
-  #peek-next-btn, #peek-back-btn {
-    flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
-    background: var(--paper-2); border: none; cursor: pointer; color: var(--ink);
-    display: flex; align-items: center; justify-content: center;
-  }
-  #peek-next-btn svg { width: 17px; height: 17px; fill: currentColor; }
-  #peek-back-btn svg { width: 22px; height: 22px; fill: currentColor; }
-  #peek-next-btn:disabled { opacity: 0.35; cursor: default; }
-  #peek-progress { position: absolute; left: 2px; right: 2px; bottom: 3px; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
-  #peek-progress-fill { height: 100%; width: 0%; background: var(--brass-deep); }
-  #peek-seek { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; touch-action: none; cursor: pointer; }
+  /* postęp nagrania: cienka złota linia przy dolnej krawędzi karty */
+  #peek-progress { position: absolute; left: 14px; right: 14px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  #peek-progress-fill { height: 100%; width: 0%; border-radius: 2px; background: var(--brass); }
+  #peek-seek { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; touch-action: none; cursor: pointer; }
 
   #sheet-kicker { font-size: 11.5px; font-weight: 700; color: var(--brass-deep); margin-bottom: 2px; }
   #sheet-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -2023,11 +2060,12 @@
     </button>
     <div id="sheet-grab" aria-hidden="true"></div>
     <div id="sheet-peek-bar">
+      <span id="peek-thumb"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"></path></svg><span id="peek-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+      <div id="peek-text"><span id="sheet-peek-label">—</span><span id="sheet-peek-sub"><span id="peek-place"></span><span id="peek-time"></span></span></div>
+      <button id="peek-back-btn" aria-label="Cofnij o 10 sekund"><svg class="skip" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 8.4A8.2 8.2 0 1 1 3.8 12.5"></path><polyline points="3.5,3.8 5.2,8.4 9.8,6.8"></polyline><text x="12" y="15.6" text-anchor="middle" font-size="8.5" font-weight="800" font-family="sans-serif" fill="currentColor" stroke="none">10</text></svg></button>
       <button id="peek-play-btn" aria-label="Odtwórz/Pauza">
         <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>
       </button>
-      <div id="peek-text"><span id="sheet-peek-label">—</span><span id="sheet-peek-sub"></span></div>
-      <button id="peek-back-btn" aria-label="Cofnij o 10 sekund"><svg class="skip" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 8.4A8.2 8.2 0 1 1 3.8 12.5"></path><polyline points="3.5,3.8 5.2,8.4 9.8,6.8"></polyline><text x="12" y="15.6" text-anchor="middle" font-size="8.5" font-weight="800" font-family="sans-serif" fill="currentColor" stroke="none">10</text></svg></button>
       <button id="peek-next-btn" aria-label="Następne nagranie">
         <svg viewBox="0 0 24 24"><polygon points="5,4 15,12 5,20"></polygon><rect x="16" y="4" width="3" height="16"></rect></svg>
       </button>
@@ -6796,8 +6834,17 @@ function updatePeekLabel() {
   // zwinięty pasek to odtwarzacz, więc pokazuje to, co faktycznie jest wczytane (a nie punkt tylko oglądany w panelu)
   const pp = loadedPoint || currentPoint, ti = loadedPoint ? loadedTrackIndex : currentTrackIndex;
   const track = pp.tracks && pp.tracks[ti];
-  document.getElementById('sheet-peek-label').textContent = track ? trackLabel(track) : pointName(pp);
-  document.getElementById('sheet-peek-sub').textContent = pointName(pp);
+  const label = track ? trackLabel(track) : pointName(pp);
+  document.getElementById('sheet-peek-label').textContent = label;
+  // nazwa miejsca pod tytułem tylko wtedy, gdy różni się od tytułu (bez "Rynek Główny / Rynek Główny")
+  document.getElementById('peek-place').textContent = pointName(pp) === label ? '' : pointName(pp);
+  // miniatura: zdjęcie tego nagrania
+  const thumb = document.getElementById('peek-thumb');
+  let mini = null;
+  try { mini = photoMiniSrc(trackPhotoSrc(track)); } catch (_) {}
+  thumb.style.backgroundImage = mini ? 'url("' + mini + '")' : '';
+  thumb.classList.toggle('has-photo', !!mini);
+  showTimes(audioEl.currentTime);
 }
 document.getElementById('sheet-peek-bar').addEventListener('click', () => { if (sheetDragMoved) return; sfx.play('menuUp'); sheetMove.expand(); });
 
@@ -7133,6 +7180,9 @@ function refreshPlayerView() {
   showTimes(audioEl.currentTime);
 }
 function showTimes(cur) {
+  // czas na zwiniętym pasku: zawsze nagranie, które jest wczytane (gra lub stoi)
+  const pd = trackDuration(), pt = document.getElementById('peek-time');
+  if (pt) pt.textContent = (audioEl.src && pd) ? fmtTime(audioEl.currentTime) + ' / ' + fmtTime(pd) : '';
   if (viewingOther()) {
     const vd = viewedTrackTotal();
     timeCurrent.textContent = '0:00';
@@ -7158,6 +7208,7 @@ function setPlayIcon(isPlaying) {
   playBtn.innerHTML = (isPlaying && viewingOther()) ? '<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg>' : icon;
   const peekPlayBtn = document.getElementById('peek-play-btn');
   if (peekPlayBtn) peekPlayBtn.innerHTML = icon;
+  document.getElementById('sheet-peek-bar').classList.toggle('is-playing', !!isPlaying); // skaczące paski na miniaturze
 }
 
 function togglePlayPause(viewed) {
