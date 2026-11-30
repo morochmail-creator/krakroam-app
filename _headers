@@ -1,0 +1,10 @@
+/audio/pl/*
+  Cache-Control: public, max-age=86400
+/audio/en/*
+  Cache-Control: public, max-age=86400
+/audio/de/*
+  Cache-Control: public, max-age=86400
+/foto/*
+  Cache-Control: public, max-age=86400
+/sw.js
+  Cache-Control: no-cache

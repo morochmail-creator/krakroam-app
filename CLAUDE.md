@@ -23,9 +23,10 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 | `lib/leaflet-rotate-0.2.8.js` | Obracanie mapy (kopia lokalna, działa offline) |
 | `sw.js` | Service worker: cache apki, bibliotek, kafelków (max 2500), audio. Przy zmianach podbij `VERSION` |
 | `manifest.json`, `icon-*.png` | PWA / „Dodaj do ekranu głównego” |
-| `vercel.json` | Routing (patrz niżej) |
+| `vercel.json` | Routing na Vercelu (patrz niżej) |
+| `functions/_middleware.js`, `_headers` | Ten sam routing i cache na Cloudflare Pages (przenosiny z Vercela w toku). Zmieniasz routing → zmień w obu miejscach |
 
-## Routing (vercel.json)
+## Routing (vercel.json; na Cloudflare: functions/_middleware.js + _headers)
 - Host `krakroam.pl` / `www.krakroam.pl`: `/` → `/www/index.html`; `/www*` przekierowuje na `/`.
 - Każdy inny host (app.krakroam.pl): `/` i `/index.html` → `/app.html`.
 - `/audio` → `/audio/index.html`.
