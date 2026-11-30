@@ -93,7 +93,7 @@ async function checkout(req, env) {
     'line_items[0][price_data][currency]': 'pln',
     'line_items[0][price_data][unit_amount]': String(PRICE_GROSZE),
     'line_items[0][price_data][product_data][name]': PRODUCT[lang],
-    success_url: origin + '/audio?paid=1&lang=' + lang,
+    success_url: 'https://app.krakroam.pl/?paid_session={CHECKOUT_SESSION_ID}&lang=' + lang,
     cancel_url: origin + '/audio?lang=' + lang,
   };
   for (const [k, v] of Object.entries(meta)) {
@@ -201,6 +201,24 @@ async function redeem(req, env) {
   return json({ ok: true, expires: row.expires_at });
 }
 
+// POST /api/claim {session_id} -> {ok, code, expires} (po płatności apka od razu dostaje kod)
+async function claim(req, env) {
+  const body = await req.json().catch(() => ({}));
+  const sid = String(body.session_id || '');
+  if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) return json({ ok: false, reason: 'invalid' }, 400);
+  let row = await env.DB.prepare('SELECT code, status, expires_at FROM orders WHERE session_id=?').bind(sid).first();
+  if (!row) {
+    // webhook jeszcze nie doszedł: pytamy Stripe i jeśli opłacone, realizujemy od razu
+    const s = await stripe(env, 'checkout/sessions/' + sid);
+    if (s.payment_status !== 'paid') return json({ ok: false, reason: 'pending' });
+    await fulfill(env, s);
+    row = await env.DB.prepare('SELECT code, status, expires_at FROM orders WHERE session_id=?').bind(sid).first();
+  }
+  if (!row) return json({ ok: false, reason: 'pending' });
+  if (row.status !== 'active') return json({ ok: false, reason: 'refunded' });
+  return json({ ok: true, code: row.code, expires: row.expires_at });
+}
+
 // POST /api/hit {ref} -> liczy skan kodu QR partnera
 async function hit(req, env) {
   const body = await req.json().catch(() => ({}));
@@ -218,6 +236,7 @@ export async function handleApi(req, env) {
     if (path === '/api/checkout') return await checkout(req, env);
     if (path === '/api/stripe-webhook') return await webhook(req, env);
     if (path === '/api/redeem') return await redeem(req, env);
+    if (path === '/api/claim') return await claim(req, env);
     if (path === '/api/hit') return await hit(req, env);
     return json({ error: 'not_found' }, 404);
   } catch (e) {

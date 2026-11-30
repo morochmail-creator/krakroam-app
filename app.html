@@ -8242,7 +8242,30 @@ if (savedLang && savedUnlocked) {
 // jeśli brak zapamiętanego języka — ekran wyboru języka zostaje domyślnie widoczny, nic więcej nie robimy
 
 // link z maila: sprawdzamy kod, zapisujemy i przeładowujemy apkę (wchodzi już odblokowana)
-if (magicCode) {
+// po płatności Stripe wracamy tu z ?paid_session=…: pobieramy kod i od razu wchodzimy do apki
+let paidSession = '';
+try { paidSession = new URLSearchParams(location.search).get('paid_session') || ''; } catch (e) {}
+if (paidSession) {
+  (async () => {
+    for (let i = 0; i < 12; i++) {
+      try {
+        const r = await fetch('/api/claim', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session_id: paidSession }) });
+        const d = await r.json();
+        if (d.ok) {
+          localStorage.setItem('krakroam_unlocked', '1');
+          localStorage.setItem('krakroam_code', d.code);
+          localStorage.setItem('krakroam_exp', String(d.expires));
+          history.replaceState(null, '', location.pathname);
+          location.reload();
+          return;
+        }
+        if (d.reason !== 'pending') break;
+      } catch (e) {}
+      await new Promise(ok => setTimeout(ok, 1500));
+    }
+    history.replaceState(null, '', location.pathname);
+  })();
+} else if (magicCode) {
   (async () => {
     const res = await redeemCode(magicCode);
     if (res.ok) {
