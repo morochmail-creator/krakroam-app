@@ -1,0 +1,9 @@
+.git
+src
+wrangler.jsonc
+.assetsignore
+node_modules
+.wrangler
+CLAUDE.md
+README.md
+vercel.json

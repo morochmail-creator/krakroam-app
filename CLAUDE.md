@@ -24,9 +24,9 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 | `sw.js` | Service worker: cache apki, bibliotek, kafelków (max 2500), audio. Przy zmianach podbij `VERSION` |
 | `manifest.json`, `icon-*.png` | PWA / „Dodaj do ekranu głównego” |
 | `vercel.json` | Routing na Vercelu (patrz niżej) |
-| `functions/_middleware.js`, `_headers` | Ten sam routing i cache na Cloudflare Pages (przenosiny z Vercela w toku). Zmieniasz routing → zmień w obu miejscach |
+| `src/worker.js`, `wrangler.jsonc`, `.assetsignore`, `_headers` | Ten sam routing i cache na Cloudflare Workers (przenosiny z Vercela w toku). Zmieniasz routing → zmień w obu miejscach |
 
-## Routing (vercel.json; na Cloudflare: functions/_middleware.js + _headers)
+## Routing (vercel.json; na Cloudflare: src/worker.js + _headers)
 - Host `krakroam.pl` / `www.krakroam.pl`: `/` → `/www/index.html`; `/www*` przekierowuje na `/`.
 - Każdy inny host (app.krakroam.pl): `/` i `/index.html` → `/app.html`.
 - `/audio` → `/audio/index.html`.
