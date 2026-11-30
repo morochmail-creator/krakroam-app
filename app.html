@@ -6403,14 +6403,18 @@ function viewingOther() {
 }
 
 let sheetPeek = false;
+// rozwijamy zwinięty pasek, a gra nagranie z innego punktu niż oglądany — pokazujemy punkt, którego nagranie leci
+// (razem ze zdjęciem tego punktu; wcześniej zostawało zdjęcie punktu oglądanego)
+function syncSheetToPlaying() {
+  if (!sheetPeek || !loadedPoint || currentPoint === loadedPoint || audioEl.paused || audioEl.ended) return;
+  showPointHeader(loadedPoint);
+  currentPoint = loadedPoint;
+  currentTrackIndex = loadedTrackIndex;
+  renderTrackList();
+  updateTrackPhoto();
+}
 function setSheetPeek(state, freshOpen) {
-  if (!state && !freshOpen && sheetPeek && loadedPoint && currentPoint !== loadedPoint && !audioEl.paused && !audioEl.ended) {
-    // rozwijamy zwinięty pasek, a gra nagranie z innego punktu niż oglądany — pokazujemy punkt, którego nagranie leci
-    showPointHeader(loadedPoint);
-    currentPoint = loadedPoint;
-    currentTrackIndex = loadedTrackIndex;
-    renderTrackList();
-  }
+  if (!state && !freshOpen) syncSheetToPlaying();
   sheetPeek = state;
   sheet.classList.toggle('peek', state);
   if (!state) requestAnimationFrame(fitTrackList);
@@ -6885,6 +6889,7 @@ const sheetMove = (function () {
   function watch(ms) { clearTimeout(watchdog); watchdog = setTimeout(settle, ms || 700); }
   // rozwijanie: panel w pełnej wysokości, schowany tak, że widać tylko miejsce zwiniętego paska
   function expandStart() {
+    syncSheetToPlaying(); // treść grającego punktu już od początku wysuwania (bez przeskoku na końcu)
     const h = heights(), hidden = h.fullH - h.peekH;
     sheet.classList.remove('peek'); sheetBackdrop.classList.remove('peek');
     fadeIn(fullEl);
