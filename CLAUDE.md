@@ -84,3 +84,5 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 ## Języki
 - Apka, strona www i /audio: **pl, en, de**. Każdy nowy tekst dopisz we wszystkich trzech (`TRANSLATIONS`, `T` w www/audio, `PLACE_NAMES`/`TITLE_TR`, `ROUTE_INTRO_CONTENT`, `PHOTO_INFO` cap/desc).
 - Nagrania: pl, en (lektor Ellis) i de (lektor Viktor; na razie tylko główne Starego Miasta, lista `DE_AUDIO`). Gdy brak niemieckiego nagrania, po niemiecku gra **angielskie** (getter `audio` przy `EN_AUDIO`/`DE_AUDIO`; próbki na /audio tak samo).
+
+- Hosting: Cloudflare Workers (git → auto deploy z main). Sekrety w Cloudflare → Runtime variables and secrets.
