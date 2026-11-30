@@ -1547,16 +1547,17 @@
   }
 
   #track-list {
-    display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px;
-    max-height: var(--track-list-h, 168px); overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;
+    max-height: var(--track-list-h, 200px); overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   }
   #track-list.scrollable {
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), rgba(0,0,0,0.35) 100%);
     mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), rgba(0,0,0,0.35) 100%);
   }
   .track-row {
+    /* Pektus (2026-11-30): trochę większe wiersze, łatwiej trafić palcem (min. ~48 px wysokości) */
     display: flex; align-items: center; gap: 12px;
-    padding: 9px 12px; border-radius: 12px; flex-shrink: 0;
+    padding: 12px 14px; min-height: 48px; border-radius: 13px; flex-shrink: 0;
     background: var(--paper-2); border: 1.5px solid transparent;
     cursor: pointer; text-align: left;
     transition: background 0.12s ease, border-color 0.12s ease;
@@ -1565,14 +1566,14 @@
   .track-row.active { background: var(--brass-tint); border-color: var(--brass); }
   .track-row .tr-num {
     flex-shrink: 0;
-    font-size: 15px; font-weight: 800; color: var(--brass-deep);
-    min-width: 26px;
+    font-size: 16px; font-weight: 800; color: var(--brass-deep);
+    min-width: 28px;
   }
   .track-row.active .tr-num { color: var(--brass-deep); }
-  .track-row .tr-name { font-size: 13.5px; font-weight: 600; color: var(--ink); flex: 1; }
-  .track-row .tr-icon { flex-shrink: 0; width: 16px; height: 16px; color: var(--ink-dim); }
+  .track-row .tr-name { font-size: 15px; font-weight: 600; color: var(--ink); flex: 1; }
+  .track-row .tr-icon { flex-shrink: 0; width: 18px; height: 18px; color: var(--ink-dim); }
   .track-row.active .tr-icon { color: var(--brass-deep); }
-  .track-row .tr-check { flex-shrink: 0; width: 17px; height: 17px; stroke: var(--brass-deep); }
+  .track-row .tr-check { flex-shrink: 0; width: 19px; height: 19px; stroke: var(--brass-deep); }
 
   #player {
     position: relative; display: flex; flex-direction: column; gap: 6px;
@@ -7095,7 +7096,7 @@ sheetBackdrop.addEventListener('click', () => sheetMove.collapse()); // kliknię
 function fitTrackList() {
   // zwinięty panel ma display:none → wiersze mają 0 px; wtedy NIE ustawiamy wysokości (inaczej lista zostaje ściśnięta do 15 px)
   const row = trackListEl.querySelector('.track-row');
-  if (row && row.offsetHeight > 0) trackListEl.style.setProperty('--track-list-h', Math.round(row.offsetHeight * 3.5 + 5 * 3) + 'px');
+  if (row && row.offsetHeight > 0) trackListEl.style.setProperty('--track-list-h', Math.round(row.offsetHeight * 3.5 + 6 * 3) + 'px');
   else trackListEl.style.removeProperty('--track-list-h');
   trackListEl.classList.toggle('scrollable', trackListEl.scrollHeight > trackListEl.clientHeight + 2);
 }
