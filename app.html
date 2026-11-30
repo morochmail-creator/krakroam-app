@@ -1396,25 +1396,24 @@
 
   #sheet-title-row { flex-wrap: nowrap; }
   #sheet-title { flex: 1; min-width: 0; }
-  /* "Prowadź" — niebieska pigułka z podpisem (samo kółko z ludzikiem było przeoczane) */
-  #sheet-goto-btn {
-    flex-shrink: 0; height: 42px; padding: 0 15px 0 11px; gap: 6px; border-radius: 999px;
-    background: var(--route); border: 2px solid #fff;
-    box-shadow: 0 4px 14px rgba(31,111,224,0.55);
+  /* rząd przycisków pod zdjęciem: "Prowadź" (niebieski) + "Kolejny punkt" (złoty), każdy z podpisem */
+  #sheet-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+  #sheet-actions:not(:has(button:not(.hidden))) { display: none; } /* oba schowane = bez pustego rzędu */
+  #sheet-goto-btn, #sheet-nextpt-btn {
+    flex: 1 1 0; min-width: 0; height: 44px; padding: 0 12px; gap: 7px; border-radius: 14px; border: none;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
-    font: 800 14.5px 'Inter', sans-serif; color: #fff; letter-spacing: -0.01em; white-space: nowrap;
+    font: 800 14.5px 'Inter', sans-serif; letter-spacing: -0.01em; white-space: nowrap;
+    transition: transform 0.1s ease; -webkit-tap-highlight-color: transparent;
   }
-  #sheet-goto-btn:active { transform: scale(0.95); }
+  #sheet-goto-btn { background: var(--route); color: #fff; box-shadow: 0 3px 10px rgba(31,111,224,0.35); }
+  #sheet-goto-btn:active, #sheet-nextpt-btn:active { transform: scale(0.97); }
+  #sheet-actions .btn-label { overflow: hidden; text-overflow: ellipsis; }
   #sheet-goto-btn.hidden { display: none; }
   /* "Kolejny punkt" (tylko w trybie trasy) — złoty, żeby nie mylił się z niebieskim "prowadź mnie tutaj" */
-  #sheet-nextpt-btn {
-    flex-shrink: 0; width: 40px; height: 40px; padding: 0; border-radius: 50%;
-    background: var(--brass); border: none;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
-  }
+  #sheet-nextpt-btn { background: var(--brass); color: #14110d; }
   #sheet-nextpt-btn.hidden { display: none; }
-  #sheet-nextpt-btn svg { width: 21px; height: 21px; stroke: #14110d; }
-  #sheet-goto-btn svg { width: 20px; height: 20px; stroke: #fff; }
+  #sheet-nextpt-btn svg { width: 21px; height: 21px; stroke: #14110d; flex-shrink: 0; }
+  #sheet-goto-btn svg { width: 20px; height: 20px; stroke: #fff; flex-shrink: 0; }
 
   /* miniaturka zdjęcia do nagrania — klik powiększa na cały ekran */
   #sheet-photo-btn {
@@ -2097,6 +2096,14 @@
       <div id="sheet-kicker">Punkt główny</div>
       <div id="sheet-title-row">
         <h2 id="sheet-title">—</h2>
+        <button id="sheet-photo-btn" aria-label="Zdjęcie">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+        </button>
+      </div>
+
+      </div>
+      <!-- przyciski pod zdjęciem (wcześniej leżały na zdjęciu i je zasłaniały) -->
+      <div id="sheet-actions">
         <button id="sheet-goto-btn" class="hidden" aria-label="Prowadź mnie tutaj">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="13" cy="4" r="2"></circle>
@@ -2108,13 +2115,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2.5 13h11"></path><polyline points="9.5,9 13.5,13 9.5,17"></polyline>
             <path d="M18 20V4"></path><path d="M18 4.5l4 2-4 2"></path>
-          </svg>
+          </svg><span class="btn-label" data-t="nextPointBtn">Kolejny punkt</span>
         </button>
-        <button id="sheet-photo-btn" aria-label="Zdjęcie">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>
-        </button>
-      </div>
-
       </div>
 
       <div id="track-list"></div>
