@@ -1400,21 +1400,21 @@
   #sheet-actions { display: flex; gap: 8px; margin: -2px 0 10px; }
   #sheet-actions:not(:has(button:not(.hidden))) { display: none; } /* oba schowane = bez pustego rzędu */
   #sheet-goto-btn, #sheet-nextpt-btn {
-    flex: 0 1 auto; min-width: 0; height: 36px; padding: 0 14px 0 11px; gap: 6px; border-radius: 999px; border: none;
+    flex: 1 1 0; max-width: calc(50% - 4px); min-width: 0; height: 40px; padding: 0 12px; gap: 7px; border-radius: 12px; border: none;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
-    font: 700 13.5px 'Inter', sans-serif; letter-spacing: -0.01em; white-space: nowrap;
+    font: 750 14px 'Inter', sans-serif; letter-spacing: -0.01em; white-space: nowrap;
     transition: transform 0.1s ease; -webkit-tap-highlight-color: transparent;
   }
-  /* małe pigułki: "Prowadź" pełny niebieski (najważniejszy), "Kolejny punkt" jaśniejszy złoty */
+  /* średnie przyciski, każdy na pół szerokości (sam "Prowadź" też pół — cały pasek był za ciężki) */
   #sheet-goto-btn { background: var(--route); color: #fff; }
   #sheet-goto-btn:active, #sheet-nextpt-btn:active { transform: scale(0.97); }
   #sheet-actions .btn-label { overflow: hidden; text-overflow: ellipsis; }
   #sheet-goto-btn.hidden { display: none; }
   /* "Kolejny punkt" (tylko w trybie trasy) — złoty, żeby nie mylił się z niebieskim "prowadź mnie tutaj" */
-  #sheet-nextpt-btn { background: var(--brass-tint); color: var(--brass-deep); }
+  #sheet-nextpt-btn { background: var(--brass); color: #14110d; }
   #sheet-nextpt-btn.hidden { display: none; }
-  #sheet-nextpt-btn svg { width: 18px; height: 18px; stroke: currentColor; flex-shrink: 0; }
-  #sheet-goto-btn svg { width: 18px; height: 18px; stroke: currentColor; flex-shrink: 0; }
+  #sheet-nextpt-btn svg { width: 19px; height: 19px; stroke: currentColor; flex-shrink: 0; }
+  #sheet-goto-btn svg { width: 19px; height: 19px; stroke: currentColor; flex-shrink: 0; }
 
   /* miniaturka zdjęcia do nagrania — klik powiększa na cały ekran */
   #sheet-photo-btn {
