@@ -532,6 +532,15 @@
       document.getElementById('bb-sub').textContent = d.rec60 + ' · PL, EN, DE · ' + d.days7;
       document.getElementById('bb-price').innerHTML = '· <s class="old">' + OLD_PRICE[opt] + '</s>' + PRICE[opt] + ' zł';
     }
+    // zrzuty ekranu w telefonach: osobne dla każdego języka (apka-<nazwa>-en.webp / -de.webp; polskie bez dopisku)
+    function shotLang(l) {
+      document.querySelectorAll('.phone img').forEach(function (im) {
+        var cur = im.getAttribute('data-src') || im.getAttribute('src') || '';
+        if (!im.dataset.base) im.dataset.base = cur.replace(/-(en|de)\.webp$/, '.webp');
+        var want = l === 'pl' ? im.dataset.base : im.dataset.base.replace(/\.webp$/, '-' + l + '.webp');
+        if (im.hasAttribute('data-src')) im.setAttribute('data-src', want); else if (cur !== want) im.src = want;
+      });
+    }
     function set(l) {
       lang = l; var d = T[l];
       document.documentElement.lang = HTML_LANG[l]; document.title = d.title;
@@ -541,6 +550,7 @@
       flag.innerHTML = FLAGS[l] + l.toUpperCase();
       payLabel(); routeDesc();
       if (window.sampleLang) window.sampleLang(l);
+      shotLang(l);
       try { localStorage.setItem('krakroam_site_lang', l); } catch (e) {}
     }
 
