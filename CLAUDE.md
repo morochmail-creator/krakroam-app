@@ -17,7 +17,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 | `app.html` | Cała apka (HTML+CSS+JS w jednym pliku) → app.krakroam.pl |
 | `www/index.html` (+`www/img/`) | Strona-wizytówka → krakroam.pl / www.krakroam.pl |
 | `audio/index.html` | Strona sprzedaży („kup audioprzewodnik”) → `/audio` (`/kup` = 404) |
-| `audio/pl/`, `audio/en/` (+`dodatkowe/`) | Nagrania MP3 (mono, 64 kbps). Nazwa = pole `audio` w POINTS |
+| `audio/pl/`, `audio/en/`, `audio/de/` (+`dodatkowe/`) | Nagrania MP3 (mono, 64 kbps). Nazwa = pole `audio` w POINTS (de: lista `DE_AUDIO`) |
 | `foto/<nazwa mp3>.webp`, `foto/mini/` | Zdjęcia do nagrań (max 800 px, WebP) i miniatury; `trasa-*.jpg` = zdjęcia tras |
 | `muzyka/` | Muzyka w tle pod lektorem |
 | `lib/leaflet-rotate-0.2.8.js` | Obracanie mapy (kopia lokalna, działa offline) |
@@ -63,7 +63,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 - ~5184 **Przypomnienie o lokalizacji**: `updateGpsOffState`, `showPermHelp`, `retryLocationAccess`
 - ~5287 **Pasek nawigacji (góra)**: `startNavigation` (~5343), `stopNavigation`, `showArrivalToast`, `nextMainPoint`, `updateNextPointBtn`
 - ~5524 **Obracanie mapy**: `resetNorth`, `straightenMap`
-- ~5603 **Menu dzielnic/tras**: `selectDistrict`, `ROUTE_INTRO_CONTENT`, `openRouteIntro` (lektor: `NARRATORS`, `DE_AUDIO_READY`), karuzela, `openHomeMenu`, wybór języka i start apki (~6040–6087)
+- ~5603 **Menu dzielnic/tras**: `selectDistrict`, `ROUTE_INTRO_CONTENT`, `openRouteIntro` (lektor: `NARRATORS`), karuzela, `openHomeMenu`, wybór języka i start apki (~6040–6087)
 - ~6117 **SHEET (panel punktu)**: `PHOTO_INFO`, `updateTrackPhoto`, przeglądarka zdjęć `openPhotoViewer`, przeciąganie panelu, `openSheet` (~6743), `renderTrackList`, `loadTrack` (~6829)
 - ~6856 **AUDIO PLAYER**: `togglePlayPause`, postęp trasy `markPointDone`, `renderRouteList` (lista punktów; w free roam pogrupowana trasami: nagłówki `.rl-route`), autoplay `setAutoplay`, odzyskiwanie po błędzie, `goTrack`, `setVolume`, prędkość `applyPlaybackRate`
 - ~7534 **Muzyka w tle**: `MUSIC_TRACKS`, `MUSIC_LEVEL`, `musicFadeTo`, `musicSync`, `updateMusicUI`
@@ -79,4 +79,4 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 
 ## Języki
 - Apka, strona www i /audio: **pl, en, de**. Każdy nowy tekst dopisz we wszystkich trzech (`TRANSLATIONS`, `T` w www/audio, `PLACE_NAMES`/`TITLE_TR`, `ROUTE_INTRO_CONTENT`, `PHOTO_INFO` cap/desc).
-- Nagrania są tylko pl i en. Po niemiecku apka i próbki na /audio grają **angielskie** nagrania (getter `audio` przy `EN_AUDIO`).
+- Nagrania: pl, en (lektor Ellis) i de (lektor Viktor; na razie tylko główne Starego Miasta, lista `DE_AUDIO`). Gdy brak niemieckiego nagrania, po niemiecku gra **angielskie** (getter `audio` przy `EN_AUDIO`/`DE_AUDIO`; próbki na /audio tak samo).

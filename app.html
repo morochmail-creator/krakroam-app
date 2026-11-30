@@ -2581,7 +2581,6 @@ const TRANSLATIONS = {
     riMain: "Hauptstationen", riExtra: "Zusatzpunkte", riTime: "Gehzeit", riTimeVal: "1,5–2 Std.", riKm: "Länge der Route",
     riHoursTitle: "Erkunde, wann du willst",
     riVoice: "Sprecher: <b>{v}</b>",
-    riVoiceEnAudio: "Sprecher: <b>{v}</b> (Aufnahmen auf Englisch)",
     riMore: "Mehr lesen", riLess: "Weniger anzeigen", riFirstPhoto: "Wawelhügel",
     routeIntroSeeLabel: "Highlights der Route:",
     routeIntroStart: "Los geht's!",
@@ -4077,6 +4076,8 @@ const POINTS = CURRENT_ROUTE === 'kazimierz' ? POINTS_KAZIMIERZ : CURRENT_ROUTE 
 
 // Angielskie nagrania: audio/en/<ta sama nazwa co po polsku>.mp3. Po przełączeniu na angielski track.audio wskazuje angielski plik;
 // jeśli angielskiej wersji jeszcze nie ma, audio jest puste (apka pokazuje "brak nagrania"). Polska ścieżka zostaje w track.audioPl (np. do nazw zdjęć).
+// niemieckie nagrania (lektor Viktor): audio/de/<ta sama nazwa co po polsku>.mp3
+const DE_AUDIO = new Set(['0_1_Poczatki_Krakowa', '0_2_Miasto_Ksiazat', '0_3_Miasto_Krolow', '0_4_Krakow_bez_Krola', '0_5_Obwarzanek_Krakowski', '10_0_Wieza_Ratuszowa', '10_1_Piwnice_tortury_i_kat', '10_2_Krwawy_Burmistrz', '10_3_Eros_Bendato', '11_0_Collegium_Maius', '11_1_Dziedziniec', '11_2_Mikolaj_Kopernik', '11_3_Dawne_zycie_akademickie', '12_0_Kosciol_Franciszkanow', '12_1_Stanislaw_Wyspianski', '12_2_Polichromia_Wyspianskiego', '12_3_Witraze_Wyspianskiego', '12_4_Arcybractwo_Meki_Panskiej', '13_0_Okol', '13_1_Ulica_Grodzka', '13_2_Dom_Wita_Stwosza', '14_0_Kosciol_sw_Andrzeja', '14_1_Kosciol_sw_Piotra_i_Pawla', '14_2_Plac_i_Kolumna', '15_0_Historia_Wzgorza', '15_1_Wawel_bez_krolow', '15_2_Legenda_o_Wandzie', '16_0_Historia_katedry', '16_1_Kosci_przy_wejsciu', '16_2_Kaplica_Zygmuntowska', '16_3_Dzwon_Zygmunt', '16_4_Krypty', '17_0_Zycie_na_zamku', '17_1_Stanczyk', '17_2_Ucieczka_Henryka_Walezego', '17_3_Zaginione_miasteczko_wawelskie', '18_0_Renesansowy_zamek', '18_1_Urwany_fryz', '18_2_Zygmunt_III_i_alchemia', '18_3_Turnieje_Rycerskie', '18_4_Arrasy', '18_5_Muzeum', '1_0_Rynek_Glowny', '1_1_Sredniowieczny_Rynek', '1_2_Wspolczesny_Rynek', '2_0_Historia_sukiennic', '2_1_Renesansowe_Sukiennice', '2_2_Sukiennice_dzisiaj', '2_3_Podziemia_rynku', '3_0_Historia_Kosciola_Mariackiego', '3_1_Legenda_o_trebaczu', '3_2_Wnetrze_Kosciola', '3_3_Oltarz_Wita_Stwosza', '4_0_Plac_Mariacki', '4_1_Kuny', '5_0_Historia_Malego_Rynku', '5_1_Pierwsza_polska_gazeta', '5_2_Maly_Rynek_dzisiaj', '6_0_Historia_Placu', '6_1_Teatr_Slowackiego', '6_2_Wielkie_Premiery', '6_3_Ludwik_Solski', '7_0_Historia_Plant', '7_1_Galeria_Pomnikow', '7_2_Planty_Dzisiaj', '8_0_Sredniowieczne_Mury', '8_1_Brama_Florianska', '8_2_Barbakan', '8_3_Marcin_Oracewicz', '8_4_Cechy_krakowskie', '9_0_Muzeum_Czartoryskich', '9_1_Zaulek_ksiazat_Czartoryskich']);
 const EN_AUDIO = new Set(['0_1_Poczatki_Krakowa', '0_2_Miasto_Ksiazat', '0_3_Miasto_Krolow', '0_4_Krakow_bez_Krola', '0_5_Obwarzanek_Krakowski', '10_0_Wieza_Ratuszowa', '10_1_Piwnice_tortury_i_kat', '10_2_Krwawy_Burmistrz', '10_3_Eros_Bendato', '11_0_Collegium_Maius', '11_1_Dziedziniec', '11_2_Mikolaj_Kopernik', '11_3_Dawne_zycie_akademickie', '12_0_Kosciol_Franciszkanow', '12_1_Stanislaw_Wyspianski', '12_2_Polichromia_Wyspianskiego', '12_3_Witraze_Wyspianskiego', '12_4_Arcybractwo_Meki_Panskiej', '13_0_Okol', '13_1_Ulica_Grodzka', '13_2_Dom_Wita_Stwosza', '14_0_Kosciol_sw_Andrzeja', '14_1_Kosciol_sw_Piotra_i_Pawla', '14_2_Plac_i_Kolumna', '15_0_Historia_Wzgorza', '15_1_Wawel_bez_krolow', '15_2_Legenda_o_Wandzie', '16_0_Historia_katedry', '16_1_Kosci_przy_wejsciu', '16_2_Kaplica_Zygmuntowska', '16_3_Dzwon_Zygmunt', '16_4_Krypty', '17_0_Zycie_na_zamku', '17_1_Stanczyk', '17_2_Ucieczka_Henryka_Walezego', '17_3_Zaginione_miasteczko_wawelskie', '18_0_Renesansowy_zamek', '18_1_Urwany_fryz', '18_2_Zygmunt_III_i_alchemia', '18_3_Turnieje_Rycerskie', '18_4_Arrasy', '18_5_Muzeum', '1_0_Rynek_Glowny', '1_1_Sredniowieczny_Rynek', '1_2_Wspolczesny_Rynek', '2_0_Historia_sukiennic', '2_1_Renesansowe_Sukiennice', '2_2_Sukiennice_dzisiaj', '2_3_Podziemia_rynku', '3_0_Historia_Kosciola_Mariackiego', '3_1_Legenda_o_trebaczu', '3_2_Wnetrze_Kosciola', '3_3_Oltarz_Wita_Stwosza', '4_0_Plac_Mariacki', '4_1_Kuny', '4_2_Zak', '5_0_Historia_Malego_Rynku', '5_1_Pierwsza_polska_gazeta', '5_2_Maly_Rynek_dzisiaj', '6_0_Historia_Placu', '6_1_Teatr_Slowackiego', '6_2_Wielkie_Premiery', '6_3_Ludwik_Solski', '7_0_Historia_Plant', '7_1_Galeria_Pomnikow', '7_2_Planty_Dzisiaj', '8_0_Sredniowieczne_Mury', '8_1_Brama_Florianska', '8_2_Barbakan', '8_3_Marcin_Oracewicz', '8_4_Cechy_krakowskie', '9_0_Muzeum_Czartoryskich', '9_1_Zaulek_ksiazat_Czartoryskich', 'dodatkowe/Brama_Wazow', 'dodatkowe/Cegielki_Wawelskie', 'dodatkowe/Collegium_Iuridicum', 'dodatkowe/Dom_Jana_Matejki', 'dodatkowe/Drewniany_Dylizans', 'dodatkowe/Historia_kosciola', 'dodatkowe/Hold_Pruski', 'dodatkowe/Jama_Michalika', 'dodatkowe/Jan_Matejko', 'dodatkowe/Jozef_Dietl', 'dodatkowe/Kamienica_Podelwie', 'dodatkowe/Kolegiata_sw_Anny', 'dodatkowe/Kosciol_sw_Krzyza', 'dodatkowe/Kosciol_sw_Wociecha', 'dodatkowe/Lancuchy_na_rogu_ulic', 'dodatkowe/Legenda_o_Twardowskim', 'dodatkowe/Linia_A-B', 'dodatkowe/Muzeum_Archeologiczne', 'dodatkowe/Palac_Krzysztofory', 'dodatkowe/Paon_i_Cyganeria', 'dodatkowe/Pierwszy_polski_kabaret', 'dodatkowe/Okno_Papieskie', 'dodatkowe/Palac_Biskupi', 'dodatkowe/Pomnik_Adama_Mickiewicza', 'dodatkowe/Pomnik_Kosciuszki', 'dodatkowe/Przysiega_Tadeusza_Kosciuszki', 'dodatkowe/Sredniowieczne_kramy', 'dodatkowe/Stare_tory_tramwajowe', 'dodatkowe/Sw_Jan_z_Ket', 'dodatkowe/Tablica_ofiar_smogu', 'dodatkowe/Tadeusz_Kosciuszko', 'dodatkowe/Ulica_Florianska', 'dodatkowe/Ulica_Kanonicza', 'dodatkowe/Wnetrze_Kolegiaty', 'dodatkowe/Wnetrze_kosciola_krzyza', 'dodatkowe/Baszty_zamkowe', 'dodatkowe/Boleslaw_Wstydliwy', 'dodatkowe/Brama_Herbowa', 'dodatkowe/Kamienica_pod_Rakiem', 'dodatkowe/Ogrody_Krolewskie', 'dodatkowe/Palac_Sztuki', 'dodatkowe/Panorama_na_Krakow', 'dodatkowe/Plac_Szczepanski', 'dodatkowe/Pomnik_Psa_Dzoka', 'dodatkowe/Smok_Wawelski', 'dodatkowe/Stary_Teatr', 'dodatkowe/Ulica_sw_Jana', 'dodatkowe/Wampir_z_Krakowa', 'dodatkowe/Wnetrze', 'dodatkowe/Zaczarowane_golebie']);
 [INTRO_POINT].concat(POINTS_STARE_MIASTO, POINTS_KAZIMIERZ).forEach(pt => (pt.tracks || []).forEach(tr => {
   const pl = tr.audio;
@@ -4085,7 +4086,8 @@ const EN_AUDIO = new Set(['0_1_Poczatki_Krakowa', '0_2_Miasto_Ksiazat', '0_3_Mia
     if (!pl) return null;
     if (currentLang === 'pl') return pl;
     const name = pl.replace(/^audio\/pl\//, '').replace(/\.mp3$/i, ''); // np. "3_1_Legenda..." albo "dodatkowe/Jan_Matejko"
-    // niemiecki: nie ma jeszcze niemieckich nagrań, więc gramy angielskie (Niemcy częściej rozumieją angielski niż polski)
+    // niemiecki: audio/de, jeśli jest nagranie (DE_AUDIO); jeśli nie — angielskie (Niemcy częściej rozumieją angielski niż polski)
+    if (currentLang === 'de' && DE_AUDIO.has(name)) return 'audio/de/' + name + '.mp3';
     return EN_AUDIO.has(name) ? 'audio/en/' + name + '.mp3' : (currentLang === 'de' ? pl : null);
   } });
 }));
@@ -5940,7 +5942,6 @@ const ROUTE_INTRO_CONTENT = {
   }
 };
 const NARRATORS = { pl: 'Michał', en: 'Ellis', de: 'Viktor' };
-const DE_AUDIO_READY = false; // zmień na true, gdy będą niemieckie nagrania (audio/de) — wtedy pokaże się Viktor
 const routeIntroEl = document.getElementById('route-intro-screen');
 
 function openRouteIntro(districtKey) {
@@ -5965,12 +5966,8 @@ function openRouteIntro(districtKey) {
   document.getElementById('ri-km').textContent = routeKm();
   document.getElementById('ri-time').textContent = data.time;
   document.getElementById('ri-hours-text').innerHTML = data.hours;
-  // lektor w opisie trasy (Pektus, 2026-11-30): PL Michał, EN Ellis, DE Viktor.
-  // Niemieckich nagrań jeszcze nie ma — po niemiecku grają angielskie, więc pokazujemy Ellisa, dopóki nie będzie audio/de
-  const deAudio = typeof DE_AUDIO_READY !== 'undefined' && DE_AUDIO_READY;
-  const voiceHtml = currentLang === 'de' && !deAudio
-    ? t('riVoiceEnAudio').replace('{v}', NARRATORS.en)
-    : t('riVoice').replace('{v}', NARRATORS[currentLang] || NARRATORS.pl);
+  // lektor w opisie trasy (Pektus, 2026-11-30): PL Michał, EN Ellis, DE Viktor (Pektus chce Viktora od razu)
+  const voiceHtml = t('riVoice').replace('{v}', NARRATORS[currentLang] || NARRATORS.pl);
   document.getElementById('ri-voice-text').innerHTML = voiceHtml;
   const descEl = document.getElementById('route-intro-desc');
   descEl.innerHTML = '';

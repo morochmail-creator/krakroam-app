@@ -416,7 +416,7 @@
         lanT: 'Ketten an den Straßenecken', lanS: 'Hörprobe auf Englisch',
         cegT: 'Die Wawel-Ziegel', cegS: 'Hörprobe auf Englisch',
         f1: 'Karte mit GPS', f2: '60+ Aufnahmen', f3: 'Routen mit Linie',
-        sampleT: 'Die Legende vom Trompeter', sampleS: 'Hörprobe auf Englisch',
+        sampleT: 'Die Legende vom Trompeter', sampleS: 'Hörprobe',
         oneT: '1 Route', oneS: '14 Tage Zugang · Route wählen', rOld: 'Altstadt', rGhetto: 'Podgórze – Ghetto',
         allT: 'Ganze Stadt', allS: 'Alle Routen · 14 Tage Zugang', best: 'Angebot',
         email2Ph: 'E-Mail wiederholen', warn: 'Prüfe, ob die Adresse stimmt. Dorthin schicken wir dein Passwort für die App.',
@@ -429,7 +429,7 @@
         kF: 'Was du bekommst',
         kR: 'Routen',
         sample2T: 'Rathausturm: Folter und der Henker',
-        sample2S: 'Hörprobe auf Englisch',
+        sample2S: 'Hörprobe',
         c1t: 'Karte mit GPS',
         c1p: 'Du siehst, wo du bist und was es in der Nähe Spannendes gibt.',
         c2t: '60+ Aufnahmen',
@@ -583,7 +583,7 @@
       players.forEach(function (au, i) {
         au.pause(); // zmiana języka zawsze zatrzymuje nagranie
         sampleBtns[i].classList.remove('playing'); // load() może połknąć zdarzenie 'pause', więc guzik zerujemy sami
-        var pl = sampleBtns[i].dataset.src, want = l !== 'pl' ? pl.replace('/audio/pl/', '/audio/en/') : pl;
+        var pl = sampleBtns[i].dataset.src, want = l === 'pl' ? pl : (l === 'de' && pl.indexOf('/dodatkowe/') < 0) ? pl.replace('/audio/pl/', '/audio/de/') : pl.replace('/audio/pl/', '/audio/en/'); // DE: główne nagrania są po niemiecku, dodatkowe jeszcze po angielsku
         if (sampleBtns[i].dataset.noen) { // te nagrania nie mają jeszcze angielskiej wersji — po angielsku nie gramy polskiego
           var off = l !== 'pl'; sampleBtns[i].classList.toggle('unavail', off);
           if (off) { au.pause(); return; }
