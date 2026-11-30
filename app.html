@@ -793,7 +793,7 @@
     background: var(--route); border: none;
     border-radius: 18px; padding: 10px 10px 10px 12px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-    width: max-content; max-width: calc(100vw - 150px); /* miejsce na złoty przycisk „Menu” po prawej (szerszy niż okrągłe przyciski) */
+    width: max-content; max-width: calc(100vw - 104px); /* miejsce na kapsułę GPS po prawej */
     cursor: pointer; transition: transform 0.1s ease; -webkit-tap-highlight-color: transparent;
   }
   #nav-top-full:active { transform: scale(0.97); }
@@ -825,7 +825,7 @@
     align-items: center; justify-content: center; transition: transform 0.1s ease;
   }
   #nav-top-peek:active { transform: scale(0.94); }
-  #nav-top-bar.collapsed #nav-top-peek { display: flex; }
+  #app:has(#nav-top-bar.collapsed:not(.hidden)) #nav-top-peek { display: flex; }
   #nav-top-peek svg { width: 23px; height: 23px; stroke: #fff; stroke-width: 2.2; }
 
   /* ---------- Komunikat "jesteś na miejscu" ---------- */
@@ -877,6 +877,19 @@
   #locate-btn.active { background: var(--route); }
   #locate-btn.active svg { stroke: #fff; color: #fff; }
   /* przycisk menu (domek) z podpisem "Menu" — sama ikonka była przeoczana */
+  /* kapsuła GPS: lokalizacja + nawigacja (ludzik) razem */
+  #gps-group {
+    display: flex; flex-direction: column; align-items: center; padding: 4px; border-radius: 29px;
+    background: var(--paper); box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 4px 14px rgba(0,0,0,0.3);
+  }
+  #gps-group #locate-btn, #gps-group #nav-top-peek { width: 48px; height: 48px; box-shadow: none; }
+  #gps-group .gps-sep { display: none; height: 1px; width: 30px; background: var(--line); margin: 3px 0; }
+  #app:has(#nav-top-bar.collapsed:not(.hidden)) #gps-group .gps-sep { display: block; }
+  /* Menu na dole po prawej, nad odtwarzaczem (jak lista punktów po lewej) */
+  #sheet > #brand {
+    position: absolute; right: 14px; bottom: calc(100% + 10px); z-index: 2; pointer-events: auto;
+    height: 44px;
+  }
   #brand {
     width: auto; padding: 0 16px 0 13px; gap: 7px; border-radius: 999px;
     background: var(--brass); box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 4px 14px rgba(0,0,0,0.35);
@@ -1907,13 +1920,6 @@
       </div>
       <button id="nav-top-close" aria-label="Zwiń nawigację">×</button>
     </div>
-    <button id="nav-top-peek" aria-label="Rozwiń nawigację">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="13" cy="4" r="2"></circle>
-        <path d="M9 20l2-6-3-2 1-5 4 1 2 3h3"></path>
-        <path d="M11 14l3 1 2 5"></path>
-      </svg>
-    </button>
   </div>
 
   <div id="arrival-toast" class="hidden">
@@ -1968,18 +1974,23 @@
 
   <div id="topbar">
     <div id="btn-stack">
-      <button id="brand" aria-label="Wróć do wyboru trasy">
+      <!-- GPS razem (Pektus 2026-11-30): moja lokalizacja + nawigacja w jednej kapsule -->
+      <div id="gps-group">
+        <button id="locate-btn" aria-label="Pokaż moją lokalizację">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+          </svg>
+        </button>
+        <span class="gps-sep"></span>
+      <button id="nav-top-peek" aria-label="Rozwiń nawigację">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3.5 11.5 12 4l8.5 7.5"></path>
-          <path d="M5.5 9.5V19a1 1 0 0 0 1 1H9.5a1 1 0 0 0 1-1V15a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1H17.5a1 1 0 0 0 1-1V9.5"></path>
-        </svg><span class="btn-label" data-t="homeShort">Menu</span>
-      </button>
-      <button id="locate-btn" aria-label="Pokaż moją lokalizację">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+          <circle cx="13" cy="4" r="2"></circle>
+          <path d="M9 20l2-6-3-2 1-5 4 1 2 3h3"></path>
+          <path d="M11 14l3 1 2 5"></path>
         </svg>
       </button>
+      </div>
       <button id="north-btn" aria-label="Obróć mapę na północ">
         <svg viewBox="0 0 24 24"><g id="north-needle">
           <path d="M12 2.5l4 9.5h-8z" fill="#e0483d"></path>
@@ -2087,6 +2098,13 @@
 
   <div id="sheet">
     <button id="route-progress" class="hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg><span id="route-progress-text"></span></button>
+    <!-- Menu na dole nad odtwarzaczem, w parze z listą punktów (Pektus 2026-11-30) -->
+    <button id="brand" aria-label="Wróć do wyboru trasy">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 11.5 12 4l8.5 7.5"></path>
+        <path d="M5.5 9.5V19a1 1 0 0 0 1 1H9.5a1 1 0 0 0 1-1V15a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1H17.5a1 1 0 0 0 1-1V9.5"></path>
+      </svg><span class="btn-label" data-t="homeShort">Menu</span>
+    </button>
     <button id="sheet-close" aria-label="Zwiń">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"></polyline></svg>
     </button>

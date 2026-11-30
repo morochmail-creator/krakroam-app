@@ -64,6 +64,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 - ~5287 **Pasek nawigacji (góra)**: `startNavigation` (~5343), `stopNavigation`, `showArrivalToast`, `nextMainPoint`, `updateNextPointBtn`
 - ~5524 **Obracanie mapy**: `resetNorth`, `straightenMap`
 - ~5603 **Menu dzielnic/tras**: `selectDistrict`, `ROUTE_INTRO_CONTENT`, `openRouteIntro` (lektor: `NARRATORS`), karuzela, `openHomeMenu`, wybór języka i start apki (~6040–6087)
+- Przyciski mapy: `#btn-stack` z kapsułą `#gps-group` (lokalizacja `#locate-btn` + ludzik `#nav-top-peek` przeniesiony z `#nav-top-bar`); przycisk Menu `#brand` siedzi w `#sheet` nad panelem (jak licznik `#route-progress`)
 - Zwinięty panel (`#sheet.peek`) = pływająca karta mini-odtwarzacza `#sheet-peek-bar` (miniatura `#peek-thumb`, czas `#peek-time`, paski `.is-playing`); treść ustawia `updatePeekLabel`
 - ~6117 **SHEET (panel punktu)**: `PHOTO_INFO`, `updateTrackPhoto`, przeglądarka zdjęć `openPhotoViewer`, przeciąganie panelu, `openSheet` (~6743), `renderTrackList`, `loadTrack` (~6829)
 - ~6856 **AUDIO PLAYER**: `togglePlayPause`, postęp trasy `markPointDone`, `renderRouteList` (lista punktów; w free roam pogrupowana trasami: nagłówki `.rl-route`), autoplay `setAutoplay`, odzyskiwanie po błędzie, `goTrack`, `setVolume`, prędkość `applyPlaybackRate`
