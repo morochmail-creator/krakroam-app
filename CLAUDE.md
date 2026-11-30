@@ -52,7 +52,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 - ~2140 **Dodaj do ekranu głównego**: `maybeShowA2HS`, `getMobilePlatform`
 - ~2184 **TŁUMACZENIA UI**: `TRANSLATIONS` {pl,en,de}, `t(key)`, `applyTranslations` (~2610), atrybuty `data-t`
 - ~2456 **Tłumaczenia nazw zabytków/nagrań**: `PLACE_NAMES`, `TITLE_TR`, `trName`, `pointName`, `trackLabel`
-- ~2693 **DANE PUNKTÓW**: `ROUTE_KEYS` (stare-miasto, kazimierz, free-roam), `CURRENT_ROUTE`, `POINTS_STARE_MIASTO` (~2742), `ROUTE_LINE_STARE_MIASTO` (~3347), `POINTS_KAZIMIERZ` (~3350), `ROUTE_LINE_KAZIMIERZ` (~3884), `POINTS`/`ROUTE_LINE` (~3885/3900)
+- ~2693 **DANE PUNKTÓW**: `ROUTE_KEYS` (stare-miasto, kazimierz, free-roam), `CURRENT_ROUTE`, `POINTS_STARE_MIASTO` (~2742), `ROUTE_LINE_STARE_MIASTO` (~3347), `POINTS_KAZIMIERZ` (~3630; nagrania PL w `audio/pl/kazimierz/`, punkty z KML „Trasa #2 Kazimierz” + arkusz Pektusa), `ROUTE_LINE_KAZIMIERZ` (~3884), `POINTS`/`ROUTE_LINE` (~3885/3900)
 - ~3903 **MAPA**: inicjalizacja Leaflet, kafelki `makeTileLayers`, `showTiles`, `KRAKOW_REGION`
 - ~4075 **Doładowanie kafelków**: `prefetchTilesForArea`
 - ~4157 **Dźwięki interfejsu** (Web Audio): obiekt `sfx`, `SOUNDS`, `updateSoundRow`
