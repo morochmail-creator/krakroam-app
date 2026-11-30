@@ -1397,23 +1397,24 @@
   #sheet-title-row { flex-wrap: nowrap; }
   #sheet-title { flex: 1; min-width: 0; }
   /* rząd przycisków pod zdjęciem: "Prowadź" (niebieski) + "Kolejny punkt" (złoty), każdy z podpisem */
-  #sheet-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+  #sheet-actions { display: flex; gap: 8px; margin: -2px 0 10px; }
   #sheet-actions:not(:has(button:not(.hidden))) { display: none; } /* oba schowane = bez pustego rzędu */
   #sheet-goto-btn, #sheet-nextpt-btn {
-    flex: 1 1 0; min-width: 0; height: 44px; padding: 0 12px; gap: 7px; border-radius: 14px; border: none;
+    flex: 0 1 auto; min-width: 0; height: 36px; padding: 0 14px 0 11px; gap: 6px; border-radius: 999px; border: none;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
-    font: 800 14.5px 'Inter', sans-serif; letter-spacing: -0.01em; white-space: nowrap;
+    font: 700 13.5px 'Inter', sans-serif; letter-spacing: -0.01em; white-space: nowrap;
     transition: transform 0.1s ease; -webkit-tap-highlight-color: transparent;
   }
-  #sheet-goto-btn { background: var(--route); color: #fff; box-shadow: 0 3px 10px rgba(31,111,224,0.35); }
+  /* małe pigułki: "Prowadź" pełny niebieski (najważniejszy), "Kolejny punkt" jaśniejszy złoty */
+  #sheet-goto-btn { background: var(--route); color: #fff; }
   #sheet-goto-btn:active, #sheet-nextpt-btn:active { transform: scale(0.97); }
   #sheet-actions .btn-label { overflow: hidden; text-overflow: ellipsis; }
   #sheet-goto-btn.hidden { display: none; }
   /* "Kolejny punkt" (tylko w trybie trasy) — złoty, żeby nie mylił się z niebieskim "prowadź mnie tutaj" */
-  #sheet-nextpt-btn { background: var(--brass); color: #14110d; }
+  #sheet-nextpt-btn { background: var(--brass-tint); color: var(--brass-deep); }
   #sheet-nextpt-btn.hidden { display: none; }
-  #sheet-nextpt-btn svg { width: 21px; height: 21px; stroke: #14110d; flex-shrink: 0; }
-  #sheet-goto-btn svg { width: 20px; height: 20px; stroke: #fff; flex-shrink: 0; }
+  #sheet-nextpt-btn svg { width: 18px; height: 18px; stroke: currentColor; flex-shrink: 0; }
+  #sheet-goto-btn svg { width: 18px; height: 18px; stroke: currentColor; flex-shrink: 0; }
 
   /* miniaturka zdjęcia do nagrania — klik powiększa na cały ekran */
   #sheet-photo-btn {
