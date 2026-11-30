@@ -794,7 +794,9 @@
     border-radius: 18px; padding: 10px 10px 10px 12px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.28);
     width: max-content; max-width: calc(100vw - 110px);
+    cursor: pointer; transition: transform 0.1s ease; -webkit-tap-highlight-color: transparent;
   }
+  #nav-top-full:active { transform: scale(0.97); }
   #nav-top-bar.collapsed #nav-top-full { display: none; }
   #nav-top-icon {
     flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
@@ -5691,7 +5693,9 @@ function updateNavTopIcon() {
 }
 map.on('moveend', updateNavTopIcon);
 setNavTopIcon(true);
-navTopIconEl.addEventListener('click', () => {
+// stuknięcie w CAŁY niebieski pasek (ikona, odległość, nazwa) przełącza cel / Ty — nie tylko w małe kółko; X dalej wyłącza nawigację
+document.getElementById('nav-top-full').addEventListener('click', e => {
+  if (e.target.closest('#nav-top-close')) return;
   if (navTopIconShowsTarget) {
     flyToNavTarget();
     if (gpsMarker) setNavTopIcon(false); // od razu ludzik — następne stuknięcie wraca do Ciebie
