@@ -581,13 +581,17 @@
     background: linear-gradient(180deg, rgba(20,17,13,0) 0%, rgba(20,17,13,0.7) 100%);
     color: #fff; font-size: 12px; font-weight: 700;
   }
-  #ri-hours {
+  #ri-hours, #ri-voice {
     display: flex; gap: 12px; align-items: flex-start; margin-bottom: 20px;
     background: var(--route-tint); border-radius: 16px; padding: 13px 14px;
   }
-  #ri-hours-icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--route); display: flex; align-items: center; justify-content: center; }
-  #ri-hours-icon svg { width: 19px; height: 19px; stroke: #fff; }
+  #ri-voice { margin-top: -10px; align-items: center; }
+  #ri-hours-icon, #ri-voice-icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--route); display: flex; align-items: center; justify-content: center; }
+  #ri-voice-icon svg, #ri-hours-icon svg { width: 19px; height: 19px; stroke: #fff; }
   #ri-hours-title { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  #ri-voice-text { font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  #ri-voice-text b { font-weight: 800; }
+  #route-intro-screen.soon #ri-voice { display: none; }
   #ri-hours-text { font-size: 14.5px; line-height: 1.5; color: var(--ink); }
   #ri-hours-text b { font-weight: 700; }
   #route-intro-desc { font-size: 15px; color: var(--ink); line-height: 1.6; margin-bottom: 22px; }
@@ -1795,6 +1799,10 @@
         <div id="ri-hours-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12,7 12,12 15.5,14"></polyline></svg></div>
         <div><div id="ri-hours-title" data-t="riHoursTitle">Zwiedzasz, kiedy chcesz</div><div id="ri-hours-text" data-t="riHoursText"></div></div>
       </div>
+      <div id="ri-voice">
+        <div id="ri-voice-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><line x1="12" y1="17.5" x2="12" y2="21"></line></svg></div>
+        <div id="ri-voice-text"></div>
+      </div>
       <div id="route-intro-desc"></div>
       <button id="ri-more" type="button"><span data-t="riMore">Czytaj dalej</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"></polyline></svg></button>
       <div id="route-intro-highlights-label">Zobaczysz m.in.:</div>
@@ -2318,6 +2326,7 @@ const TRANSLATIONS = {
     routeIntroEyebrow: "Trasa",
     riMain: "główne przystanki", riExtra: "punkty dodatkowe", riTime: "czas spaceru", riTimeVal: "1,5–2 h", riKm: "długość trasy",
     riHoursTitle: "Zwiedzasz, kiedy chcesz",
+    riVoice: "Lektor: <b>{v}</b>",
     riMore: "Czytaj dalej", riLess: "Zwiń", riFirstPhoto: "Wzgórze Wawelskie",
     routeIntroSeeLabel: "Najważniejsze miejsca na trasie:",
     routeIntroStart: "Zaczynamy!",
@@ -2444,6 +2453,7 @@ const TRANSLATIONS = {
     routeIntroEyebrow: "Route",
     riMain: "main stops", riExtra: "extra points", riTime: "walking time", riTimeVal: "1.5–2 h", riKm: "route length",
     riHoursTitle: "Explore whenever you like",
+    riVoice: "Narrator: <b>{v}</b>",
     riMore: "Read more", riLess: "Show less", riFirstPhoto: "Wawel Hill",
     routeIntroSeeLabel: "Top sights on the route:",
     routeIntroStart: "Let's go!",
@@ -2570,6 +2580,8 @@ const TRANSLATIONS = {
     routeIntroEyebrow: "Route",
     riMain: "Hauptstationen", riExtra: "Zusatzpunkte", riTime: "Gehzeit", riTimeVal: "1,5–2 Std.", riKm: "Länge der Route",
     riHoursTitle: "Erkunde, wann du willst",
+    riVoice: "Sprecher: <b>{v}</b>",
+    riVoiceEnAudio: "Sprecher: <b>{v}</b> (Aufnahmen auf Englisch)",
     riMore: "Mehr lesen", riLess: "Weniger anzeigen", riFirstPhoto: "Wawelhügel",
     routeIntroSeeLabel: "Highlights der Route:",
     routeIntroStart: "Los geht's!",
@@ -5927,6 +5939,8 @@ const ROUTE_INTRO_CONTENT = {
     }
   }
 };
+const NARRATORS = { pl: 'Michał', en: 'Ellis', de: 'Viktor' };
+const DE_AUDIO_READY = false; // zmień na true, gdy będą niemieckie nagrania (audio/de) — wtedy pokaże się Viktor
 const routeIntroEl = document.getElementById('route-intro-screen');
 
 function openRouteIntro(districtKey) {
@@ -5951,6 +5965,13 @@ function openRouteIntro(districtKey) {
   document.getElementById('ri-km').textContent = routeKm();
   document.getElementById('ri-time').textContent = data.time;
   document.getElementById('ri-hours-text').innerHTML = data.hours;
+  // lektor w opisie trasy (Pektus, 2026-11-30): PL Michał, EN Ellis, DE Viktor.
+  // Niemieckich nagrań jeszcze nie ma — po niemiecku grają angielskie, więc pokazujemy Ellisa, dopóki nie będzie audio/de
+  const deAudio = typeof DE_AUDIO_READY !== 'undefined' && DE_AUDIO_READY;
+  const voiceHtml = currentLang === 'de' && !deAudio
+    ? t('riVoiceEnAudio').replace('{v}', NARRATORS.en)
+    : t('riVoice').replace('{v}', NARRATORS[currentLang] || NARRATORS.pl);
+  document.getElementById('ri-voice-text').innerHTML = voiceHtml;
   const descEl = document.getElementById('route-intro-desc');
   descEl.innerHTML = '';
   data.desc.forEach(par => { const el = document.createElement('p'); el.textContent = par; descEl.appendChild(el); });
