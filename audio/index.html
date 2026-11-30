@@ -135,6 +135,7 @@
   .card b { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; }
   .rlist { display: grid; gap: 8px; }
   .rlist div { background: rgba(30,26,20,0.7); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 13px; line-height: 1.4; color: var(--dim); }
+  .rlist .soon { opacity: .6; border-style: dashed; }
   .rlist b { display: block; color: #fff; font-size: 15px; margin-bottom: 2px; }
 
   .buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(20,17,13,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1.5px solid rgba(242,176,30,0.45); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,0.4); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
@@ -251,8 +252,7 @@
     <div class="kick" data-i18n="kR"></div>
     <div class="rlist">
       <div><b data-i18n="rOld"></b><span data-i18n="rdOld"></span></div>
-      <div><b>Kazimierz</b><span data-i18n="rdKaz"></span></div>
-      <div><b data-i18n="rGhetto"></b><span data-i18n="rdGhetto"></span></div>
+      <div class="soon"><b data-i18n="soonT"></b><span data-i18n="soonP"></span></div>
     </div>
   </div>
 
@@ -274,27 +274,13 @@
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
   <div class="sheet-head"><b data-i18n="chooseT"></b><button type="button" class="x" id="x" aria-label="Close">×</button></div>
   <div class="opts" role="radiogroup">
-    <div class="opt on" data-opt="all" role="radio" tabindex="0" aria-checked="true">
-      <span class="badge" data-i18n="best"></span>
-      <div class="opt-head">
-        <span class="radio"></span>
-        <span class="opt-name"><b data-i18n="allT"></b><small data-i18n="allS"></small></span>
-        <span class="price"><s class="old">49 zł</s> 39 <span>zł</span></span>
-      </div>
-      <p class="desc" data-i18n="allD"></p>
-    </div>
-    <div class="opt" data-opt="one" role="radio" tabindex="0">
+    <div class="opt on" data-opt="one" role="radio" tabindex="0" aria-checked="true">
       <div class="opt-head">
         <span class="radio"></span>
         <span class="opt-name"><b data-i18n="oneT"></b><small data-i18n="oneS"></small></span>
-        <span class="price">29 <span>zł</span></span>
+        <span class="price"><s class="old">39 zł</s> 25 <span>zł</span></span>
       </div>
-      <div class="routes">
-        <button type="button" class="route" data-route="old" data-i18n="rOld"></button>
-        <button type="button" class="route" data-route="kaz">Kazimierz</button>
-        <button type="button" class="route" data-route="ghetto" data-i18n="rGhetto"></button>
-      </div>
-      <p class="desc rdesc" id="rdesc"></p>
+      <p class="desc" data-i18n="oneD"></p>
     </div>
   </div>
 
@@ -335,39 +321,39 @@
         s3a: 'Wszystkie miejsca', s3b: 'na jednej liście', s3s: 'Widzisz, co już zaliczone, i szukasz po nazwie.',
         t1a: 'Ciekawostki', t1b: 'ukryte na widoku', t1s: 'Mijasz je codziennie. Posłuchaj, skąd łańcuchy na rogach ulic.',
         t2a: 'Miejsca, które', t2b: 'mają swoją historię', t2s: 'Każda cegiełka na Wawelu ma swojego darczyńcę. Posłuchaj dlaczego.',
-        s4a: 'Wybierasz trasę', s4b: 'albo zwiedzasz bez trasy', s4s: 'Stare Miasto, Kazimierz lub dowolne punkty z całego Krakowa.',
+        s4a: 'Zwiedzaj z trasą', s4b: 'albo bez trasy', s4s: 'Idź za linią po Starym Mieście albo wybieraj punkty po swojemu.',
         lanT: 'Łańcuchy na rogu ulic', lanS: 'Próbka',
         cegT: 'Cegiełki wawelskie', cegS: 'Próbka',
-        f1: 'Mapa z GPS', f2: '60+ nagrań', f3: 'Trasy z linią',
+        f1: 'Mapa z GPS', f2: '100+ nagrań', f3: 'Trasy z linią',
         sampleT: 'Legenda o Trębaczu', sampleS: 'Próbka',
-        oneT: '1 trasa', oneS: 'Dostęp na 14 dni · wybierz trasę', rOld: 'Stare Miasto', rGhetto: 'Podgórze – Getto',
+        oneT: 'Stare Miasto', oneS: 'Dostęp na 14 dni · PL, EN, DE', oneD: 'Najważniejsza część Krakowa: Rynek Główny, Kościół Mariacki, Sukiennice, Droga Królewska i Wawel. Ponad 100 krótkich nagrań, mapa z GPS i linia prowadząca od punktu do punktu.', soonT: 'Wkrótce', soonP: 'Kazimierz i Podgórze – Getto', rOld: 'Stare Miasto', rGhetto: 'Podgórze – Getto',
         allT: 'Całe miasto', allS: 'Wszystkie trasy · dostęp na 14 dni', best: 'Okazja',
         email2Ph: 'Powtórz e-mail', warn: 'Sprawdź, czy adres jest poprawny. Na niego wyślemy hasło dostępu do aplikacji.',
         allD: 'Wszystkie 3 trasy: Stare Miasto, Kazimierz i Getto. Ponad 60 nagrań, mapa z GPS i linia prowadząca od punktu do punktu.',
-        rdOld: 'Jedno z pierwszych miejsc na Liście światowego dziedzictwa UNESCO, wpisane w 1978 roku. Średniowieczny Rynek, hejnał z wieży Mariackiej i legendy, które żyją tu od wieków.',
+        rdOld: 'Serce Krakowa i jego najważniejsza część. Rynek Główny, Kościół Mariacki, Sukiennice, Collegium Maius, Droga Królewska i Wawel. Jedno z pierwszych miejsc na Liście UNESCO (1978) i legendy, które żyją tu od wieków.',
         rdKaz: 'Miasto dwóch kultur, gdzie przez wieki obok siebie żyli Żydzi i chrześcijanie. Stare synagogi, klimatyczne zaułki i wieczory na Placu Nowym.',
         rdGhetto: 'Dzielnica Podgórze po drugiej stronie Wisły i getto z czasów wojny. Poruszające historie ludzi, Plac Bohaterów Getta i fabryka Schindlera.',
         mismatch: 'Adresy e-mail się różnią',
         kS: 'Posłuchaj próbki',
         kF: 'Co dostajesz',
-        kR: 'Trasy',
+        kR: 'Trasa',
         sample2T: 'Wieża Ratuszowa: tortury i kat',
         sample2S: 'Próbka',
         c1t: 'Mapa z GPS',
         c1p: 'Widzisz, gdzie jesteś i co ciekawego jest obok.',
-        c2t: '60+ nagrań',
+        c2t: '100+ nagrań',
         c2p: 'Krótkie historie, legendy i ciekawostki o zabytkach.',
         c3t: 'Free roaming',
         c3p: 'Zwiedzaj, gdzie chcesz. Przerwa na kawę? Wstrzymaj i wróć, kiedy chcesz.',
         c4t: 'Tryb offline',
         c4p: 'Pobierz trasę na telefon i zwiedzaj bez internetu.',
         days7: 'dostęp na 14 dni',
-        buyNow: 'Kup dostęp', fromPrice: '· od 29 zł',
+        buyNow: 'Kup dostęp', fromPrice: '· 25 zł',
         offerT: 'Gotowy na spacer?',
-        offerP: 'Całe miasto za 39 zł (zamiast 49 zł) albo jedna trasa za 29 zł. Dostęp na 14 dni, link i hasło od razu na maila.',
-        rec60: '60+ nagrań',
+        offerP: 'Stare Miasto, najważniejsza część Krakowa, za 25 zł zamiast 39 zł. Dostęp na 14 dni, link i hasło od razu na maila.',
+        rec60: '100+ nagrań',
         buy: 'Kup',
-        chooseT: 'Wybierz dostęp',
+        chooseT: 'Twój dostęp',
         emailPh: 'Twój e-mail', pay: 'Zapłać', fine1: 'Link i hasło przyjdą od razu na maila.',
         fine2: 'BLIK · karta · Apple Pay · Google Pay',
         pickRoute: 'Wybierz trasę', badEmail: 'Wpisz poprawny adres e-mail', soon: 'Płatności ruszą już wkrótce.'
@@ -381,39 +367,39 @@
         s3a: 'All places', s3b: 'on one list', s3s: 'See what you have visited and search by name.',
         t1a: 'Little curiosities', t1b: 'hidden in plain sight', t1s: 'You pass them every day. Hear why there are chains on street corners.',
         t2a: 'Places with', t2b: 'a story to tell', t2s: 'Every Wawel brick has its donor. Listen to why.',
-        s4a: 'Pick a route', s4b: 'or explore freely', s4s: 'Old Town, Kazimierz or any points from all over Kraków.',
+        s4a: 'Follow the route', s4b: 'or explore freely', s4s: 'Follow the line through the Old Town or pick places your own way.',
         lanT: 'Chains on street corners', lanS: 'Sample',
         cegT: 'The Wawel Bricks', cegS: 'Sample',
-        f1: 'GPS map', f2: '60+ recordings', f3: 'Guided routes',
+        f1: 'GPS map', f2: '100+ recordings', f3: 'Guided routes',
         sampleT: 'The Legend of the Trumpeter', sampleS: 'Sample',
-        oneT: '1 route', oneS: '14-day access · choose a route', rOld: 'Old Town', rGhetto: 'Podgórze – Ghetto',
+        oneT: 'Old Town', oneS: '14-day access · PL, EN, DE', oneD: 'The most important part of Kraków: the Main Square, St. Mary\'s Basilica, the Cloth Hall, the Royal Route and Wawel. 100+ short recordings, a GPS map and a guiding line from stop to stop.', soonT: 'Coming soon', soonP: 'Kazimierz and Podgórze – Ghetto', rOld: 'Old Town', rGhetto: 'Podgórze – Ghetto',
         allT: 'Whole city', allS: 'All routes · 14-day access', best: 'Special offer',
         email2Ph: 'Repeat your email', warn: 'Make sure your address is correct. We\'ll send your app access password there.',
         allD: 'All 3 routes: Old Town, Kazimierz and the Ghetto. 60+ recordings, a GPS map and a guiding line from stop to stop.',
-        rdOld: 'One of the first places on the UNESCO World Heritage List, inscribed in 1978. A medieval Main Square, the bugle call from St. Mary\'s tower and legends that have lived here for centuries.',
+        rdOld: 'The heart of Kraków and its most important part. The Main Square, St. Mary\'s Basilica, the Cloth Hall, Collegium Maius, the Royal Route and Wawel. One of the first places on the UNESCO World Heritage List (1978), full of legends that have lived here for centuries.',
         rdKaz: 'A town of two cultures, where Jews and Christians lived side by side for centuries. Old synagogues, atmospheric lanes and evenings on Plac Nowy.',
         rdGhetto: 'The Podgórze district across the Vistula and the wartime ghetto. Moving human stories, Ghetto Heroes Square and Schindler\'s Factory.',
         mismatch: 'The email addresses don\'t match',
         kS: 'Listen to a sample',
         kF: 'What you get',
-        kR: 'Routes',
+        kR: 'Route',
         sample2T: 'Town Hall Tower: torture and the executioner',
         sample2S: 'Sample',
         c1t: 'GPS map',
         c1p: 'See where you are and what\'s worth seeing nearby.',
-        c2t: '60+ recordings',
+        c2t: '100+ recordings',
         c2p: 'Short stories, legends and facts about the sights.',
         c3t: 'Free roaming',
         c3p: 'Go wherever you like. Coffee break? Pause and pick up whenever you want.',
         c4t: 'Offline mode',
         c4p: 'Download your route and explore without internet.',
         days7: '14-day access',
-        buyNow: 'Get access', fromPrice: '· from 29 zł',
+        buyNow: 'Get access', fromPrice: '· 25 zł',
         offerT: 'Ready for a walk?',
-        offerP: 'The whole city for 39 zł (instead of 49 zł) or one route for 29 zł. 14-day access, link and password straight to your email.',
-        rec60: '60+ recordings',
+        offerP: 'The Old Town, the most important part of Kraków, for 25 zł instead of 39 zł. 14-day access, link and password straight to your email.',
+        rec60: '100+ recordings',
         buy: 'Buy',
-        chooseT: 'Choose your access',
+        chooseT: 'Your access',
         emailPh: 'Your email', pay: 'Pay', fine1: 'Your link and password arrive by email right away.',
         fine2: 'BLIK · card · Apple Pay · Google Pay',
         pickRoute: 'Choose a route', badEmail: 'Enter a valid email address', soon: 'Payments are coming very soon.'
@@ -427,46 +413,46 @@
         s3a: 'Alle Orte', s3b: 'auf einer Liste', s3s: 'Du siehst, was du schon besucht hast, und suchst nach Namen.',
         t1a: 'Kleine Kuriositäten', t1b: 'direkt vor deinen Augen', t1s: 'Du gehst jeden Tag an ihnen vorbei. Hör, woher die Ketten an den Straßenecken kommen.',
         t2a: 'Orte, die', t2b: 'ihre eigene Geschichte haben', t2s: 'Jeder Ziegel auf dem Wawel hat seinen Spender. Hör, warum.',
-        s4a: 'Wähle eine Route', s4b: 'oder erkunde frei', s4s: 'Altstadt, Kazimierz oder beliebige Punkte aus ganz Krakau.',
+        s4a: 'Folge der Route', s4b: 'oder erkunde frei', s4s: 'Folge der Linie durch die Altstadt oder wähle die Orte nach Lust und Laune.',
         lanT: 'Ketten an den Straßenecken', lanS: 'Hörprobe auf Englisch',
         cegT: 'Die Wawel-Ziegel', cegS: 'Hörprobe auf Englisch',
-        f1: 'Karte mit GPS', f2: '60+ Aufnahmen', f3: 'Routen mit Linie',
+        f1: 'Karte mit GPS', f2: '100+ Aufnahmen', f3: 'Routen mit Linie',
         sampleT: 'Die Legende vom Trompeter', sampleS: 'Hörprobe',
-        oneT: '1 Route', oneS: '14 Tage Zugang · Route wählen', rOld: 'Altstadt', rGhetto: 'Podgórze – Ghetto',
+        oneT: 'Altstadt', oneS: '14 Tage Zugang · PL, EN, DE', oneD: 'Der wichtigste Teil Krakaus: Hauptmarkt, Marienkirche, Tuchhallen, Königsweg und Wawel. Über 100 kurze Aufnahmen, eine Karte mit GPS und eine Linie, die dich von Punkt zu Punkt führt.', soonT: 'Demnächst', soonP: 'Kazimierz und Podgórze – Ghetto', rOld: 'Altstadt', rGhetto: 'Podgórze – Ghetto',
         allT: 'Ganze Stadt', allS: 'Alle Routen · 14 Tage Zugang', best: 'Angebot',
         email2Ph: 'E-Mail wiederholen', warn: 'Prüfe, ob die Adresse stimmt. Dorthin schicken wir dein Passwort für die App.',
         allD: 'Alle 3 Routen: Altstadt, Kazimierz und das Ghetto. Über 60 Aufnahmen, eine Karte mit GPS und eine Linie, die dich von Punkt zu Punkt führt.',
-        rdOld: 'Einer der ersten Orte auf der UNESCO-Welterbeliste, eingetragen 1978. Ein mittelalterlicher Hauptmarkt, das Trompetensignal vom Turm der Marienkirche und Legenden, die hier seit Jahrhunderten lebendig sind.',
+        rdOld: 'Das Herz Krakaus und sein wichtigster Teil. Hauptmarkt, Marienkirche, Tuchhallen, Collegium Maius, Königsweg und Wawel. Einer der ersten Orte auf der UNESCO-Welterbeliste (1978), voller Legenden, die hier seit Jahrhunderten lebendig sind.',
         rdKaz: 'Eine Stadt zweier Kulturen, in der jahrhundertelang Juden und Christen Seite an Seite lebten. Alte Synagogen, stimmungsvolle Gassen und Abende auf dem Plac Nowy.',
         rdGhetto: 'Der Stadtteil Podgórze auf der anderen Seite der Weichsel und das Ghetto aus der Kriegszeit. Bewegende Geschichten von Menschen, der Platz der Ghettohelden und Schindlers Fabrik.',
         mismatch: 'Die E-Mail-Adressen stimmen nicht überein',
         kS: 'Hörprobe anhören',
         kF: 'Was du bekommst',
-        kR: 'Routen',
+        kR: 'Route',
         sample2T: 'Rathausturm: Folter und der Henker',
         sample2S: 'Hörprobe',
         c1t: 'Karte mit GPS',
         c1p: 'Du siehst, wo du bist und was es in der Nähe Spannendes gibt.',
-        c2t: '60+ Aufnahmen',
+        c2t: '100+ Aufnahmen',
         c2p: 'Kurze Geschichten, Legenden und Kurioses zu den Sehenswürdigkeiten.',
         c3t: 'Free Roaming',
         c3p: 'Geh, wohin du willst. Kaffeepause? Einfach anhalten und weitermachen, wann du willst.',
         c4t: 'Offline-Modus',
         c4p: 'Lade die Route aufs Handy und erkunde die Stadt ohne Internet.',
         days7: '14 Tage Zugang',
-        buyNow: 'Zugang kaufen', fromPrice: '· ab 29 zł',
+        buyNow: 'Zugang kaufen', fromPrice: '· 25 zł',
         offerT: 'Bereit für einen Spaziergang?',
-        offerP: 'Die ganze Stadt für 39 zł (statt 49 zł) oder eine Route für 29 zł. 14 Tage Zugang, Link und Passwort sofort per E-Mail.',
-        rec60: '60+ Aufnahmen',
+        offerP: 'Die Altstadt, der wichtigste Teil Krakaus, für 25 zł statt 39 zł. 14 Tage Zugang, Link und Passwort sofort per E-Mail.',
+        rec60: '100+ Aufnahmen',
         buy: 'Kaufen',
-        chooseT: 'Wähle deinen Zugang',
+        chooseT: 'Dein Zugang',
         emailPh: 'Deine E-Mail', pay: 'Bezahlen', fine1: 'Link und Passwort kommen sofort per E-Mail.',
         fine2: 'BLIK · Karte · Apple Pay · Google Pay',
         pickRoute: 'Wähle eine Route', badEmail: 'Gib eine gültige E-Mail-Adresse ein', soon: 'Die Zahlung ist bald möglich.'
       },
     };
-    var ORDER = ['pl', 'en', 'de'], PRICE = { one: 29, all: 39 }, OLD_PRICE = { all: 49 };
-    var lang = 'en', opt = 'all', route = null;
+    var ORDER = ['pl', 'en', 'de'], PRICE = { one: 25 }, OLD_PRICE = { one: 39 }; // przecena Starego Miasta
+    var lang = 'en', opt = 'one', route = 'old'; // na razie w sprzedaży tylko Stare Miasto
     var flag = document.getElementById('flag'), langs = document.getElementById('langs'), pay = document.getElementById('pay');
 
     ORDER.forEach(function (l) {
@@ -538,15 +524,13 @@
     mark(0);
 
     var RD = { old: 'rdOld', kaz: 'rdKaz', ghetto: 'rdGhetto' };
-    function routeDesc() { document.getElementById('rdesc').textContent = route ? T[lang][RD[route]] : ''; }
+    function routeDesc() {}
     function payLabel() {
-      pay.textContent = T[lang].pay + ' ' + PRICE[opt] + ' zł';
-      var d = T[lang], rn = route === 'kaz' ? 'Kazimierz' : route ? d[route === 'old' ? 'rOld' : 'rGhetto'] : '';
-      document.getElementById('bb-sub').textContent = opt === 'all'
-        ? d.rOld + ', Kazimierz, ' + d.rGhetto + ' · ' + d.rec60 + ' · ' + d.days7
-        : (route === 'old' ? rn + ' · ' + d.rec60 + ' · ' + d.days7 : route ? rn + ' · ' + d.days7 : d.pickRoute + ' · ' + d.days7);
-      document.getElementById('bb-price').innerHTML = '· ' + (OLD_PRICE[opt] ? '<s class="old">' + OLD_PRICE[opt] + '</s>' : '') + PRICE[opt] + ' zł';
-      document.getElementById('bb-name').textContent = opt === 'all' ? T[lang].allT : T[lang].oneT + (route ? ': ' + (route === 'kaz' ? 'Kazimierz' : T[lang][route === 'old' ? 'rOld' : 'rGhetto']) : '');
+      var d = T[lang];
+      pay.textContent = d.pay + ' ' + PRICE[opt] + ' zł';
+      document.getElementById('bb-name').textContent = d.oneT;
+      document.getElementById('bb-sub').textContent = d.rec60 + ' · PL, EN, DE · ' + d.days7;
+      document.getElementById('bb-price').innerHTML = '· <s class="old">' + OLD_PRICE[opt] + '</s>' + PRICE[opt] + ' zł';
     }
     function set(l) {
       lang = l; var d = T[l];

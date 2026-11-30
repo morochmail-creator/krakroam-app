@@ -16,7 +16,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 |---|---|
 | `app.html` | Cała apka (HTML+CSS+JS w jednym pliku) → app.krakroam.pl |
 | `www/index.html` (+`www/img/`) | Strona główna firmy → krakroam.pl. Karty usług per język w JS `SERVICES` {pl,en,de} (każdy język ma inną ofertę), galeria `GALLERY` (zdjęcia z `foto/` + link do źródła Wikimedia), teksty `T` |
-| `audio/index.html` | Strona sprzedaży („kup audioprzewodnik”) → `/audio` (`/kup` = 404) |
+| `audio/index.html` | Strona sprzedaży („kup audioprzewodnik”) → `/audio` (`/kup` = 404). Od 2026-11-30 w sprzedaży tylko Stare Miasto: 25 zł (przecena z 39), `PRICE`/`OLD_PRICE`; Kazimierz i Getto jako „wkrótce”. 3 próbki audio nad telefonami |
 | `audio/pl/`, `audio/en/`, `audio/de/` (+`dodatkowe/`) | Nagrania MP3 (mono, 64 kbps). Nazwa = pole `audio` w POINTS (de: lista `DE_AUDIO`) |
 | `foto/<nazwa mp3>.webp`, `foto/mini/` | Zdjęcia do nagrań (max 800 px, WebP) i miniatury; `trasa-*.jpg` = zdjęcia tras |
 | `muzyka/` | Muzyka w tle pod lektorem |
