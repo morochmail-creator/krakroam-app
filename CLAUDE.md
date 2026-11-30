@@ -24,6 +24,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 | `sw.js` | Service worker: cache apki, bibliotek, kafelków (max 2500), audio. Przy zmianach podbij `VERSION` |
 | `manifest.json`, `icon-*.png` | PWA / „Dodaj do ekranu głównego” |
 | `vercel.json` | Routing na Vercelu (patrz niżej) |
+| `src/api.js`, `src/mail.js` | Płatności: `/api/checkout` (Stripe Checkout), `/api/stripe-webhook` (kod KRK-XXXX-XXXX w D1 + mail Resend; zwrot wyłącza kod), `/api/redeem` (apka sprawdza kod), `/api/hit` (skan QR partnera). Cena 25 zł i 14 dni stałe na górze api.js. Tabele D1 tworzą się same (`ensureSchema`). Sekrety w Cloudflare: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, MASTER_CODE (kod właściciela), opcj. MAIL_FROM, MAIL_BCC. Lokalnie `.dev.vars` (nie w repo) |
 | `src/worker.js`, `wrangler.jsonc`, `.assetsignore`, `_headers` | Ten sam routing i cache na Cloudflare Workers (przenosiny z Vercela w toku). Zmieniasz routing → zmień w obu miejscach |
 
 ## Routing (vercel.json; na Cloudflare: src/worker.js + _headers)
@@ -49,7 +50,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 - 2092–2095 skrypty: Leaflet 1.9.4, markercluster, leaflet-rotate
 
 **JS** (nagłówki sekcji to komentarze `/* ===… NAZWA`)
-- ~2097 **HASŁO DOSTĘPU**: `ACCESS_PASSWORD`, `unlockApp`, `tryUnlock`, `lockApp` (localStorage `krakroam_unlocked`)
+- ~2097 **KOD DOSTĘPU**: `redeemCode` (POST /api/redeem), `unlockApp`, `tryUnlock`, `lockApp`; localStorage `krakroam_unlocked`, `krakroam_code`, `krakroam_exp` (ważność, sprawdzana lokalnie). Link z maila `?code=` obsługuje `magicCode` na końcu skryptu
 - ~2140 **Dodaj do ekranu głównego**: `maybeShowA2HS`, `getMobilePlatform`
 - ~2184 **TŁUMACZENIA UI**: `TRANSLATIONS` {pl,en,de}, `t(key)`, `applyTranslations` (~2610), atrybuty `data-t`
 - ~2456 **Tłumaczenia nazw zabytków/nagrań**: `PLACE_NAMES`, `TITLE_TR`, `trName`, `pointName`, `trackLabel`
@@ -73,7 +74,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 - ~7769 **Przycisk „Wstecz” na Androidzie**
 
 ## Klucze localStorage
-`krakroam_unlocked`, `krakroam_lang`, `krakroam_route`, `krakroam_theme`, `krakroam_sfx`, `krakroam_tracks_all`, `krakroam_autoplay_v2`, `krakroam_volume`, `krakroam_rate`, `krakroam_a2hs_dismissed`.
+`krakroam_unlocked`, `krakroam_code`, `krakroam_exp`, `krakroam_lang`, `krakroam_route`, `krakroam_theme`, `krakroam_sfx`, `krakroam_tracks_all`, `krakroam_autoplay_v2`, `krakroam_volume`, `krakroam_rate`, `krakroam_a2hs_dismissed`.
 
 ## Dodawanie punktu / nagrania (skrót)
 1. MP3 do `audio/pl/` (i `audio/en/`), nazwa = pole `audio` w obiekcie punktu w `POINTS_…`.

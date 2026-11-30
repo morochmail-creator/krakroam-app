@@ -2,9 +2,10 @@
   "name": "krakroam-app",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "krakroam" }],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/index.html", "/www", "/www/", "/www/index.html", "/audio"]
+    "run_worker_first": ["/", "/index.html", "/www", "/www/", "/www/index.html", "/audio", "/api/*"]
   }
 }

@@ -112,10 +112,10 @@
     width: 100%; background: var(--paper); border: 1.5px solid var(--line-strong);
     border-radius: 14px; padding: 16px;
     color: var(--ink); font-size: 19px; font-weight: 600; text-align: center;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.08em; text-transform: uppercase;
     margin-bottom: 14px;
   }
-  #pw-input::placeholder { color: var(--ink-dim); font-weight: 400; letter-spacing: 0.2em; }
+  #pw-input::placeholder { color: var(--ink-dim); font-weight: 400; letter-spacing: 0.08em; }
   #pw-input:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px var(--brass-tint); }
   #pw-submit {
     width: 100%; background: var(--ink); border: none;
@@ -1705,7 +1705,7 @@
     <div id="pw-inner">
       <div id="pw-brand">Krak<span>Roam</span></div>
       <div id="pw-sub">Wpisz kod dostępu, który otrzymałeś przy zakupie. Znajdziesz go w swojej skrzynce e-mail.</div>
-      <input id="pw-input" type="text" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="12" />
+      <input id="pw-input" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="KRK-XXXX-XXXX" maxlength="20" />
       <button id="pw-submit">Wejdź</button>
       <div id="pw-error"></div>
     </div>
@@ -2208,7 +2208,8 @@
    Trzymane w localStorage, żeby nie pytać za każdym razem —
    raz wpisane hasło zostaje zapamiętane na tym telefonie.
 ============================================================ */
-const ACCESS_PASSWORD = '2026';
+// Kod dostępu sprawdza serwer (/api/redeem). Telefon pamięta kod i datę ważności (krakroam_exp),
+// więc apka działa też bez internetu, ale po dacie ważności (albo po zwrocie pieniędzy) się blokuje.
 const pwScreen = document.getElementById('pw-screen');
 const pwInput = document.getElementById('pw-input');
 const pwError = document.getElementById('pw-error');
@@ -2222,14 +2223,31 @@ function unlockApp() {
   if (typeof beginLocationFlow === 'function') beginLocationFlow(); // dopiero TERAZ user realnie wszedł do apki
 }
 
-function tryUnlock() {
+// pyta serwer o kod; zwraca {ok, expires} / {ok:false, reason} / {ok:false, reason:'offline'}
+async function redeemCode(code) {
+  try {
+    const r = await fetch('/api/redeem', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) });
+    return await r.json();
+  } catch (e) { return { ok: false, reason: 'offline' }; }
+}
+
+let pwBusy = false;
+async function tryUnlock() {
   const val = (pwInput.value || '').trim();
-  if (val === ACCESS_PASSWORD) {
+  if (!val || pwBusy) return;
+  pwBusy = true;
+  const btn = document.getElementById('pw-submit');
+  const label = btn.textContent; btn.textContent = '…';
+  const res = await redeemCode(val);
+  pwBusy = false; btn.textContent = label;
+  if (res.ok) {
     localStorage.setItem('krakroam_unlocked', '1');
+    localStorage.setItem('krakroam_code', val);
+    localStorage.setItem('krakroam_exp', String(res.expires));
     pwError.textContent = '';
     unlockApp();
   } else {
-    pwError.textContent = t('pwError');
+    pwError.textContent = t(res.reason === 'expired' ? 'pwExpired' : res.reason === 'offline' ? 'pwOffline' : res.reason === 'rate' ? 'pwRate' : 'pwError');
   }
 }
 document.getElementById('pw-submit').addEventListener('click', tryUnlock);
@@ -2242,6 +2260,7 @@ pwInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock();
 
 function lockApp() {
   localStorage.removeItem('krakroam_unlocked');
+  localStorage.removeItem('krakroam_code'); localStorage.removeItem('krakroam_exp');
   localStorage.removeItem('krakroam_lang');
   location.reload();
 }
@@ -2412,6 +2431,9 @@ const TRANSLATIONS = {
     pwSub: "Wpisz kod dostępu, który otrzymałeś przy zakupie. Znajdziesz go w swojej skrzynce e-mail.",
     pwSubmit: "Wejdź",
     pwError: "Nieprawidłowy kod — spróbuj ponownie.",
+    pwExpired: "Ten kod już wygasł (dostęp trwa 14 dni od zakupu).",
+    pwOffline: "Brak internetu — połącz się i spróbuj ponownie.",
+    pwRate: "Za dużo prób — poczekaj minutę.",
     settingsTitle: "Ustawienia",
     langMenuSub: "Witamy! Wybierz swój język",
     routeIntroEyebrow: "Trasa",
@@ -2539,6 +2561,9 @@ const TRANSLATIONS = {
     pwSub: "Enter the access code you received when you purchased. You'll find it in your email inbox.",
     pwSubmit: "Enter",
     pwError: "Incorrect code — please try again.",
+    pwExpired: "This code has expired (access lasts 14 days from purchase).",
+    pwOffline: "No internet — connect and try again.",
+    pwRate: "Too many attempts — wait a minute.",
     settingsTitle: "Settings",
     langMenuSub: "Welcome! Choose your language",
     routeIntroEyebrow: "Route",
@@ -2666,6 +2691,9 @@ const TRANSLATIONS = {
     pwSub: "Gib den Zugangscode ein, den du beim Kauf erhalten hast. Du findest ihn in deinem E-Mail-Postfach.",
     pwSubmit: "Weiter",
     pwError: "Falscher Code – bitte versuch es noch einmal.",
+    pwExpired: "Dieser Code ist abgelaufen (Zugang gilt 14 Tage ab Kauf).",
+    pwOffline: "Kein Internet – bitte verbinden und erneut versuchen.",
+    pwRate: "Zu viele Versuche – bitte eine Minute warten.",
     settingsTitle: "Einstellungen",
     langMenuSub: "Willkommen! Wähle deine Sprache",
     routeIntroEyebrow: "Route",
@@ -8150,6 +8178,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) wake
 // pośrednio używa applyTranslations(), były już na pewno zadeklarowane.
 // Kolejność ekranów startowych: JĘZYK -> HASŁO -> APKA. Ten blok ustala, gdzie dokładnie
 // wraca powracający user, w zależności od tego, co ma już zapamiętane.
+// link z maila: app.krakroam.pl/?code=KRK-XXXX-XXXX&lang=xx (logowanie jednym kliknięciem)
+let magicCode = '';
+try { magicCode = new URLSearchParams(location.search).get('code') || ''; } catch (e) {}
 // język wybrany na stronie www.krakroam.pl przychodzi jako ?lang=xx — zapisujemy go jak wybór z ekranu języka
 try {
   // zapamiętany język, którego już nie obsługujemy (dawniej ua/es): kasujemy, niżej wybierze się pl, en albo de
@@ -8170,7 +8201,15 @@ try {
   if (urlLang) history.replaceState(null, '', location.pathname + location.hash);
 } catch (e) {}
 const savedLang = localStorage.getItem('krakroam_lang');
-const savedUnlocked = localStorage.getItem('krakroam_unlocked') === '1';
+let savedUnlocked = localStorage.getItem('krakroam_unlocked') === '1';
+// dostęp wygasa po dacie ważności (sprawdzamy lokalnie, działa bez internetu)
+if (savedUnlocked) {
+  const exp = Number(localStorage.getItem('krakroam_exp') || 0);
+  if (!exp || Date.now() > exp) { // brak daty = stare wspólne hasło, już nie obowiązuje
+    ['krakroam_unlocked', 'krakroam_code', 'krakroam_exp'].forEach(k => localStorage.removeItem(k));
+    savedUnlocked = false;
+  }
+}
 
 if (savedLang && TRANSLATIONS[savedLang]) {
   currentLang = savedLang;
@@ -8201,6 +8240,33 @@ if (savedLang && savedUnlocked) {
   document.getElementById('pw-screen').classList.remove('hidden');
 }
 // jeśli brak zapamiętanego języka — ekran wyboru języka zostaje domyślnie widoczny, nic więcej nie robimy
+
+// link z maila: sprawdzamy kod, zapisujemy i przeładowujemy apkę (wchodzi już odblokowana)
+if (magicCode) {
+  (async () => {
+    const res = await redeemCode(magicCode);
+    if (res.ok) {
+      localStorage.setItem('krakroam_unlocked', '1');
+      localStorage.setItem('krakroam_code', magicCode);
+      localStorage.setItem('krakroam_exp', String(res.expires));
+      history.replaceState(null, '', location.pathname);
+      location.reload();
+    } else {
+      history.replaceState(null, '', location.pathname);
+      document.getElementById('lang-menu').classList.add('hidden');
+      pwScreen.classList.remove('hidden');
+      pwInput.value = magicCode;
+      pwError.textContent = t(res.reason === 'expired' ? 'pwExpired' : res.reason === 'offline' ? 'pwOffline' : 'pwError');
+    }
+  })();
+} else if (savedUnlocked && navigator.onLine) {
+  // po cichu pytamy serwer, czy kod nadal ważny (np. po zwrocie pieniędzy); bez internetu apka działa dalej
+  const savedCode = localStorage.getItem('krakroam_code');
+  if (savedCode) redeemCode(savedCode).then(res => {
+    if (res && res.ok) localStorage.setItem('krakroam_exp', String(res.expires));
+    else if (res && (res.reason === 'expired' || res.reason === 'refunded' || res.reason === 'invalid')) lockApp();
+  });
+}
 
 // Start apki: krótka animacja logo (~0,8 s) i od razu menu (Pektus: bez czekania na pasek).
 // W tle pobieramy po kolei: zdjęcia z menu → miniaturki pinezek → pierwsze nagranie każdej trasy (+ wprowadzenie).

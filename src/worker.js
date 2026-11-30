@@ -3,12 +3,15 @@
 // app.krakroam.pl (i reszta)     -> apka (app.html)
 // /audio                         -> strona sprzedaży (audio/index.html)
 // Pliki statyczne (mp3, zdjęcia...) serwuje Cloudflare sam, bez tego kodu.
+import { handleApi } from './api.js';
+
 const MAIN_HOSTS = new Set(['krakroam.pl', 'www.krakroam.pl']);
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path.startsWith('/api/')) return handleApi(request, env);
     const asset = (p) => env.ASSETS.fetch(new Request(new URL(p, url.origin), request));
 
     if (MAIN_HOSTS.has(url.hostname)) {

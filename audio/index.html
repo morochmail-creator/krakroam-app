@@ -356,7 +356,7 @@
         chooseT: 'Twój dostęp',
         emailPh: 'Twój e-mail', pay: 'Zapłać', fine1: 'Link i hasło przyjdą od razu na maila.',
         fine2: 'BLIK · karta · Apple Pay · Google Pay',
-        pickRoute: 'Wybierz trasę', badEmail: 'Wpisz poprawny adres e-mail', soon: 'Płatności ruszą już wkrótce.'
+        pickRoute: 'Wybierz trasę', badEmail: 'Wpisz poprawny adres e-mail', soon: 'Płatności ruszą już wkrótce.', paidOk: 'Dziękujemy! Płatność przyjęta. Link do apki za chwilę przyjdzie na Twój e-mail (sprawdź też spam).', payErr: 'Nie udało się rozpocząć płatności. Spróbuj ponownie.'
       },
       en: {
         title: 'KrakRoam – get the audio guide', home: 'Home',
@@ -402,7 +402,7 @@
         chooseT: 'Your access',
         emailPh: 'Your email', pay: 'Pay', fine1: 'Your link and password arrive by email right away.',
         fine2: 'BLIK · card · Apple Pay · Google Pay',
-        pickRoute: 'Choose a route', badEmail: 'Enter a valid email address', soon: 'Payments are coming very soon.'
+        pickRoute: 'Choose a route', badEmail: 'Enter a valid email address', soon: 'Payments are coming very soon.', paidOk: 'Thank you! Payment received. Your app link will arrive by email in a moment (check spam too).', payErr: 'Could not start the payment. Please try again.'
       },
       de: {
         title: 'KrakRoam – Audioguide kaufen', home: 'Startseite',
@@ -448,7 +448,7 @@
         chooseT: 'Dein Zugang',
         emailPh: 'Deine E-Mail', pay: 'Bezahlen', fine1: 'Link und Passwort kommen sofort per E-Mail.',
         fine2: 'BLIK · Karte · Apple Pay · Google Pay',
-        pickRoute: 'Wähle eine Route', badEmail: 'Gib eine gültige E-Mail-Adresse ein', soon: 'Die Zahlung ist bald möglich.'
+        pickRoute: 'Wähle eine Route', badEmail: 'Gib eine gültige E-Mail-Adresse ein', soon: 'Die Zahlung ist bald möglich.', paidOk: 'Danke! Zahlung erhalten. Dein App-Link kommt gleich per E-Mail (schau auch im Spam).', payErr: 'Die Zahlung konnte nicht gestartet werden. Bitte versuche es erneut.'
       },
     };
     var ORDER = ['pl', 'en', 'de'], PRICE = { one: 25 }, OLD_PRICE = { one: 39 }; // przecena Starego Miasta
@@ -572,7 +572,7 @@
     });
 
     var toastEl = document.getElementById('toast'), toastT;
-    function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2600); }
+    function toast(msg, ms) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 2600); }
 
     var email = document.getElementById('email');
     var email2 = document.getElementById('email2');
@@ -581,9 +581,28 @@
       if (opt === 'one' && !route) return toast(T[lang].pickRoute);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.classList.add('bad'); email.focus(); return toast(T[lang].badEmail); }
       if (email2.value.trim().toLowerCase() !== email.value.trim().toLowerCase()) { email2.classList.add('bad'); email2.focus(); return toast(T[lang].mismatch); }
-      // tu podepniemy płatność (Stripe), na razie tylko wygląd
-      toast(T[lang].soon);
+      // płatność: serwer tworzy stronę Stripe (BLIK, karta, Apple/Google Pay), po zapłacie kod przychodzi mailem
+      if (pay.disabled) return;
+      var label = pay.textContent; pay.disabled = true; pay.textContent = '…';
+      fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: email.value.trim(), lang: lang, ref: getRef() }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.url) { location.href = d.url; } else throw new Error('no url'); })
+        .catch(function () { pay.disabled = false; pay.textContent = label; toast(T[lang].payErr); });
     });
+
+    // kod partnera (QR w hotelu: /audio?ref=nazwa): pamiętamy go w telefonie 7 dni i liczymy skan
+    function getRef() {
+      try { var o = JSON.parse(localStorage.getItem('krakroam_ref') || 'null'); if (o && o.r && Date.now() - o.t < 7 * 864e5) return o.r; } catch (e) {}
+      return '';
+    }
+    (function () {
+      var r = ''; try { r = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); } catch (e) {}
+      if (!r) return;
+      try { localStorage.setItem('krakroam_ref', JSON.stringify({ r: r, t: Date.now() })); } catch (e) {}
+      try { if (sessionStorage.getItem('krakroam_hit') === r) return; sessionStorage.setItem('krakroam_hit', r); } catch (e) {}
+      fetch('/api/hit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ref: r }) }).catch(function () {});
+    })();
 
     var players = [], sampleBtns = [];
     function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
@@ -681,6 +700,7 @@
       if (T[c]) { nav = c; break; }
     }
     set(T[q] ? q : (T[saved] ? saved : nav));
+    try { if (new URLSearchParams(location.search).get('paid') === '1') setTimeout(function () { toast(T[lang].paidOk, 10000); }, 600); } catch (e) {}
   })();
 </script>
 </body>

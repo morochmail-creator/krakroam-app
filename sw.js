@@ -6,7 +6,7 @@
    - raz odsłuchane / doładowane nagrania grają z telefonu.
    Zmiana numeru wersji poniżej czyści stare schowki u wszystkich.
 ============================================================ */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = 'krakroam-shell-' + VERSION;   // sama apka (strona, ikony)
 const LIBS = 'krakroam-libs-' + VERSION;     // biblioteka mapy i czcionki z zewnętrznych serwerów
 const TILES = 'krakroam-tiles-' + VERSION;   // kafelki mapy
