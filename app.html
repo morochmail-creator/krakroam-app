@@ -2213,6 +2213,8 @@
 const pwScreen = document.getElementById('pw-screen');
 const pwInput = document.getElementById('pw-input');
 const pwError = document.getElementById('pw-error');
+// iPhone: po zamknięciu klawiatury strona czasem zostaje przesunięta w górę — wracamy na górę
+pwInput.addEventListener('blur', () => { setTimeout(() => { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }, 60); });
 
 function unlockApp() {
   // hasło to teraz DRUGI krok (po wyborze języka) — po sukcesie pokazujemy od razu menu tras + ekran homescreen
@@ -2432,6 +2434,7 @@ const TRANSLATIONS = {
     pwSubmit: "Wejdź",
     pwError: "Nieprawidłowy kod — spróbuj ponownie.",
     pwExpired: "Ten kod już wygasł (dostęp trwa 14 dni od zakupu).",
+    pwWait: "Aktywuję Twój dostęp…", pwClaimFail: "Nie udało się automatycznie. Wpisz kod z maila.",
     pwOffline: "Brak internetu — połącz się i spróbuj ponownie.",
     pwRate: "Za dużo prób — poczekaj minutę.",
     settingsTitle: "Ustawienia",
@@ -2562,6 +2565,7 @@ const TRANSLATIONS = {
     pwSubmit: "Enter",
     pwError: "Incorrect code — please try again.",
     pwExpired: "This code has expired (access lasts 14 days from purchase).",
+    pwWait: "Activating your access…", pwClaimFail: "Automatic sign-in failed. Enter the code from your email.",
     pwOffline: "No internet — connect and try again.",
     pwRate: "Too many attempts — wait a minute.",
     settingsTitle: "Settings",
@@ -2692,6 +2696,7 @@ const TRANSLATIONS = {
     pwSubmit: "Weiter",
     pwError: "Falscher Code – bitte versuch es noch einmal.",
     pwExpired: "Dieser Code ist abgelaufen (Zugang gilt 14 Tage ab Kauf).",
+    pwWait: "Dein Zugang wird aktiviert…", pwClaimFail: "Automatische Anmeldung fehlgeschlagen. Gib den Code aus der E-Mail ein.",
     pwOffline: "Kein Internet – bitte verbinden und erneut versuchen.",
     pwRate: "Zu viele Versuche – bitte eine Minute warten.",
     settingsTitle: "Einstellungen",
@@ -8247,6 +8252,8 @@ let paidSession = '';
 try { paidSession = new URLSearchParams(location.search).get('paid_session') || ''; } catch (e) {}
 if (paidSession) {
   (async () => {
+    pwError.textContent = t('pwWait');
+    pwInput.disabled = true;
     for (let i = 0; i < 12; i++) {
       try {
         const r = await fetch('/api/claim', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session_id: paidSession }) });
@@ -8263,6 +8270,8 @@ if (paidSession) {
       } catch (e) {}
       await new Promise(ok => setTimeout(ok, 1500));
     }
+    pwInput.disabled = false;
+    pwError.textContent = t('pwClaimFail');
     history.replaceState(null, '', location.pathname);
   })();
 } else if (magicCode) {
