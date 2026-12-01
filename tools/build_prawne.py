@@ -16,9 +16,9 @@ import build_przewodnik as bp
 from build_przewodnik import LEGAL, LEGAL_LABEL, LANGS, SITE, esc
 
 FIRMA = {
-    'name': None,      # np. 'Jan Kowalski' albo 'Jan Kowalski KrakRoam' (imię i nazwisko / nazwa firmy z CEIDG)
-    'address': None,   # np. 'ul. Przykładowa 1/2, 30-001 Kraków'
-    'nip': None,       # np. '1234567890'; przy działalności nierejestrowanej wpisz '' (wiersz zniknie)
+    'name': 'KrakRoam',  # np. 'Jan Kowalski' albo 'Jan Kowalski KrakRoam' (imię i nazwisko / nazwa firmy z CEIDG)
+    'address': '',     # '' = wiersz ukryty (Pektus 2026-12-01: brak adresu); np. 'ul. Przykładowa 1/2, 30-001 Kraków'
+    'nip': '',         # brak NIP (Pektus 2026-12-01); np. '1234567890'; przy działalności nierejestrowanej wpisz '' (wiersz zniknie)
 }
 MAIL = 'krakroam@gmail.com'
 DATE = {'pl': '1 grudnia 2026', 'en': '1 December 2026', 'de': '1. Dezember 2026'}
@@ -35,7 +35,11 @@ def firma(lang, key):
     return esc(v) if v else '<mark>[%s]</mark>' % TODO[lang][key]
 
 def seller_block(lang):
-    rows = [firma(lang, 'name'), 'KrakRoam', firma(lang, 'address')]
+    rows = [firma(lang, 'name')]
+    if FIRMA['name'] != 'KrakRoam':
+        rows.append('KrakRoam')
+    if FIRMA['address'] != '':
+        rows.append(firma(lang, 'address'))
     if FIRMA['nip'] != '':
         rows.append('%s: %s' % (NIP_LABEL[lang], firma(lang, 'nip')))
     rows.append('E-mail: <a href="mailto:%s">%s</a>' % (MAIL, MAIL))
@@ -204,7 +208,7 @@ def page(kind, lang):
     title, desc, sections = PAGES[kind][lang]
     alts = LEGAL[kind]
     canon = alts[lang]
-    seller_line = firma(lang, 'name') + ' (KrakRoam), ' + firma(lang, 'address')
+    seller_line = firma(lang, 'name') + ('' if FIRMA['name'] == 'KrakRoam' else ' (KrakRoam)') + (', ' + firma(lang, 'address') if FIRMA['address'] != '' else '')
     rep = {'{SELLER}': seller_block(lang), '{SELLER_LINE}': seller_line, '{MAIL}': MAIL,
            '{TERMS}': LEGAL['terms'][lang], '{PRIVACY}': LEGAL['privacy'][lang], '{REFUND}': LEGAL['refund'][lang],
            '{AUDIO}': '/audio?lang=' + lang}
