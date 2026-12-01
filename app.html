@@ -5347,30 +5347,65 @@ function distMeters(a, b) {
   return L.latLng(a).distanceTo(L.latLng(b));
 }
 
-async function fetchWalkingRouteFrom(baseUrl, from, to) {
-  // uwaga: serwery FOSSGIS (routing.openstreetmap.de/routed-foot) ignorują nazwę profilu w ścieżce
-  // i oczekują dosłownie "driving" nawet dla trasy pieszej — sam prefiks /routed-foot/ w adresie
-  // bazowym decyduje o tym, że to routing pieszy; "foot" w tym miejscu jest odrzucane (HTTP 400)
-  const url = `${baseUrl}/route/v1/driving/${from[1]},${from[0]};${to[1]},${to[0]}?overview=full&geometries=geojson`;
-  // limit czasu — "zawieszony" serwer wcześniej blokował liczenie trasy na zawsze
+// limit czasu na odpowiedź serwera (słaby zasięg: dajemy więcej czasu, bo pytamy dwa serwery naraz)
+async function fetchWithTimeout(url, ms) {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null; // słaby zasięg: dajemy serwerowi więcej czasu (pytamy dwa naraz)
-  let res;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
   try {
-    res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    if (!res.ok) throw new Error('routing HTTP ' + res.status);
+    return await res.json();
   } finally {
     if (timer) clearTimeout(timer);
   }
-  if (!res.ok) throw new Error('routing HTTP ' + res.status);
-  const data = await res.json();
-  if (data.routes && data.routes[0]) {
-    return {
-      coords: data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]),
-      distance: data.routes[0].distance, // metry
-      duration: data.routes[0].duration  // sekundy
-    };
+}
+
+// Serwer 1: OSRM z profilem PIESZYM (FOSSGIS). Uwaga: te serwery ignorują nazwę profilu w ścieżce
+// i oczekują dosłownie "driving" — o tym, że trasa jest piesza, decyduje prefiks /routed-foot/.
+async function fetchFootOsrm(from, to) {
+  const url = `https://routing.openstreetmap.de/routed-foot/route/v1/driving/${from[1]},${from[0]};${to[1]},${to[0]}?overview=full&geometries=geojson`;
+  const data = await fetchWithTimeout(url, 12000);
+  const r = data.routes && data.routes[0];
+  if (!r) throw new Error('no route in response');
+  return {
+    coords: r.geometry.coordinates.map(c => [c[1], c[0]]),
+    distance: r.distance, // metry
+    duration: r.duration  // sekundy
+  };
+}
+
+// dekoder linii "polyline6" (format Valhalli)
+function decodePolyline6(str) {
+  const out = [];
+  let i = 0, lat = 0, lng = 0;
+  while (i < str.length) {
+    for (const which of [0, 1]) {
+      let shift = 0, result = 0, b;
+      do { b = str.charCodeAt(i++) - 63; result |= (b & 0x1f) << shift; shift += 5; } while (b >= 0x20);
+      const d = (result & 1) ? ~(result >> 1) : (result >> 1);
+      if (which === 0) lat += d; else lng += d;
+    }
+    out.push([lat / 1e6, lng / 1e6]);
   }
-  throw new Error('no route in response');
+  return out;
+}
+
+// Serwer 2: Valhalla (FOSSGIS), tryb "pedestrian" = piesza (chodniki, deptaki, schody, przejścia).
+async function fetchFootValhalla(from, to) {
+  const q = {
+    locations: [{ lat: from[0], lon: from[1] }, { lat: to[0], lon: to[1] }],
+    costing: 'pedestrian',
+    directions_type: 'none',
+    units: 'kilometers'
+  };
+  const data = await fetchWithTimeout('https://valhalla1.openstreetmap.de/route?json=' + encodeURIComponent(JSON.stringify(q)), 12000);
+  const trip = data.trip;
+  if (!trip || !trip.legs || !trip.legs[0]) throw new Error('no route in response');
+  return {
+    coords: decodePolyline6(trip.legs[0].shape),
+    distance: trip.summary.length * 1000,
+    duration: trip.summary.time
+  };
 }
 
 function formatNavDistance(meters) {
@@ -5491,15 +5526,13 @@ async function requestWalkingRoute(userLatLng, force) {
   routingInFlight = true;
   lastRoutedLatLng = userLatLng;
 
-  // dwa niezależne serwery routingu pieszego (ten sam silnik OSRM, różne adresy) — pytamy oba naraz,
-  // bierzemy pierwszą odpowiedź (na słabym zasięgu nie czekamy, aż pierwszy się podda)
-  const endpoints = [
-    'https://routing.openstreetmap.de/routed-foot',
-    'https://router.project-osrm.org'
-  ];
+  // dwa niezależne serwery tras PIESZYCH (OSRM foot + Valhalla pedestrian) — pytamy oba naraz,
+  // bierzemy pierwszą odpowiedź (na słabym zasięgu nie czekamy, aż pierwszy się podda).
+  // UWAGA: nie dodawać router.project-osrm.org — ten serwer liczy WYŁĄCZNIE trasy samochodowe
+  // (jednokierunkowe ulice, objazdy wokół Rynku), przez niego nawigacja pokazywała trasy dla aut.
   let result = null;
   try {
-    result = await Promise.any(endpoints.map(base => fetchWalkingRouteFrom(base, userLatLng, target)));
+    result = await Promise.any([fetchFootOsrm(userLatLng, target), fetchFootValhalla(userLatLng, target)]);
   } catch (e) {
     console.error('Routing nie powiódł się:', e);
   }

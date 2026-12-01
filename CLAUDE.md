@@ -63,7 +63,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 - ~4258 **Widok mapy / motyw**: `setMapMode`, `setTheme`; pinezki `makePinIcon`, `clusterIcon`, `syncExtras`; postęp `pointIsDone`, `PROGRESS_KEY`, `TRACKS_KEY`
 - ~4563 **GPS**: `moveGpsMarkerSmoothly`, `gpsFrame` (wygładzanie), kompas `handleOrientation`, `startCompass`
 - ~4774 **Widok 3D**: `setViewMode3D`, `follow3D`
-- ~4862 **Linia prowadząca / nawigacja**: `drawGuideLine`, `fetchWalkingRouteFrom`, `requestWalkingRoute` (~4999), `routeSegmentTo`, `beginLocationFlow`, `startLocationTracking` (~5107)
+- ~4862 **Linia prowadząca / nawigacja**: `drawGuideLine`, trasa PIESZA z dwóch serwerów naraz: `fetchFootOsrm` (FOSSGIS routed-foot) + `fetchFootValhalla` (pedestrian; NIE dodawać router.project-osrm.org = tylko auta), `requestWalkingRoute` (~4999), `routeSegmentTo`, `beginLocationFlow`, `startLocationTracking` (~5107)
 - ~5184 **Przypomnienie o lokalizacji**: `updateGpsOffState`, `showPermHelp`, `retryLocationAccess`
 - ~5287 **Pasek nawigacji (góra)**: `startNavigation` (~5343), `stopNavigation`, `showArrivalToast`, `nextMainPoint`, `updateNextPointBtn`
 - ~5524 **Obracanie mapy**: `resetNorth`, `straightenMap`
