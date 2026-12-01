@@ -2283,7 +2283,13 @@ function getMobilePlatform() {
   if (/Android/.test(ua)) return 'android';
   return null; // desktop albo nierozpoznana platforma — pomijamy
 }
+// podpowiedź „Dodaj do ekranu głównego” pokazujemy dopiero ~10 s po starcie apki (nie od razu)
+let a2hsTimer = null;
 function maybeShowA2HS() {
+  if (a2hsTimer) return;
+  a2hsTimer = setTimeout(showA2HSNow, 10000);
+}
+function showA2HSNow() {
   if (localStorage.getItem('krakroam_a2hs_dismissed') === '1') return;
   if (isRunningStandalone()) return;
   const platform = getMobilePlatform();
