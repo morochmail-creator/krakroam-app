@@ -2062,6 +2062,16 @@
           <span class="set-tx" id="settings-credits-text">Źródła zdjęć</span>
           <span class="set-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </div>
+        <div class="settings-row" id="settings-terms-row" data-legal="terms">
+          <span class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="set-tx" id="settings-terms-text">Regulamin i zwroty</span>
+          <span class="set-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="settings-row" id="settings-privacy-row" data-legal="privacy">
+          <span class="set-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="set-tx" id="settings-privacy-text">Prywatność i cookies</span>
+          <span class="set-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </div>
       </div>
 
       <div class="set-group set-group-last">
@@ -2465,7 +2475,7 @@ const TRANSLATIONS = {
     playLabel: "Odtwórz", playPauseLabel: "Odtwórz/Pauza", stopLabel: "Stop",
     prevTrackLabel: "Poprzednie nagranie", nextTrackLabel: "Następne nagranie", prevRouteLabel: "Poprzednia trasa", nextRouteLabel: "Następna trasa",
     back10Label: "Cofnij o 10 sekund", volumeLabel: "Głośność", speedLabel: "Prędkość odtwarzania",
-    photoLabel: "Zdjęcie", creditsRow: "Źródła zdjęć i muzyki", creditsTitle: "Źródła zdjęć i muzyki", creditsSub: "Zdjęcia pochodzą z Wikimedia Commons. Pod każdym linkiem znajdziesz autora i licencję.", musicCredits: "Muzyka w tle", expandNavLabel: "Rozwiń nawigację"
+    termsRow: "Regulamin i zwroty", privacyRow: "Prywatność i cookies", photoLabel: "Zdjęcie", creditsRow: "Źródła zdjęć i muzyki", creditsTitle: "Źródła zdjęć i muzyki", creditsSub: "Zdjęcia pochodzą z Wikimedia Commons. Pod każdym linkiem znajdziesz autora i licencję.", musicCredits: "Muzyka w tle", expandNavLabel: "Rozwiń nawigację"
   },
   en: {
     menuTitle: "Where are we exploring today?",
@@ -2596,7 +2606,7 @@ const TRANSLATIONS = {
     playLabel: "Play", playPauseLabel: "Play/Pause", stopLabel: "Stop",
     prevTrackLabel: "Previous recording", nextTrackLabel: "Next recording", prevRouteLabel: "Previous route", nextRouteLabel: "Next route",
     back10Label: "Back 10 seconds", volumeLabel: "Volume", speedLabel: "Playback speed",
-    photoLabel: "Photo", creditsRow: "Photo & music credits", creditsTitle: "Photo & music credits", creditsSub: "Photos come from Wikimedia Commons. Each link shows the author and licence.", musicCredits: "Background music", expandNavLabel: "Expand navigation"
+    termsRow: "Terms & refunds", privacyRow: "Privacy & cookies", photoLabel: "Photo", creditsRow: "Photo & music credits", creditsTitle: "Photo & music credits", creditsSub: "Photos come from Wikimedia Commons. Each link shows the author and licence.", musicCredits: "Background music", expandNavLabel: "Expand navigation"
   },
   de: {
     menuTitle: "Wo sind wir heute unterwegs?",
@@ -2727,7 +2737,7 @@ const TRANSLATIONS = {
     playLabel: "Abspielen", playPauseLabel: "Abspielen/Pause", stopLabel: "Stopp",
     prevTrackLabel: "Vorherige Aufnahme", nextTrackLabel: "Nächste Aufnahme", prevRouteLabel: "Vorherige Route", nextRouteLabel: "Nächste Route",
     back10Label: "10 Sekunden zurück", volumeLabel: "Lautstärke", speedLabel: "Wiedergabegeschwindigkeit",
-    photoLabel: "Foto", creditsRow: "Foto- & Musikquellen", creditsTitle: "Foto- & Musikquellen", creditsSub: "Die Fotos stammen von Wikimedia Commons. Jeder Link zeigt Urheber und Lizenz.", musicCredits: "Hintergrundmusik", expandNavLabel: "Navigation aufklappen"
+    termsRow: "AGB & Widerruf", privacyRow: "Datenschutz", photoLabel: "Foto", creditsRow: "Foto- & Musikquellen", creditsTitle: "Foto- & Musikquellen", creditsSub: "Die Fotos stammen von Wikimedia Commons. Jeder Link zeigt Urheber und Lizenz.", musicCredits: "Hintergrundmusik", expandNavLabel: "Navigation aufklappen"
   },
 };
 
@@ -2976,6 +2986,8 @@ function applyTranslations() {
   document.getElementById('settings-perm-text').textContent = t('permRow');
   document.getElementById('perm-title').textContent = t('permTitle');
   document.getElementById('settings-credits-text').textContent = t('creditsRow');
+  document.getElementById('settings-terms-text').textContent = t('termsRow');
+  document.getElementById('settings-privacy-text').textContent = t('privacyRow');
   document.getElementById('perm-retry').textContent = t('permRetry');
   document.getElementById('perm-close-btn').textContent = t('permClose');
   document.getElementById('perm-x').setAttribute('aria-label', t('closeLabel'));
@@ -7021,6 +7033,16 @@ const pvZoom = (() => {
   });
   return { reset() { sc = 1; tx = 0; ty = 0; g = null; clearTimeout(tapTimer); apply(false); } };
 })();
+
+// Ustawienia → Regulamin / Prywatność: strony prawne na krakroam.pl w języku apki (treść: tools/build_prawne.py)
+const LEGAL_URLS = {
+  terms: { pl: '/regulamin/', en: '/en/terms/', de: '/de/agb/' },
+  privacy: { pl: '/prywatnosc/', en: '/en/privacy/', de: '/de/datenschutz/' },
+};
+document.querySelectorAll('#settings-screen [data-legal]').forEach(row => row.addEventListener('click', () => {
+  const m = LEGAL_URLS[row.dataset.legal];
+  window.open('https://krakroam.pl' + (m[currentLang] || m.pl), '_blank', 'noopener');
+}));
 
 // Ustawienia → Źródła zdjęć: lista linków (żeby nie wisiały na zdjęciach)
 document.getElementById('settings-credits-row').addEventListener('click', () => {

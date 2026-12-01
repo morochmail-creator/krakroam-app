@@ -172,4 +172,85 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/kazimierz-krakau/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/kazimierz-jewish-quarter/"/>
   </url>
+  <url>
+    <loc>https://krakroam.pl/regulamin/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/regulamin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/agb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/terms/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/en/terms/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/regulamin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/agb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/terms/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/de/agb/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/regulamin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/agb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/terms/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/prywatnosc/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/prywatnosc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/en/privacy/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/prywatnosc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/de/datenschutz/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/prywatnosc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/zwroty/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/zwroty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/widerruf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/refunds/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/en/refunds/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/zwroty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/widerruf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/refunds/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/de/widerruf/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/zwroty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/widerruf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/refunds/"/>
+  </url>
 </urlset>

@@ -225,6 +225,7 @@
   footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   footer a { text-decoration: none; }
   footer a:hover { color: var(--gold); }
+  footer .legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
   footer .bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 26px; padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
   /* duży monitor: cała strona proporcjonalnie większa (telefon bez zmian) */
@@ -384,6 +385,7 @@
     </div>
     <div class="bottom">
       <span>© 2026 KrakRoam · Kraków</span>
+      <span class="legal"><a data-legal="terms" href="/regulamin/" data-i18n="lTerms"></a><a data-legal="privacy" href="/prywatnosc/" data-i18n="lPrivacy"></a><a data-legal="refund" href="/zwroty/" data-i18n="lRefund"></a></span>
       <a class="mail-link" href="mailto:krakroam@gmail.com">krakroam@gmail.com</a>
     </div>
   </div>
@@ -486,7 +488,7 @@
     var T = {
       pl: {
         title: 'KrakRoam – zwiedzanie Krakowa z lokalnym przewodnikiem',
-        mGuide: 'Przewodnik po Krakowie', gK: 'Blog', gH: 'Przewodnik po Krakowie', gP: 'Co zobaczyć, jak zwiedzić miasto w jeden dzień, Wawel, Kazimierz i legendy. Praktyczne teksty od licencjonowanego przewodnika.', gBtn: 'Wszystkie artykuły',
+        lTerms: 'Regulamin', lPrivacy: 'Prywatność i cookies', lRefund: 'Zwroty', mGuide: 'Przewodnik po Krakowie', gK: 'Blog', gH: 'Przewodnik po Krakowie', gP: 'Co zobaczyć, jak zwiedzić miasto w jeden dzień, Wawel, Kazimierz i legendy. Praktyczne teksty od licencjonowanego przewodnika.', gBtn: 'Wszystkie artykuły',
         mOffer: 'Oferta', mAbout: 'O nas', mGal: 'Galeria', mPart: 'Dla partnerów', mContact: 'Kontakt', mLang: 'Język', mMenu: 'Menu',
         mAudio: 'Audioprzewodnik', mApp: 'Aplikacja',
         h1a: 'Kraków opowiedziany', h1b: 'przez krakowianina.',
@@ -509,7 +511,7 @@
       },
       en: {
         title: 'KrakRoam – Kraków tours with a local guide',
-        mGuide: 'Kraków travel guide', gK: 'Blog', gH: 'Kraków travel guide', gP: 'What to see, one day in Kraków, Wawel Castle, Kazimierz and local legends. Practical tips from a licensed guide.', gBtn: 'All articles',
+        lTerms: 'Terms of Use', lPrivacy: 'Privacy & cookies', lRefund: 'Refunds', mGuide: 'Kraków travel guide', gK: 'Blog', gH: 'Kraków travel guide', gP: 'What to see, one day in Kraków, Wawel Castle, Kazimierz and local legends. Practical tips from a licensed guide.', gBtn: 'All articles',
         mOffer: 'Tours', mAbout: 'About us', mGal: 'Gallery', mPart: 'For partners', mContact: 'Contact', mLang: 'Language', mMenu: 'Menu',
         mAudio: 'Audio guide', mApp: 'App',
         h1a: 'Kraków, told by', h1b: 'a\u00a0local.',
@@ -532,7 +534,7 @@
       },
       de: {
         title: 'KrakRoam – Audioguide für Krakau',
-        mGuide: 'Krakau-Reiseführer', gK: 'Blog', gH: 'Krakau-Reiseführer', gP: 'Sehenswürdigkeiten, Krakau an einem Tag, Wawel, Kazimierz und Legenden. Praktische Tipps vom lizenzierten Stadtführer.', gBtn: 'Alle Artikel',
+        lTerms: 'AGB', lPrivacy: 'Datenschutz', lRefund: 'Widerruf', mGuide: 'Krakau-Reiseführer', gK: 'Blog', gH: 'Krakau-Reiseführer', gP: 'Sehenswürdigkeiten, Krakau an einem Tag, Wawel, Kazimierz und Legenden. Praktische Tipps vom lizenzierten Stadtführer.', gBtn: 'Alle Artikel',
         mOffer: 'Angebot', mAbout: 'Über uns', mGal: 'Galerie', mPart: 'Für Partner', mContact: 'Kontakt', mLang: 'Sprache', mMenu: 'Menü',
         mAudio: 'Audioguide', mApp: 'App',
         h1a: 'Krakau, erzählt von', h1b: 'einem Einheimischen.',
@@ -583,6 +585,7 @@
 
     /* ===== PRZEWODNIK – artykuły SEO (generuje tools/build_przewodnik.py; tu tylko lista linków) ===== */
     var GUIDE = {"pl": [["/przewodnik/co-zobaczyc-w-krakowie/", "Co zobaczyć w Krakowie? 12 miejsc, których nie możesz pominąć", "1_0_Rynek_Glowny"], ["/przewodnik/krakow-w-jeden-dzien/", "Kraków w jeden dzień: plan zwiedzania krok po kroku", "8_1_Brama_Florianska"], ["/przewodnik/wawel-zwiedzanie/", "Wawel – zwiedzanie: co warto wiedzieć przed wizytą", "18_0_Renesansowy_zamek"], ["/przewodnik/legendy-krakowskie/", "Legendy krakowskie: 8 opowieści, które warto znać", "Smok_Wawelski"], ["/przewodnik/kazimierz-co-zobaczyc/", "Kazimierz w Krakowie: co zobaczyć w dawnej dzielnicy żydowskiej", "4_0_Ulica_Szeroka"]], "en": [["/en/guide/things-to-do-in-krakow/", "12 best things to do in Kraków (from a local guide)", "1_0_Rynek_Glowny"], ["/en/guide/one-day-in-krakow/", "One day in Kraków: a step-by-step walking itinerary", "8_1_Brama_Florianska"], ["/en/guide/visiting-wawel-castle/", "Visiting Wawel Castle: what to know before you go", "18_0_Renesansowy_zamek"], ["/en/guide/krakow-legends/", "Kraków legends: 8 stories worth knowing", "Smok_Wawelski"], ["/en/guide/kazimierz-jewish-quarter/", "Kazimierz, Kraków’s Jewish Quarter: what to see", "4_0_Ulica_Szeroka"]], "de": [["/de/reisefuehrer/krakau-sehenswuerdigkeiten/", "Krakau Sehenswürdigkeiten: 12 Orte, die du nicht verpassen solltest", "1_0_Rynek_Glowny"], ["/de/reisefuehrer/krakau-an-einem-tag/", "Krakau an einem Tag: dein Rundgang Schritt für Schritt", "8_1_Brama_Florianska"], ["/de/reisefuehrer/wawel-besichtigen/", "Wawel besichtigen: was du vor dem Besuch wissen solltest", "18_0_Renesansowy_zamek"], ["/de/reisefuehrer/krakauer-legenden/", "Krakauer Legenden: 8 Geschichten, die du kennen solltest", "Smok_Wawelski"], ["/de/reisefuehrer/kazimierz-krakau/", "Kazimierz in Krakau: was du im jüdischen Viertel sehen solltest", "4_0_Ulica_Szeroka"]]};
+    var LEGAL = { terms: { pl: '/regulamin/', en: '/en/terms/', de: '/de/agb/' }, privacy: { pl: '/prywatnosc/', en: '/en/privacy/', de: '/de/datenschutz/' }, refund: { pl: '/zwroty/', en: '/en/refunds/', de: '/de/widerruf/' } };
     var GUIDE_BASE = { pl: '/przewodnik/', en: '/en/guide/', de: '/de/reisefuehrer/' };
     function renderGuide(l) {
       document.getElementById('guide-list').innerHTML = GUIDE[l].map(function (g) {
@@ -624,6 +627,7 @@
       renderGuide(l);
       // aplikacja czyta ?lang= i od razu startuje w tym języku
       document.querySelectorAll('.app-link').forEach(function (a) { a.href = 'https://app.krakroam.pl/?lang=' + l; });
+      document.querySelectorAll('[data-legal]').forEach(function (a) { a.href = LEGAL[a.dataset.legal][l]; });
       document.querySelectorAll('.kup-link').forEach(function (a) { a.href = '/audio?lang=' + l; });
       try { localStorage.setItem('krakroam_site_lang', l); } catch (e) {}
     }

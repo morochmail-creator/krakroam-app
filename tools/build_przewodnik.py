@@ -33,6 +33,17 @@ SLUG = {
 HERO = {'co-zobaczyc': '1_0_Rynek_Glowny', 'jeden-dzien': '8_1_Brama_Florianska', 'wawel': '18_0_Renesansowy_zamek',
         'legendy': 'Smok_Wawelski', 'kazimierz': '4_0_Ulica_Szeroka'}
 NAMES = {'pl': 'Polski', 'en': 'English', 'de': 'Deutsch'}
+# strony prawne (treść: tools/build_prawne.py)
+LEGAL = {
+    'terms': {'pl': '/regulamin/', 'en': '/en/terms/', 'de': '/de/agb/'},
+    'privacy': {'pl': '/prywatnosc/', 'en': '/en/privacy/', 'de': '/de/datenschutz/'},
+    'refund': {'pl': '/zwroty/', 'en': '/en/refunds/', 'de': '/de/widerruf/'},
+}
+LEGAL_LABEL = {
+    'pl': {'terms': 'Regulamin', 'privacy': 'Prywatność i cookies', 'refund': 'Zwroty'},
+    'en': {'terms': 'Terms of Use', 'privacy': 'Privacy & cookies', 'refund': 'Refunds'},
+    'de': {'terms': 'AGB', 'privacy': 'Datenschutz', 'refund': 'Widerruf'},
+}
 
 # źródła zdjęć (Wikimedia) bierzemy z PHOTO_INFO w app.html
 APP = open(os.path.join(ROOT, 'app.html'), encoding='utf-8').read()
@@ -111,6 +122,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.65);padding:34px 0 calc(26
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
 footer nav{display:flex;flex-wrap:wrap;gap:18px}
 footer a{text-decoration:none}footer a:hover{color:var(--gold)}
+footer nav.legal{flex-basis:100%;gap:6px 18px;font-size:13px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
 @media (max-width:720px){.wrap,.art,.more,.list{padding-left:16px;padding-right:16px}.lead{font-size:18px}.body p{font-size:17px}.btn{width:100%;justify-content:center}}
 """
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -157,11 +169,15 @@ def header(lang, alternates):
 </div></header>
 '''
 
+def legal_links(lang):
+    return ''.join('<a href="%s">%s</a>' % (LEGAL[k][lang], LEGAL_LABEL[lang][k]) for k in ('terms', 'privacy', 'refund'))
+
 def footer(lang):
     u = UI[lang]
     return f'''<footer><div class="wrap">
   <span>© 2026 KrakRoam · Kraków</span>
   <nav><a href="/?lang={lang}">{u['home']}</a><a href="{BASE[lang]}">{u['guide']}</a><a href="/audio?lang={lang}">{u['menuAudio']}</a><a href="mailto:krakroam@gmail.com">krakroam@gmail.com</a></nav>
+  <nav class="legal">{legal_links(lang)}</nav>
 </div></footer>
 </body>
 </html>
@@ -250,6 +266,9 @@ def sitemap():
     for k in ORDER:
         for l in LANGS:
             rows.append(entry(url(l, k), {x: url(x, k) for x in LANGS}, '0.8'))
+    for k in LEGAL:
+        for l in LANGS:
+            rows.append(entry(LEGAL[k][l], LEGAL[k], '0.3'))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(rows) + '</urlset>\n')
 
