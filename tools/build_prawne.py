@@ -17,7 +17,7 @@ from build_przewodnik import LEGAL, LEGAL_LABEL, LANGS, SITE, esc
 
 FIRMA = {
     'name': 'KrakRoam',  # np. 'Jan Kowalski' albo 'Jan Kowalski KrakRoam' (imię i nazwisko / nazwa firmy z CEIDG)
-    'address': '',     # '' = wiersz ukryty (Pektus 2026-12-01: brak adresu); np. 'ul. Przykładowa 1/2, 30-001 Kraków'
+    'address': 'ul. Królowej Jadwigi 49, Kraków',  # od Pektusa 2026-12-01; np. 'ul. Przykładowa 1/2, 30-001 Kraków'
     'nip': '',         # brak NIP (Pektus 2026-12-01); np. '1234567890'; przy działalności nierejestrowanej wpisz '' (wiersz zniknie)
 }
 MAIL = 'krakroam@gmail.com'
