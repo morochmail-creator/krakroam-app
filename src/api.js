@@ -212,7 +212,7 @@ async function claim(req, env) {
     // webhook jeszcze nie doszedł: pytamy Stripe i jeśli opłacone, realizujemy od razu
     const s = await stripe(env, 'checkout/sessions/' + sid);
     if (s.payment_status !== 'paid') return json({ ok: false, reason: 'pending' });
-    await fulfill(env, s);
+    try { await fulfill(env, s); } catch (e) { console.error('claim fulfill', e && e.message); }
     row = await env.DB.prepare('SELECT code, status, expires_at FROM orders WHERE session_id=?').bind(sid).first();
   }
   if (!row) return json({ ok: false, reason: 'pending' });

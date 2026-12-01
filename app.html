@@ -8272,7 +8272,7 @@ if (paidSession) {
           location.reload();
           return;
         }
-        if (d.reason !== 'pending') break;
+        if (d.reason === 'refunded' || d.reason === 'invalid') break;
       } catch (e) {}
       await new Promise(ok => setTimeout(ok, 1500));
     }
