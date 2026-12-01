@@ -129,6 +129,7 @@ async function sendMail(env, order) {
     body: JSON.stringify({
       from: env.MAIL_FROM || 'KrakRoam <onboarding@resend.dev>',
       to: [order.email],
+      reply_to: env.MAIL_REPLY_TO || 'krakroam@gmail.com',
       ...(env.MAIL_BCC ? { bcc: [env.MAIL_BCC] } : {}),
       subject: m.subject, html: m.html, text: m.text,
     }),
