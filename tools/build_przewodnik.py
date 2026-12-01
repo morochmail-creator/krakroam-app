@@ -3,8 +3,8 @@
 
 Uruchom z katalogu repo:  python3 tools/build_przewodnik.py
 Treść artykułów: tools/przewodnik_pl.py, _en.py, _de.py. Po zmianie treści uruchom ponownie.
-Wynik: przewodnik/*.html (pl), en/guide/*.html, de/reisefuehrer/*.html, sitemap.xml.
-Cloudflare serwuje plik x.html pod adresem /x (bez .html) – takie adresy wpisujemy w linki.
+Wynik: przewodnik/<slug>/index.html (pl), en/guide/..., de/reisefuehrer/..., sitemap.xml.
+Adresy artykułów kończą się ukośnikiem, np. /przewodnik/wawel-zwiedzanie/ (pliki .html bez folderu nie działały na Cloudflare).
 """
 import html, json, os, re, sys
 from PIL import Image
@@ -45,7 +45,7 @@ def photo_size(name):
     return Image.open(os.path.join(ROOT, 'foto', name + '.webp')).size
 
 def url(lang, key=None):
-    return BASE[lang] + (SLUG[key][lang] if key else '')
+    return BASE[lang] + (SLUG[key][lang] + '/' if key else '')
 def esc(s):
     return html.escape(s, quote=True)
 def fill(lang, s):
@@ -263,7 +263,7 @@ if __name__ == '__main__':
     for l in LANGS:
         write(DIRS[l] + '/index.html', index(l))
         for k in ORDER:
-            write('%s/%s.html' % (DIRS[l], SLUG[k][l]), article(l, k))
+            write('%s/%s/index.html' % (DIRS[l], SLUG[k][l]), article(l, k))
     write('sitemap.xml', sitemap())
     # lista dla strony głównej (www/index.html, obiekt GUIDE) – wypisz do skopiowania
     if '--home' in sys.argv:
