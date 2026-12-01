@@ -619,7 +619,7 @@
       players.forEach(function (au, i) {
         au.pause(); // zmiana języka zawsze zatrzymuje nagranie
         sampleBtns[i].classList.remove('playing'); // load() może połknąć zdarzenie 'pause', więc guzik zerujemy sami
-        var pl = sampleBtns[i].dataset.src, want = l === 'pl' ? pl : (l === 'de' && pl.indexOf('/dodatkowe/') < 0) ? pl.replace('/audio/pl/', '/audio/de/') : pl.replace('/audio/pl/', '/audio/en/'); // DE: główne nagrania są po niemiecku, dodatkowe jeszcze po angielsku
+        var pl = sampleBtns[i].dataset.src, want = l === 'pl' ? pl : l === 'de' ? pl.replace('/audio/pl/', '/audio/de/') : pl.replace('/audio/pl/', '/audio/en/'); // DE: Stare Miasto ma wszystkie nagrania po niemiecku
         if (sampleBtns[i].dataset.noen) { // te nagrania nie mają jeszcze angielskiej wersji — po angielsku nie gramy polskiego
           var off = l !== 'pl'; sampleBtns[i].classList.toggle('unavail', off);
           if (off) { au.pause(); return; }
