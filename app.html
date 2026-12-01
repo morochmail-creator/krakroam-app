@@ -4438,6 +4438,11 @@ map.on('zoom', () => {
     el.classList.remove('long-fly');
   }
   map.flyTo = function (latlng, zoom, opts) {
+    // czas trwania lotu (Leaflet nie czyści _flyToFrame po locie, więc liczymy sami) — w tym czasie mapa nie "jedzie za Tobą"
+    map._kkFlyUntil = (opts && opts.animate === false) ? 0 : Date.now() + ((opts && opts.duration) || 1.5) * 1000 + 150;
+    try {
+      if (typeof followUser !== 'undefined' && followUser && gpsMarker && L.latLng(latlng).distanceTo(gpsMarker.getLatLng()) > 40) setFollow(false);
+    } catch (_) {}
     try {
       const size = map.getSize(), target = L.latLng(latlng);
       const z = Math.min(map.getZoom(), zoom === undefined ? map.getZoom() : zoom);
@@ -5032,6 +5037,7 @@ let routingInFlight = false;
 // ale może to być dowolny punkt (patrz "Prowadź mnie tutaj" w trybie swobodnym)
 let navTargetLatLng = null; // null = brak wybranego celu — kropka nawigacji nic wtedy nie robi po tapnięciu
 let navTargetName = null;
+let lastGoodFixAt = 0, gpsRejectedJumps = 0, lastWatchStartAt = 0; // filtr złych odczytów / wznawianie GPS
 
 /* ---------- Płynny ruch kropki GPS ----------
    Problem: telefon podaje pozycję nierówno (raz dwie naraz, raz nic przez 2-3 s) i z "szumem" — kolejne
@@ -5044,9 +5050,63 @@ let navTargetName = null;
       dalej w tym kierunku (maks. 1,5 s), więc nie staje co sekundę. Gdy stoisz, prędkość = 0 i kropka stoi.
    3) Kropka płynnie "dojeżdża" do wyliczonej pozycji w każdej klatce ekranu (bez skoków).
    Duży skok (> 150 m, np. pierwsza pozycja po wyjściu z budynku) — kropka przeskakuje od razu. */
-const gpsTrack = { ref: null, x: 0, y: 0, P: 0, vx: 0, vy: 0, t: 0, dispX: 0, dispY: 0, raf: 0, frameAt: 0 };
+const gpsTrack = { ref: null, x: 0, y: 0, P: 0, vx: 0, vy: 0, t: 0, dispX: 0, dispY: 0, raf: 0, frameAt: 0, needReset: false };
 const GPS_Q = 9;          // jak szybko może się zmienić ruch pieszego (większe = kropka szybciej reaguje)
-const GPS_PREDICT_S = 1.5; // jak długo kropka sama "idzie dalej" bez nowego odczytu
+
+/* ---------- Szybki ruch (tramwaj, autobus, taksówka, rower) ----------
+   Wcześniej kropka nie mogła jechać szybciej niż ~11 km/h — w tramwaju zostawała daleko w tyle,
+   a potem nagle przeskakiwała. Teraz apka sama wykrywa szybki ruch (> ~22 km/h przez 2 odczyty):
+   kropka jedzie płynnie z prawdziwą prędkością, kierunek strzałki = kierunek jazdy z GPS, mapa trochę się
+   oddala. Po ~1 min wolnego ruchu (wysiadłeś i idziesz) wraca tryb pieszy. Trasa nawigacji jest ZAWSZE piesza. */
+let driveMode = false;
+let gpsSpeedMs = 0;          // wygładzona prędkość w m/s (z GPS albo z kolejnych pozycji)
+let gpsPrevFix = null;
+let driveFastFixes = 0, driveSlowSince = 0;
+let gpsCourseAt = 0;         // kiedy ostatnio kierunek wzięliśmy z GPS (wtedy kompas nie przeszkadza)
+function gpsPredictS() { return driveMode ? 2.5 : 1.5; } // jak długo kropka sama "jedzie dalej" bez nowego odczytu
+function updateGpsSpeed(c, raw, now) {
+  let s = (c.speed !== null && c.speed !== undefined && isFinite(c.speed) && c.speed >= 0) ? c.speed : null;
+  if (s === null && gpsPrevFix && c.accuracy < 40 && gpsPrevFix.acc < 40) {
+    const dt = (now - gpsPrevFix.t) / 1000;
+    if (dt > 0.5 && dt < 15) s = Math.max(0, distMeters(gpsPrevFix.ll, raw) - c.accuracy / 2) / dt;
+  }
+  gpsPrevFix = { ll: raw, t: now, acc: c.accuracy || 99 };
+  if (s !== null) gpsSpeedMs += (Math.min(s, 70) - gpsSpeedMs) * 0.6;
+  // wykrywanie jazdy autem
+  if (gpsSpeedMs > 6) {
+    driveSlowSince = 0;
+    if (++driveFastFixes >= 2 && !driveMode) setDriveMode(true);
+  } else {
+    driveFastFixes = 0;
+    if (driveMode && gpsSpeedMs < 2.5) {
+      if (!driveSlowSince) driveSlowSince = now;
+      else if (now - driveSlowSince > 60000) setDriveMode(false); // czerwone światło / korek nie wyłącza trybu auta
+    } else driveSlowSince = 0;
+  }
+}
+function setDriveMode(on) {
+  if (driveMode === on) return;
+  driveMode = on;
+  appEl.dataset.drive = on ? '1' : '0';
+  if (followUser && !viewMode3D && gpsMarker) map.setZoom(on ? 16 : 17); // przy szybkiej jeździe widać dalej przed sobą
+}
+
+/* ---------- Mapa jedzie za Tobą ----------
+   Wcześniej (poza ukrytym trybem 3D) mapa stała w miejscu — w aucie kropka po chwili wyjeżdżała z ekranu.
+   Teraz po stuknięciu "moja lokalizacja" albo starcie nawigacji mapa trzyma Cię na środku.
+   Przesunięcie mapy palcem albo stuknięcie w punkt/zabytek wyłącza podążanie; przycisk lokalizacji je wznawia. */
+let followUser = false;
+function setFollow(on) { followUser = !!on; }
+function followTick(ll) {
+  if (!followUser || viewMode3D || !gpsMarker) return;
+  if (map._animatingZoom || Date.now() < (map._kkFlyUntil || 0) || (map._panAnim && map._panAnim._inProgress)) return; // trwa lot/zoom
+  if ((map.touchZoom && map.touchZoom._zooming) || (map.dragging && map.dragging._draggable && map.dragging._draggable._moving)) return;
+  const p = map.latLngToContainerPoint(ll), c = map.getSize().divideBy(2);
+  if (Math.abs(p.x - c.x) + Math.abs(p.y - c.y) < 2) return;
+  map.panTo(ll, { animate: false });
+}
+map.on('dragstart', () => setFollow(false));
+
 function gpsXY(lat, lng) {
   const r = gpsTrack.ref;
   return [(lng - r.lng) * 111320 * Math.cos(r.lat * Math.PI / 180), (lat - r.lat) * 110540];
@@ -5055,19 +5115,29 @@ function gpsLL(x, y) {
   const r = gpsTrack.ref;
   return [r.lat + y / 110540, r.lng + x / (111320 * Math.cos(r.lat * Math.PI / 180))];
 }
+// wygładzona pozycja (bez szumu GPS) — z niej liczymy nawigację, żeby linia nie skakała
+function gpsFilteredLatLng() {
+  return gpsTrack.ref ? gpsLL(gpsTrack.x, gpsTrack.y) : null;
+}
 function gpsReset(to, acc) {
-  Object.assign(gpsTrack, { ref: { lat: to[0], lng: to[1] }, x: 0, y: 0, P: acc * acc, vx: 0, vy: 0, t: performance.now(), dispX: 0, dispY: 0 });
+  Object.assign(gpsTrack, { ref: { lat: to[0], lng: to[1] }, x: 0, y: 0, P: acc * acc, vx: 0, vy: 0, t: performance.now(), dispX: 0, dispY: 0, needReset: false });
   gpsMarker.setLatLng(to);
+  followTick(to);
 }
 function moveGpsMarkerSmoothly(to, accuracy, speed, course) {
   const now = performance.now();
   const acc = Math.max(3, Math.min(isFinite(accuracy) && accuracy > 0 ? accuracy : 20, 150));
   const g = gpsTrack;
-  if (!g.ref || document.hidden || distMeters(gpsLL(g.x, g.y), to) > 150) { gpsReset(to, acc); return; }
-  const dt = Math.max(0.05, Math.min(10, (now - g.t) / 1000));
-  // przewidywanie: gdzie powinieneś być, idąc dalej tym samym krokiem
-  const px = g.x + g.vx * Math.min(dt, GPS_PREDICT_S), py = g.y + g.vy * Math.min(dt, GPS_PREDICT_S);
-  const P = g.P + GPS_Q * dt;
+  const dt = g.ref ? Math.max(0.05, Math.min(10, (now - g.t) / 1000)) : 1;
+  // duży skok = przeskok od razu (w aucie próg rośnie z prędkością, inaczej kropka "teleportowała się" co chwilę)
+  const jumpLimit = Math.max(150, gpsSpeedMs * dt * 2 + 60);
+  if (!g.ref || document.hidden || g.needReset || distMeters(gpsLL(g.x, g.y), to) > jumpLimit) { gpsReset(to, acc); return; }
+  const pred = Math.min(dt, gpsPredictS());
+  // przewidywanie: gdzie powinieneś być, jadąc/idąc dalej tym samym tempem
+  const px = g.x + g.vx * pred, py = g.y + g.vy * pred;
+  // przy większej prędkości ruch zmienia się szybciej (zakręty, hamowanie) — filtr bardziej ufa nowemu odczytowi
+  const v0 = Math.hypot(g.vx, g.vy);
+  const P = g.P + (GPS_Q + v0 * v0) * dt;
   // poprawka o nowy odczyt — tym mocniejsza, im dokładniejszy odczyt
   const [mx, my] = gpsXY(to[0], to[1]);
   const K = P / (P + acc * acc);
@@ -5075,7 +5145,7 @@ function moveGpsMarkerSmoothly(to, accuracy, speed, course) {
   g.P = (1 - K) * P;
   // prędkość: z GPS, jeśli telefon ją podaje (najdokładniejsza), inaczej z przesunięcia
   let vx, vy;
-  if (speed !== null && speed !== undefined && isFinite(speed) && speed >= 0 && course !== null && isFinite(course)) {
+  if (speed !== null && speed !== undefined && isFinite(speed) && speed >= 0 && course !== null && isFinite(course) && course >= 0) {
     const r = course * Math.PI / 180;
     vx = speed * Math.sin(r); vy = speed * Math.cos(r);
   } else if (speed === 0) {
@@ -5085,23 +5155,37 @@ function moveGpsMarkerSmoothly(to, accuracy, speed, course) {
     vy = g.vy + ((ny - g.y) / dt - g.vy) * 0.4;
   }
   const v = Math.hypot(vx, vy);
+  const vMax = (driveMode || gpsSpeedMs > 4) ? 70 : 3; // pieszo nie szybciej niż ~11 km/h, w pojeździe bez limitu
   if (v < 0.35) { vx = 0; vy = 0; }                 // stoisz — kropka nie "pełznie"
-  else if (v > 3) { vx *= 3 / v; vy *= 3 / v; }     // pieszo nie szybciej niż ~11 km/h
+  else if (v > vMax) { vx *= vMax / v; vy *= vMax / v; }
   Object.assign(g, { x: nx, y: ny, vx, vy, t: now });
   if (!g.raf) { g.frameAt = now; g.raf = requestAnimationFrame(gpsFrame); }
 }
+let guideTipAt = 0;
 function gpsFrame(now) {
   const g = gpsTrack;
   g.raf = 0;
   if (!gpsMarker || !g.ref) return;
-  const sinceFix = Math.min((now - g.t) / 1000, GPS_PREDICT_S);
+  const sinceFix = Math.min((now - g.t) / 1000, gpsPredictS());
   const tx = g.x + g.vx * sinceFix, ty = g.y + g.vy * sinceFix;
-  const k = 1 - Math.exp(-Math.max(0, now - g.frameAt) / 450); // płynne "dojeżdżanie" (~0,45 s)
+  const k = 1 - Math.exp(-Math.max(0, now - g.frameAt) / (driveMode ? 250 : 450)); // płynne "dojeżdżanie"
   g.frameAt = now;
   g.dispX += (tx - g.dispX) * k;
   g.dispY += (ty - g.dispY) * k;
-  gpsMarker.setLatLng(gpsLL(g.dispX, g.dispY));
-  const moving = (g.vx || g.vy) && (now - g.t) / 1000 < GPS_PREDICT_S;
+  const ll = gpsLL(g.dispX, g.dispY);
+  gpsMarker.setLatLng(ll);
+  followTick(ll);
+  // początek niebieskiej linii jedzie razem z kropką (wcześniej doskakiwał raz na sekundę i linia "odklejała się" od auta)
+  if (navActive && guideLine && now - guideTipAt > 80) {
+    guideTipAt = now;
+    const lls = guideLine.getLatLngs();
+    if (lls.length > 1 && lls[0].distanceTo(ll) < 80) {
+      lls[0] = L.latLng(ll);
+      guideLine.setLatLngs(lls);
+      if (guideLineCasing) guideLineCasing.setLatLngs(lls);
+    }
+  }
+  const moving = (g.vx || g.vy) && (now - g.t) / 1000 < gpsPredictS();
   if (moving || Math.hypot(tx - g.dispX, ty - g.dispY) > 0.05) g.raf = requestAnimationFrame(gpsFrame);
 }
 
@@ -5191,6 +5275,8 @@ function handleOrientation(e) {
     return;
   }
   lastCompassEventAt = Date.now();
+  // w szybkim ruchu kierunek bierzemy z GPS — kompas w pojeździe wariuje (metal, silnik)
+  if (!viewMode3D && Date.now() - gpsCourseAt < 4000) return;
   if (!viewMode3D) { feedHeading(heading); return; }
   if (viewMode3D) {
     // w trybie 3D cała mapa obraca się pod Tobą (heading-up) — stożek GPS zostaje zwrócony "do góry" (patrz setViewMode3D)
@@ -5267,6 +5353,7 @@ function layout3DPlate() {
 
 let follow3DPausedUntil = 0;
 function pause3DFollow() {
+  setFollow(false); // stuknięcie w punkt/grupę — mapa nie wraca do Ciebie sama, dopóki nie stukniesz lokalizacji
   // po stuknięciu w punkt/grupę kamera w 3D nie wraca do Ciebie od razu przy następnym odczycie GPS
   // (wcześniej mapa "uciekała" z powrotem i wyglądało, jakby kliknięcie nic nie dało)
   if (viewMode3D) follow3DPausedUntil = Date.now() + 20000;
@@ -5548,7 +5635,7 @@ async function requestWalkingRoute(userLatLng, force) {
     if (distMeters(coords[coords.length - 1], target) > 1) coords.push(target);
     activeRoute = { target, coords, distance: result.distance, duration: result.duration, progress: 0 };
     // GPS mógł Cię w międzyczasie przesunąć — pokazujemy od aktualnego miejsca
-    const now = gpsMarker ? [gpsMarker.getLatLng().lat, gpsMarker.getLatLng().lng] : userLatLng;
+    const now = gpsFilteredLatLng() || userLatLng;
     const r = navActive && gpsMarker ? remainingRoute(activeRoute, now) : null;
     if (r && r.offBy <= OFF_ROUTE_METERS) {
       drawGuideLine(r.coords);
@@ -5602,9 +5689,24 @@ function startLocationTracking(flyOnFirstFix) {
   gpsTrackingStartedAt = Date.now();
   let firstFix = true;
 
+  lastWatchStartAt = Date.now();
   watchId = navigator.geolocation.watchPosition(pos => {
     const { latitude, longitude } = pos.coords;
-    const userLatLng = [latitude, longitude];
+    const raw = [latitude, longitude];
+    const nowMs = Date.now();
+    const accRaw = isFinite(pos.coords.accuracy) ? pos.coords.accuracy : 999;
+    lastGpsOkAt = nowMs; // GPS działa (nawet jeśli ten odczyt odrzucimy)
+    // filtr złych odczytów: gdy mamy świeżą dobrą pozycję, pomijamy bardzo niedokładne (np. z sieci komórkowej,
+    // ±500 m) i nierealne skoki (> 250 km/h). Gdy taki "skok" powtórzy się 3 razy — to prawda, przyjmujemy go.
+    if (gpsMarker && lastGoodFixAt && nowMs - lastGoodFixAt < 15000) {
+      if (accRaw > 120) { updateGpsOffState(); return; }
+      const cur = gpsFilteredLatLng();
+      const dt = Math.max(1, (nowMs - lastGoodFixAt) / 1000);
+      if (cur && (distMeters(cur, raw) - accRaw) / dt > 70 && ++gpsRejectedJumps < 3) { updateGpsOffState(); return; }
+    }
+    gpsRejectedJumps = 0;
+    if (accRaw <= 120) lastGoodFixAt = nowMs;
+    updateGpsSpeed(pos.coords, raw, nowMs);
     if (!gpsMarker) {
       const gpsIcon = L.divIcon({
         className: '',
@@ -5613,16 +5715,22 @@ function startLocationTracking(flyOnFirstFix) {
       });
       // interactive: false — niewidzialny kwadrat 90x90 px wokół kropki GPS "zjadał" stuknięcia w punkty
       // leżące obok Ciebie (czyli prawie zawsze te, które turysta chce akurat kliknąć)
-      gpsMarker = L.marker(userLatLng, { icon: gpsIcon, interactive: false, keyboard: false, zIndexOffset: -100 }).addTo(map);
+      gpsMarker = L.marker(raw, { icon: gpsIcon, interactive: false, keyboard: false, zIndexOffset: -100 }).addTo(map);
       gpsMarker.on('add', () => updateBeamRotation(lastCompassHeading));
-      gpsReset(userLatLng, Math.max(3, Math.min(pos.coords.accuracy || 20, 150)));
+      gpsReset(raw, Math.max(3, Math.min(pos.coords.accuracy || 20, 150)));
     } else {
-      moveGpsMarkerSmoothly(userLatLng, pos.coords.accuracy, pos.coords.speed, pos.coords.heading);
+      moveGpsMarkerSmoothly(raw, pos.coords.accuracy, pos.coords.speed, pos.coords.heading);
     }
-    // brak kompasu (od dłuższej chwili nic nie wysyła), a Ty idziesz — stożek pokazuje kierunek marszu z GPS.
-    // Wcześniej przejmowało to już po 3 s ciszy kompasu i oba źródła "przeciągały" stożek — stąd skoki.
+    // nawigację liczymy z wygładzonej pozycji (surowy GPS skacze o kilka-kilkanaście metrów)
+    const userLatLng = gpsFilteredLatLng() || raw;
+    // kierunek: w szybkim ruchu (> ~9 km/h) — kierunek z GPS, pewniejszy niż kompas.
+    // Pieszo — kompas, a GPS tylko gdy kompas od dłuższej chwili milczy.
     const c = pos.coords;
-    if (Date.now() - lastCompassEventAt > 10000 && c.heading !== null && !isNaN(c.heading) && c.speed > 0.8) {
+    const gpsCourseOk = c.heading !== null && c.heading !== undefined && isFinite(c.heading) && c.heading >= 0;
+    if (gpsCourseOk && gpsSpeedMs > 2.5) {
+      feedHeading(c.heading, driveMode ? 0.6 : 0.4);
+      gpsCourseAt = Date.now();
+    } else if (Date.now() - lastCompassEventAt > 10000 && gpsCourseOk && c.speed > 0.8) {
       feedHeading(c.heading, 0.5);
     }
     document.getElementById('gps-hint').classList.add('hidden'); // zgoda uzyskana — tłumaczący tekst już niepotrzebny
@@ -5630,15 +5738,18 @@ function startLocationTracking(flyOnFirstFix) {
     updateGpsOffState();
     if (viewMode3D) {
       follow3D(); // w 3D kamera sama podąża za Tobą przy każdej aktualizacji pozycji
-    } else if (firstFix && flyOnFirstFix) {
+    } else if (firstFix && flyOnFirstFix && !followUser) {
       map.flyTo(userLatLng, 17, { duration: 1.4 });
+      setFollow(true);
     }
     firstFix = false;
 
     // czy user jest już blisko aktualnego celu nawigacji? auto-zatrzymujemy wtedy nawigację, bo dotarł
     if (navActive) {
       const distToTarget = distMeters(userLatLng, navTargetLatLng);
-      const nowReached = distToTarget < START_PROXIMITY_METERS;
+      // szybszy ruch = trochę większy promień, żeby "Jesteś na miejscu!" nie przegapić
+      const arriveR = START_PROXIMITY_METERS + Math.min(gpsSpeedMs * 2, 15);
+      const nowReached = distToTarget < arriveR;
       if (nowReached !== reachedNavTarget) {
         reachedNavTarget = nowReached;
         if (reachedNavTarget) {
@@ -5667,6 +5778,29 @@ function startLocationTracking(flyOnFirstFix) {
     if (flyOnFirstFix || !permHelpAutoShown) { permHelpAutoShown = true; showPermHelp('location'); }
   }, { enableHighAccuracy: true, maximumAge: 0 }); // zawsze świeża pozycja (stare z pamięci telefonu dawały skoki)
 }
+
+/* ---------- Wznawianie GPS po powrocie do apki ----------
+   Po zablokowaniu telefonu / przejściu do innej apki przeglądarka (zwłaszcza iPhone) potrafi po cichu
+   zatrzymać śledzenie — po powrocie kropka stała w starym miejscu. Teraz: po powrocie kropka od razu
+   skacze do nowej pozycji, a jeśli GPS milczy, śledzenie startuje od nowa. To samo, gdy GPS milczy > 20 s. */
+function restartLocationWatch() {
+  if (!navigator.geolocation || !watching) return;
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  watchId = null;
+  startLocationTracking(false);
+}
+function onAppVisible() {
+  if (document.hidden) return;
+  gpsTrack.needReset = true;
+  if (watching && Date.now() - lastGpsOkAt > 5000 && Date.now() - lastWatchStartAt > 3000) restartLocationWatch();
+}
+document.addEventListener('visibilitychange', onAppVisible);
+window.addEventListener('pageshow', onAppVisible);
+window.addEventListener('focus', onAppVisible);
+setInterval(() => {
+  if (!watching || document.hidden || !lastGpsOkAt) return;
+  if (Date.now() - lastGpsOkAt > 20000 && Date.now() - lastWatchStartAt > 20000) restartLocationWatch();
+}, 5000);
 
 /* ============================================================
    PRZYPOMNIENIE O LOKALIZACJI
@@ -5880,7 +6014,8 @@ function startNavigation(targetPoint, opts) {
     } else {
       // jak w Google Maps: kamera leci blisko do Ciebie (nie oddala się, żeby zmieścić cel) —
       // niebieska linia prowadzi dalej w stronę celu, a ikonka u góry pozwala podejrzeć cel
-      map.flyTo([gll.lat, gll.lng], Math.max(map.getZoom(), NAV_START_ZOOM), { duration: 1.2 });
+      map.flyTo([gll.lat, gll.lng], driveMode ? 16 : Math.max(map.getZoom(), NAV_START_ZOOM), { duration: 1.2 });
+      setFollow(true); // mapa jedzie za Tobą przez całą nawigację
     }
   } else {
     // brak jeszcze pozycji GPS — przynajmniej pokazujemy sam cel
@@ -5956,7 +6091,8 @@ document.getElementById('nav-top-full').addEventListener('click', e => {
     if (gpsMarker) setNavTopIcon(false); // od razu ludzik — następne stuknięcie wraca do Ciebie
   } else if (gpsMarker) {
     if (viewMode3D) follow3D(true);
-    else map.flyTo(gpsMarker.getLatLng(), 18, { duration: 1.1 });
+    else map.flyTo(gpsMarker.getLatLng(), driveMode ? 16 : 18, { duration: 1.1 });
+    setFollow(true);
     setNavTopIcon(true);
   }
 });
@@ -6095,7 +6231,8 @@ document.getElementById('locate-btn').addEventListener('click', () => {
     startCompass();
     if (gpsMarker) {
       if (viewMode3D) follow3D(true); // w 3D: wracamy do śledzenia Ciebie (np. po obejrzeniu jakiegoś punktu)
-      else map.flyTo(gpsMarker.getLatLng(), Math.max(map.getZoom(), 17), { duration: 1.1 });
+      else map.flyTo(gpsMarker.getLatLng(), driveMode ? 16 : Math.max(map.getZoom(), 17), { duration: 1.1 });
+      setFollow(true); // od teraz mapa jedzie za Tobą
     }
     return;
   }
@@ -7288,6 +7425,7 @@ sheetMove.attach(sheet);
 
 
 function flyToPointBehindSheet(point) {
+  setFollow(false); // oglądasz zabytek — mapa nie ucieka z powrotem do Ciebie
   if (viewMode3D) {
     // w 3D środek mapy to punkt obrotu kamery — po prostu lecimy nad punkt i chwilowo nie wracamy do Ciebie
     pause3DFollow();

@@ -62,6 +62,9 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 - ~4157 **Dźwięki interfejsu** (Web Audio): obiekt `sfx`, `SOUNDS`, `updateSoundRow`
 - ~4258 **Widok mapy / motyw**: `setMapMode`, `setTheme`; pinezki `makePinIcon`, `clusterIcon`, `syncExtras`; postęp `pointIsDone`, `PROGRESS_KEY`, `TRACKS_KEY`
 - ~4563 **GPS**: `moveGpsMarkerSmoothly`, `gpsFrame` (wygładzanie), kompas `handleOrientation`, `startCompass`
+  - **Szybki ruch** (`driveMode`, `setDriveMode`, `updateGpsSpeed`; tramwaj/auto/rower): włącza się przy > ~22 km/h, wyłącza po ~1 min wolnego ruchu. Wtedy kropka bez limitu 11 km/h, kierunek z GPS (`gpsCourseAt` wycisza kompas), zoom 16. Trasa nawigacji zawsze PIESZA.
+  - **Mapa jedzie za Tobą**: `followUser`/`setFollow`/`followTick` (włącza: przycisk lokalizacji, start nawigacji; wyłącza: przeciągnięcie mapy, stuknięcie punktu, lot kamery gdzie indziej — wrapper `map.flyTo`, `map._kkFlyUntil`).
+  - Filtr złych odczytów (dokładność > 120 m, skoki > 250 km/h), wznawianie GPS po powrocie do apki / ciszy > 20 s: `restartLocationWatch`, `onAppVisible`. Nawigacja liczona z wygładzonej pozycji `gpsFilteredLatLng()`; początek niebieskiej linii jedzie razem z kropką (w `gpsFrame`).
 - ~4774 **Widok 3D**: `setViewMode3D`, `follow3D`
 - ~4862 **Linia prowadząca / nawigacja**: `drawGuideLine`, trasa PIESZA z dwóch serwerów naraz: `fetchFootOsrm` (FOSSGIS routed-foot) + `fetchFootValhalla` (pedestrian; NIE dodawać router.project-osrm.org = tylko auta), `requestWalkingRoute` (~4999), `routeSegmentTo`, `beginLocationFlow`, `startLocationTracking` (~5107)
 - ~5184 **Przypomnienie o lokalizacji**: `updateGpsOffState`, `showPermHelp`, `retryLocationAccess`
