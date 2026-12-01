@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://krakroam.pl/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/audio</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/przewodnik/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/en/guide/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/de/reisefuehrer/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/przewodnik/co-zobaczyc-w-krakowie</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/co-zobaczyc-w-krakowie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/things-to-do-in-krakow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/krakau-sehenswuerdigkeiten"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/things-to-do-in-krakow"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/en/guide/things-to-do-in-krakow</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/co-zobaczyc-w-krakowie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/things-to-do-in-krakow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/krakau-sehenswuerdigkeiten"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/things-to-do-in-krakow"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/de/reisefuehrer/krakau-sehenswuerdigkeiten</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/co-zobaczyc-w-krakowie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/things-to-do-in-krakow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/krakau-sehenswuerdigkeiten"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/things-to-do-in-krakow"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/przewodnik/krakow-w-jeden-dzien</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/krakow-w-jeden-dzien"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/one-day-in-krakow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/krakau-an-einem-tag"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/one-day-in-krakow"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/en/guide/one-day-in-krakow</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/krakow-w-jeden-dzien"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/one-day-in-krakow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/krakau-an-einem-tag"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/one-day-in-krakow"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/de/reisefuehrer/krakau-an-einem-tag</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/krakow-w-jeden-dzien"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/one-day-in-krakow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/krakau-an-einem-tag"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/one-day-in-krakow"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/przewodnik/wawel-zwiedzanie</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/wawel-zwiedzanie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/visiting-wawel-castle"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/wawel-besichtigen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/visiting-wawel-castle"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/en/guide/visiting-wawel-castle</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/wawel-zwiedzanie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/visiting-wawel-castle"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/wawel-besichtigen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/visiting-wawel-castle"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/de/reisefuehrer/wawel-besichtigen</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/wawel-zwiedzanie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/visiting-wawel-castle"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/wawel-besichtigen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/visiting-wawel-castle"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/przewodnik/legendy-krakowskie</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/legendy-krakowskie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/krakow-legends"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/krakauer-legenden"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/krakow-legends"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/en/guide/krakow-legends</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/legendy-krakowskie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/krakow-legends"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/krakauer-legenden"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/krakow-legends"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/de/reisefuehrer/krakauer-legenden</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/legendy-krakowskie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/krakow-legends"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/krakauer-legenden"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/krakow-legends"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/przewodnik/kazimierz-co-zobaczyc</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/kazimierz-co-zobaczyc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/kazimierz-jewish-quarter"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/kazimierz-krakau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/kazimierz-jewish-quarter"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/en/guide/kazimierz-jewish-quarter</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/kazimierz-co-zobaczyc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/kazimierz-jewish-quarter"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/kazimierz-krakau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/kazimierz-jewish-quarter"/>
+  </url>
+  <url>
+    <loc>https://krakroam.pl/de/reisefuehrer/kazimierz-krakau</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://krakroam.pl/przewodnik/kazimierz-co-zobaczyc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://krakroam.pl/en/guide/kazimierz-jewish-quarter"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://krakroam.pl/de/reisefuehrer/kazimierz-krakau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://krakroam.pl/en/guide/kazimierz-jewish-quarter"/>
+  </url>
+</urlset>

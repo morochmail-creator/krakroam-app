@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KrakRoam – zwiedzanie Krakowa z lokalnym przewodnikiem</title>
 <meta name="description" content="KrakRoam – audioprzewodnik po Krakowie i prywatne wycieczki z licencjonowanym przewodnikiem. Kraków opowiedziany przez krakowianina.">
+<link rel="canonical" href="https://krakroam.pl/">
 <meta name="theme-color" content="#14110d">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta property="og:title" content="KrakRoam – Kraków opowiedziany przez krakowianina">
 <meta property="og:description" content="Audioprzewodnik w telefonie i wycieczki z licencjonowanym przewodnikiem po Krakowie.">
-<meta property="og:image" content="/www/img/wawel.jpg">
+<meta property="og:image" content="https://krakroam.pl/www/img/wawel.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="/www/img/wawel-m.jpg" media="(max-width: 720px)">
@@ -206,6 +207,19 @@
   .contact .btn-dark:hover { background: var(--gold); color: var(--dark); }
   @media (max-width: 720px) { .partners { grid-template-columns: 1fr; padding: 36px 22px; } }
 
+
+  /* ---------- PRZEWODNIK (artykuły SEO, pliki w /przewodnik, /en/guide, /de/reisefuehrer) ---------- */
+  .guide-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .guide-list a { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 10px 16px 10px 10px; text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1.3; transition: transform .15s, box-shadow .15s; }
+  .guide-list a:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(20,17,13,0.1); }
+  .guide-list img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; }
+  .guide-list span { flex: 1; }
+  .guide-list svg { width: 18px; height: 18px; flex: none; color: var(--gold-deep); }
+  .guide-more { margin-top: 24px; }
+  .guide-more .btn { background: var(--dark); color: #fff; }
+  .guide-more .btn:hover { background: var(--gold); color: var(--dark); }
+  @media (max-width: 720px) { .guide-list { grid-template-columns: 1fr; gap: 10px; } .guide-list a { font-size: 15px; } .guide-list img { width: 56px; height: 56px; } }
+
   footer { background: var(--dark); color: rgba(255,255,255,0.65); padding: 40px 0 calc(28px + env(safe-area-inset-bottom)); font-size: 14px; }
   footer .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
   footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -241,6 +255,7 @@
         <li><a href="#oferta" data-i18n="mOffer"></a></li>
         <li><a href="#o-nas" data-i18n="mAbout"></a></li>
         <li><a href="#galeria" data-i18n="mGal"></a></li>
+        <li><a class="guide-link" href="/przewodnik/" data-i18n="mGuide"></a></li>
         <li><a href="#partnerzy" data-i18n="mPart"></a></li>
         <li><a href="#kontakt" data-i18n="mContact"></a></li>
         <li><a href="#start" id="menu-lang" data-i18n="mLang"></a></li>
@@ -310,6 +325,24 @@
     </div>
   </section>
 
+  <section id="przewodnik" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="gK">Blog</div>
+        <h2 data-i18n="gH">Przewodnik po Krakowie</h2>
+        <p class="lead" data-i18n="gP"></p>
+      </div>
+      <ul class="guide-list" id="guide-list">
+        <li><a href="/przewodnik/co-zobaczyc-w-krakowie"><img src="/foto/mini/1_0_Rynek_Glowny.webp" alt="" width="64" height="64" loading="lazy"><span>Co zobaczyć w Krakowie? 12 miejsc, których nie możesz pominąć</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/przewodnik/krakow-w-jeden-dzien"><img src="/foto/mini/8_1_Brama_Florianska.webp" alt="" width="64" height="64" loading="lazy"><span>Kraków w jeden dzień: plan zwiedzania krok po kroku</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/przewodnik/wawel-zwiedzanie"><img src="/foto/mini/18_0_Renesansowy_zamek.webp" alt="" width="64" height="64" loading="lazy"><span>Wawel – zwiedzanie: co warto wiedzieć przed wizytą</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/przewodnik/legendy-krakowskie"><img src="/foto/mini/Smok_Wawelski.webp" alt="" width="64" height="64" loading="lazy"><span>Legendy krakowskie: 8 opowieści, które warto znać</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/przewodnik/kazimierz-co-zobaczyc"><img src="/foto/mini/4_0_Ulica_Szeroka.webp" alt="" width="64" height="64" loading="lazy"><span>Kazimierz w Krakowie: co zobaczyć w dawnej dzielnicy żydowskiej</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+      <div class="guide-more"><a class="btn guide-link" href="/przewodnik/"><span data-i18n="gBtn">Wszystkie artykuły</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
   <section id="partnerzy" style="padding-top:0">
     <div class="wrap">
       <div class="partners">
@@ -345,6 +378,7 @@
         <a href="#oferta" data-i18n="mOffer"></a>
         <a href="#o-nas" data-i18n="mAbout"></a>
         <a class="kup-link" href="/audio" data-i18n="mAudio"></a>
+        <a class="guide-link" href="/przewodnik/" data-i18n="mGuide"></a>
         <a class="app-link" href="https://app.krakroam.pl" data-i18n="mApp"></a>
       </nav>
     </div>
@@ -452,6 +486,7 @@
     var T = {
       pl: {
         title: 'KrakRoam – zwiedzanie Krakowa z lokalnym przewodnikiem',
+        mGuide: 'Przewodnik po Krakowie', gK: 'Blog', gH: 'Przewodnik po Krakowie', gP: 'Co zobaczyć, jak zwiedzić miasto w jeden dzień, Wawel, Kazimierz i legendy. Praktyczne teksty od licencjonowanego przewodnika.', gBtn: 'Wszystkie artykuły',
         mOffer: 'Oferta', mAbout: 'O nas', mGal: 'Galeria', mPart: 'Dla partnerów', mContact: 'Kontakt', mLang: 'Język', mMenu: 'Menu',
         mAudio: 'Audioprzewodnik', mApp: 'Aplikacja',
         h1a: 'Kraków opowiedziany', h1b: 'przez krakowianina.',
@@ -474,6 +509,7 @@
       },
       en: {
         title: 'KrakRoam – Kraków tours with a local guide',
+        mGuide: 'Kraków travel guide', gK: 'Blog', gH: 'Kraków travel guide', gP: 'What to see, one day in Kraków, Wawel Castle, Kazimierz and local legends. Practical tips from a licensed guide.', gBtn: 'All articles',
         mOffer: 'Tours', mAbout: 'About us', mGal: 'Gallery', mPart: 'For partners', mContact: 'Contact', mLang: 'Language', mMenu: 'Menu',
         mAudio: 'Audio guide', mApp: 'App',
         h1a: 'Kraków, told by', h1b: 'a\u00a0local.',
@@ -496,6 +532,7 @@
       },
       de: {
         title: 'KrakRoam – Audioguide für Krakau',
+        mGuide: 'Krakau-Reiseführer', gK: 'Blog', gH: 'Krakau-Reiseführer', gP: 'Sehenswürdigkeiten, Krakau an einem Tag, Wawel, Kazimierz und Legenden. Praktische Tipps vom lizenzierten Stadtführer.', gBtn: 'Alle Artikel',
         mOffer: 'Angebot', mAbout: 'Über uns', mGal: 'Galerie', mPart: 'Für Partner', mContact: 'Kontakt', mLang: 'Sprache', mMenu: 'Menü',
         mAudio: 'Audioguide', mApp: 'App',
         h1a: 'Krakau, erzählt von', h1b: 'einem Einheimischen.',
@@ -544,6 +581,16 @@
       }).join('');
     }
 
+    /* ===== PRZEWODNIK – artykuły SEO (generuje tools/build_przewodnik.py; tu tylko lista linków) ===== */
+    var GUIDE = {"pl": [["/przewodnik/co-zobaczyc-w-krakowie", "Co zobaczyć w Krakowie? 12 miejsc, których nie możesz pominąć", "1_0_Rynek_Glowny"], ["/przewodnik/krakow-w-jeden-dzien", "Kraków w jeden dzień: plan zwiedzania krok po kroku", "8_1_Brama_Florianska"], ["/przewodnik/wawel-zwiedzanie", "Wawel – zwiedzanie: co warto wiedzieć przed wizytą", "18_0_Renesansowy_zamek"], ["/przewodnik/legendy-krakowskie", "Legendy krakowskie: 8 opowieści, które warto znać", "Smok_Wawelski"], ["/przewodnik/kazimierz-co-zobaczyc", "Kazimierz w Krakowie: co zobaczyć w dawnej dzielnicy żydowskiej", "4_0_Ulica_Szeroka"]], "en": [["/en/guide/things-to-do-in-krakow", "12 best things to do in Kraków (from a local guide)", "1_0_Rynek_Glowny"], ["/en/guide/one-day-in-krakow", "One day in Kraków: a step-by-step walking itinerary", "8_1_Brama_Florianska"], ["/en/guide/visiting-wawel-castle", "Visiting Wawel Castle: what to know before you go", "18_0_Renesansowy_zamek"], ["/en/guide/krakow-legends", "Kraków legends: 8 stories worth knowing", "Smok_Wawelski"], ["/en/guide/kazimierz-jewish-quarter", "Kazimierz, Kraków’s Jewish Quarter: what to see", "4_0_Ulica_Szeroka"]], "de": [["/de/reisefuehrer/krakau-sehenswuerdigkeiten", "Krakau Sehenswürdigkeiten: 12 Orte, die du nicht verpassen solltest", "1_0_Rynek_Glowny"], ["/de/reisefuehrer/krakau-an-einem-tag", "Krakau an einem Tag: dein Rundgang Schritt für Schritt", "8_1_Brama_Florianska"], ["/de/reisefuehrer/wawel-besichtigen", "Wawel besichtigen: was du vor dem Besuch wissen solltest", "18_0_Renesansowy_zamek"], ["/de/reisefuehrer/krakauer-legenden", "Krakauer Legenden: 8 Geschichten, die du kennen solltest", "Smok_Wawelski"], ["/de/reisefuehrer/kazimierz-krakau", "Kazimierz in Krakau: was du im jüdischen Viertel sehen solltest", "4_0_Ulica_Szeroka"]]};
+    var GUIDE_BASE = { pl: '/przewodnik/', en: '/en/guide/', de: '/de/reisefuehrer/' };
+    function renderGuide(l) {
+      document.getElementById('guide-list').innerHTML = GUIDE[l].map(function (g) {
+        return '<li><a href="' + g[0] + '"><img src="/foto/mini/' + g[2] + '.webp" alt="" width="64" height="64" loading="lazy"><span>' + esc(g[1]) + '</span>' + ARROW + '</a></li>';
+      }).join('');
+      document.querySelectorAll('.guide-link').forEach(function (a) { a.href = GUIDE_BASE[l]; });
+    }
+
     function renderGallery(l) {
       var i = LI[l];
       document.getElementById('gallery').innerHTML = GALLERY.map(function (g) {
@@ -574,6 +621,7 @@
       hdr.innerHTML = FLAGS[l] + l.toUpperCase();
       renderServices(l);
       renderGallery(l);
+      renderGuide(l);
       // aplikacja czyta ?lang= i od razu startuje w tym języku
       document.querySelectorAll('.app-link').forEach(function (a) { a.href = 'https://app.krakroam.pl/?lang=' + l; });
       document.querySelectorAll('.kup-link').forEach(function (a) { a.href = '/audio?lang=' + l; });
