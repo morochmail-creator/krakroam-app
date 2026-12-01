@@ -2,6 +2,7 @@
   "name": "krakroam-app",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
+  "vars": { "MAIL_FROM": "KrakRoam <kontakt@krakroam.pl>" },
   "d1_databases": [{ "binding": "DB", "database_name": "krakroam" }],
   "assets": {
     "directory": ".",
