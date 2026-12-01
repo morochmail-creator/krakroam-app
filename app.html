@@ -2213,6 +2213,13 @@
 const pwScreen = document.getElementById('pw-screen');
 const pwInput = document.getElementById('pw-input');
 const pwError = document.getElementById('pw-error');
+// pole kodu: kod KRK-XXXX-XXXX formatuje się samo (myślniki), inne kody (np. testerów) zostają bez zmian
+pwInput.addEventListener('input', () => {
+  const raw = pwInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!raw.startsWith('KRK')) { pwInput.value = pwInput.value.toUpperCase(); return; }
+  const body = raw.slice(3, 11);
+  pwInput.value = 'KRK' + (body ? '-' + body.slice(0, 4) : '') + (body.length > 4 ? '-' + body.slice(4) : '');
+});
 // iPhone: po zamknięciu klawiatury strona czasem zostaje przesunięta w górę — wracamy na górę
 pwInput.addEventListener('blur', () => { setTimeout(() => { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }, 60); });
 
