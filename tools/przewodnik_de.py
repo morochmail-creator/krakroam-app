@@ -160,9 +160,9 @@ DE = {
 }
 
 DE_UI = dict(
-  lang='de', locale='de_DE', home='Startseite', guide='Krakau-Reiseführer',
-  guideTitle='Krakau-Reiseführer – Tipps vom lizenzierten Stadtführer | KrakRoam',
-  guideH1='Krakau-Reiseführer',
+  lang='de', locale='de_DE', home='Startseite', guide='Krakau-Tipps',
+  guideTitle='Krakau-Tipps – Tipps vom lizenzierten Stadtführer | KrakRoam',
+  guideH1='Krakau-Tipps',
   guideDesc='Artikel über Krakau vom lizenzierten Stadtführer: Sehenswürdigkeiten, Krakau an einem Tag, Wawel, Kazimierz und Krakauer Legenden.',
   guideLead='Praktische Artikel über Krakau von einem lizenzierten Stadtführer und gebürtigen Krakauer. Keine erfundenen Geschichten, nur das, was wirklich wissenswert ist.',
   read='Lesen', toc='In diesem Artikel', more='Weiterlesen', minutes='Min. Lesezeit',

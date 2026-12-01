@@ -160,9 +160,9 @@ EN = {
 }
 
 EN_UI = dict(
-  lang='en', locale='en_GB', home='Home', guide='Kraków Travel Guide',
-  guideTitle='Kraków Travel Guide – Tips & Articles from a Local Guide | KrakRoam',
-  guideH1='Kraków travel guide',
+  lang='en', locale='en_GB', home='Home', guide='Kraków Tips & Stories',
+  guideTitle='Kraków Tips & Stories – Tips & Articles from a Local Guide | KrakRoam',
+  guideH1='Kraków tips & stories',
   guideDesc='Kraków travel articles from a licensed local guide: things to do, a one-day itinerary, Wawel Castle, Kazimierz and Kraków legends.',
   guideLead='Practical articles about Kraków from a licensed guide and born-and-raised Cracovian. No made-up stories, just what is really worth knowing.',
   read='Read', toc='In this article', more='Read next', minutes='min read',

@@ -161,9 +161,9 @@ PL = {
 }
 
 PL_UI = dict(
-  lang='pl', locale='pl_PL', home='Strona główna', guide='Przewodnik po Krakowie',
-  guideTitle='Przewodnik po Krakowie – artykuły o zwiedzaniu Krakowa | KrakRoam',
-  guideH1='Przewodnik po Krakowie',
+  lang='pl', locale='pl_PL', home='Strona główna', guide='Poradnik o Krakowie',
+  guideTitle='Poradnik o Krakowie – artykuły o zwiedzaniu Krakowa | KrakRoam',
+  guideH1='Poradnik o Krakowie',
   guideDesc='Artykuły o zwiedzaniu Krakowa od licencjonowanego przewodnika: co zobaczyć, plan na jeden dzień, Wawel, Kazimierz i legendy krakowskie.',
   guideLead='Praktyczne teksty o Krakowie od licencjonowanego przewodnika i rodowitego krakowianina. Bez zmyślonych historii, za to z tym, co naprawdę warto wiedzieć.',
   read='Czytaj', toc='W tym artykule', more='Czytaj też', minutes='min czytania',
