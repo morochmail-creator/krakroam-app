@@ -5,7 +5,7 @@
 // Zwykłe zmienne (opcjonalnie): MAIL_FROM, MAIL_BCC
 import { mailFor } from './mail.js';
 
-const PRICE_GROSZE = 2500;          // 25 zł
+const PRICE_GROSZE = 2900;          // 29 zł
 const ACCESS_DAYS = 14;             // ważność od zakupu
 const DAY = 86400000;
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // bez 0/O/1/I
@@ -70,9 +70,9 @@ async function stripe(env, path, params) {
 }
 
 const PRODUCT = {
-  pl: 'KrakRoam – audioprzewodnik: Stare Miasto (14 dni)',
-  en: 'KrakRoam – audio guide: Old Town (14 days)',
-  de: 'KrakRoam – Audioguide: Altstadt (14 Tage)',
+  pl: 'KrakRoam – audioprzewodnik po Krakowie (14 dni)',
+  en: 'KrakRoam – audio guide to Kraków (14 days)',
+  de: 'KrakRoam – Audioguide Krakau (14 Tage)',
 };
 
 // POST /api/checkout {email, lang, ref} -> {url} (strona płatności Stripe)

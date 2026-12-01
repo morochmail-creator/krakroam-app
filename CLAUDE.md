@@ -17,7 +17,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 | `app.html` | Cała apka (HTML+CSS+JS w jednym pliku) → app.krakroam.pl |
 | `www/index.html` (+`www/img/`) | Strona główna firmy → krakroam.pl. Karty usług per język w JS `SERVICES` {pl,en,de} (każdy język ma inną ofertę), galeria `GALLERY` (zdjęcia z `foto/` + link do źródła Wikimedia), teksty `T` |
 | `przewodnik/`, `en/guide/`, `de/reisefuehrer/` (+`sitemap.xml`, `robots.txt`) | Artykuły SEO o Krakowie (5 × pl/en/de, np. /przewodnik/wawel-zwiedzanie/ – każdy artykuł to folder z index.html). **Nie edytuj HTML ręcznie**: treść w `tools/przewodnik_{pl,en,de}.py`, potem `python3 tools/build_przewodnik.py` (generuje strony + sitemap; zdjęcia z `foto/`, źródła z `PHOTO_INFO`). Na stronie głównej sekcja `#przewodnik` + lista `GUIDE` w JS (przy nowym artykule dopisz też tam). `tools/` jest w `.assetsignore` |
-| `audio/index.html` | Strona sprzedaży („kup audioprzewodnik”) → `/audio` (`/kup` = 404). Od 2026-11-30 w sprzedaży tylko Stare Miasto: 25 zł (przecena z 39), `PRICE`/`OLD_PRICE`; Kazimierz i Getto jako „wkrótce”. 3 próbki audio nad telefonami. Zrzuty w telefonach per język: `www/img/apka-<nazwa>[-en|-de].webp` (`shotLang`) |
+| `audio/index.html` | Strona sprzedaży („kup audioprzewodnik”) → `/audio` (`/kup` = 404). Od 2026-12-01 jedna oferta „cały Kraków”: 29 zł (przecena z 39), `PRICE`/`OLD_PRICE`; Kazimierz i Getto jako „wkrótce”. 3 próbki audio nad telefonami. Zrzuty w telefonach per język: `www/img/apka-<nazwa>[-en|-de].webp` (`shotLang`) |
 | `audio/pl/`, `audio/en/`, `audio/de/` (+`dodatkowe/`) | Nagrania MP3 (mono, 64 kbps). Nazwa = pole `audio` w POINTS (de: lista `DE_AUDIO`) |
 | `foto/<nazwa mp3>.webp`, `foto/mini/` | Zdjęcia do nagrań (max 800 px, WebP) i miniatury; `trasa-*.jpg` = zdjęcia tras |
 | `muzyka/` | Muzyka w tle pod lektorem |
@@ -25,7 +25,7 @@ Sprzedaż przez QR w hotelach itp. → mail z linkiem i hasłem → dostęp 1–
 | `sw.js` | Service worker: cache apki, bibliotek, kafelków (max 2500), audio. Przy zmianach podbij `VERSION` |
 | `manifest.json`, `icon-*.png` | PWA / „Dodaj do ekranu głównego” |
 | `vercel.json` | Routing na Vercelu (patrz niżej) |
-| `src/api.js`, `src/mail.js` | Płatności: `/api/checkout` (Stripe Checkout), `/api/stripe-webhook` (kod KRK-XXXX-XXXX w D1 + mail Resend; zwrot wyłącza kod), `/api/redeem` (apka sprawdza kod), `/api/hit` (skan QR partnera), `/api/claim` (po płatności apka dostaje kod z `?paid_session=` i wchodzi sama). Cena 25 zł i 14 dni stałe na górze api.js. Tabele D1 tworzą się same (`ensureSchema`). Sekrety w Cloudflare: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, MASTER_CODE (kod właściciela), opcj. MAIL_FROM, MAIL_BCC. Lokalnie `.dev.vars` (nie w repo) |
+| `src/api.js`, `src/mail.js` | Płatności: `/api/checkout` (Stripe Checkout), `/api/stripe-webhook` (kod KRK-XXXX-XXXX w D1 + mail Resend; zwrot wyłącza kod), `/api/redeem` (apka sprawdza kod), `/api/hit` (skan QR partnera), `/api/claim` (po płatności apka dostaje kod z `?paid_session=` i wchodzi sama). Cena 29 zł i 14 dni stałe na górze api.js. Tabele D1 tworzą się same (`ensureSchema`). Sekrety w Cloudflare: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, MASTER_CODE (kod właściciela), opcj. MAIL_FROM, MAIL_BCC. Lokalnie `.dev.vars` (nie w repo) |
 | `src/worker.js`, `wrangler.jsonc`, `.assetsignore`, `_headers` | Ten sam routing i cache na Cloudflare Workers (przenosiny z Vercela w toku). Zmieniasz routing → zmień w obu miejscach |
 
 ## Routing (vercel.json; na Cloudflare: src/worker.js + _headers)
