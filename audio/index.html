@@ -200,11 +200,42 @@
   .home { display: inline-flex; align-items: center; gap: 2px; color: var(--dim); text-decoration: none; font: 600 13px/1 'Inter', -apple-system, sans-serif; padding: 8px 8px 8px 4px; border-radius: 999px; }
   .home svg { width: 16px; height: 16px; }
   .home:hover { color: #fff; }
+
+  /* ===== /audio: wielki telefon na cały ekran, strzałki po bokach, odtwarzacz na dole ===== */
+  body { overflow-x: hidden; }
+  .page { padding-top: 0; gap: 18px; }
+  .top { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 12px; right: auto; z-index: 12; }
+  .top .brand, .top .home { display: none; }
+  .flag { background: rgba(20,17,13,0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .langs { left: 0; right: auto; }
+  .hero { display: none; }
+  .stage { width: 100vw; margin-left: calc(50% - 50vw); height: calc(100vh / var(--z, 1)); height: calc(100svh / var(--z, 1)); position: relative; }
+  .stage .carousel { margin: 0; height: 100%; }
+  .stage .slides { height: 100%; padding: 0; -webkit-mask-image: none; mask-image: none; }
+  .stage .slide { position: relative; height: 100%; justify-content: center; gap: 0; }
+  .stage .s-space { display: none; }
+  .stage .phone { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #0b0a08; }
+  .stage .phone img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: top center; border-radius: 0; }
+  /* odtwarzacz próbki: na dole telefonu, tuż nad paskiem „Kup” */
+  .stage .slide .sample { position: absolute; left: 12px; right: 12px; bottom: calc(104px + env(safe-area-inset-bottom)); width: auto; max-width: none; margin: 0 auto; z-index: 3; }
+  .stage .dots { position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 0; right: 0; margin: 0; z-index: 4; }
+  .stage .arrow { z-index: 5; margin-top: -24px; width: 52px; height: 52px; }
+  @media (min-width: 900px) {
+    .stage { --ph: calc((100vh - 150px) / var(--z, 1)); --pw: calc(var(--ph) * 560 / 1192 + 18px); }
+    .stage .phone { width: var(--pw); height: calc(var(--ph) + 18px); padding: 9px; border-radius: 52px; border: 1.5px solid rgba(255,255,255,0.22); box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 5px rgba(255,255,255,0.04); }
+    .stage .phone img { border-radius: 42px; object-fit: cover; }
+    .stage .slide { padding-top: 14px; justify-content: flex-start; }
+    .stage .slide .sample { left: 50%; right: auto; width: calc(var(--pw) - 40px); transform: translateX(-50%); bottom: calc(110px + 14px); }
+    .stage .arrow { width: 64px; height: 64px; margin-top: -40px; }
+    .stage .arrow.prev { left: calc(50% - var(--pw) / 2 - 110px); }
+    .stage .arrow.next { right: calc(50% - var(--pw) / 2 - 110px); }
+    .stage .dots { top: 22px; }
+  }
   /* duży monitor: cała strona proporcjonalnie większa (telefon bez zmian);
      wysokość panelu dzielona przez powiększenie, żeby nie wystawał poza ekran */
-  @media (min-width: 1280px) and (min-height: 680px) { html { zoom: 1.1; } .sheet { max-height: calc(92vh / 1.1); } }
-  @media (min-width: 1600px) and (min-height: 820px) { html { zoom: 1.2; } .sheet { max-height: calc(92vh / 1.2); } }
-  @media (min-width: 2200px) and (min-height: 1100px) { html { zoom: 1.5; } .sheet { max-height: calc(92vh / 1.5); } }
+  @media (min-width: 1280px) and (min-height: 680px) { html { zoom: 1.1; --z: 1.1; } .sheet { max-height: calc(92vh / 1.1); } }
+  @media (min-width: 1600px) and (min-height: 820px) { html { zoom: 1.2; --z: 1.2; } .sheet { max-height: calc(92vh / 1.2); } }
+  @media (min-width: 2200px) and (min-height: 1100px) { html { zoom: 1.5; --z: 1.5; } .sheet { max-height: calc(92vh / 1.5); } }
 </style>
 </head>
 <body>
@@ -222,7 +253,7 @@
     <p class="sub" data-i18n="sub" id="hsub"></p>
   </div>
 
-  <div>
+  <div class="stage">
     <div class="carousel">
       <div class="slides" id="slides">
         <div class="slide"><div class="sample" data-src="/audio/pl/3_1_Legenda_o_trebaczu.mp3" role="group"><button type="button" class="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><div class="s-main"><span class="txt"><b data-i18n="sampleT"></b><small data-i18n="sampleS"></small></span><span class="bar"><span class="fill"></span></span><div class="s-row"><span class="cur">0:00</span><span class="s-ctl"><button type="button" class="s-back" aria-label="-10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M6.6 2.8v4h4"/><text x="12.6" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button><button type="button" class="s-rate" aria-label="Speed">1x</button><button type="button" class="s-fwd" aria-label="+10 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M17.4 2.8v4h-4"/><text x="11.4" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" fill="currentColor" stroke="none">10</text></svg></button></span><span class="dur">–:––</span></div></div></div><div class="phone"><img src="/www/img/apka-rynek.webp" fetchpriority="high" alt="" width="560" height="1192" decoding="async"></div></div>
@@ -283,7 +314,7 @@
       <div class="opt-head">
         <span class="radio"></span>
         <span class="opt-name"><b data-i18n="oneT"></b><small data-i18n="oneS"></small></span>
-        <span class="price"><s class="old">39 zł</s> 29 <span>zł</span></span>
+        <span class="price"><s class="old"><i class="cur-old">39 zł</i></s> 29 <span class="cur">zł</span></span>
       </div>
       <p class="desc" data-i18n="oneD"></p>
     </div>
@@ -400,9 +431,9 @@
         c4t: 'Offline mode',
         c4p: 'Download your route and explore without internet.',
         days7: '14-day access',
-        lTerms: 'Terms of Use', lPrivacy: 'Privacy & cookies', lRefund: 'Refunds', lAccept: 'By paying you accept the', lAnd: 'and', lPrivacy2: 'Privacy policy', buyNow: 'Get access', fromPrice: '· 29 zł',
+        lTerms: 'Terms of Use', lPrivacy: 'Privacy & cookies', lRefund: 'Refunds', lAccept: 'By paying you accept the', lAnd: 'and', lPrivacy2: 'Privacy policy', buyNow: 'Get access', fromPrice: '· 29 PLN',
         offerT: 'Ready for a walk?',
-        offerP: 'The audio guide to Kraków for 29 zł instead of 39 zł. 14-day access, link and password straight to your email.',
+        offerP: 'The audio guide to Kraków for 29 PLN instead of 39 PLN. 14-day access, link and password straight to your email.',
         rec60: '100+ recordings',
         buy: 'Buy',
         chooseT: 'Your access',
@@ -446,9 +477,9 @@
         c4t: 'Offline-Modus',
         c4p: 'Lade die Route aufs Handy und erkunde die Stadt ohne Internet.',
         days7: '14 Tage Zugang',
-        lTerms: 'AGB', lPrivacy: 'Datenschutz', lRefund: 'Widerruf', lAccept: 'Mit der Zahlung akzeptieren Sie die', lAnd: 'und', lPrivacy2: 'Datenschutzerklärung', buyNow: 'Zugang kaufen', fromPrice: '· 29 zł',
+        lTerms: 'AGB', lPrivacy: 'Datenschutz', lRefund: 'Widerruf', lAccept: 'Mit der Zahlung akzeptieren Sie die', lAnd: 'und', lPrivacy2: 'Datenschutzerklärung', buyNow: 'Zugang kaufen', fromPrice: '· 29 PLN',
         offerT: 'Bereit für einen Spaziergang?',
-        offerP: 'Der Audioguide durch Krakau für 29 zł statt 39 zł. 14 Tage Zugang, Link und Passwort sofort per E-Mail.',
+        offerP: 'Der Audioguide durch Krakau für 29 PLN statt 39 PLN. 14 Tage Zugang, Link und Passwort sofort per E-Mail.',
         rec60: '100+ Aufnahmen',
         buy: 'Kaufen',
         chooseT: 'Dein Zugang',
@@ -457,7 +488,7 @@
         pickRoute: 'Wähle eine Route', badEmail: 'Gib eine gültige E-Mail-Adresse ein', soon: 'Die Zahlung ist bald möglich.', paidOk: 'Danke! Zahlung erhalten. Dein App-Link kommt gleich per E-Mail (schau auch im Spam).', payErr: 'Die Zahlung konnte nicht gestartet werden. Bitte versuche es erneut.'
       },
     };
-    var ORDER = ['pl', 'en', 'de'], PRICE = { one: 29 }, OLD_PRICE = { one: 39 }; // przecena z 39 zł; jedna oferta: cały Kraków
+    var CUR = { pl: 'zł', en: 'PLN', de: 'PLN' }, ORDER = ['pl', 'en', 'de'], PRICE = { one: 29 }, OLD_PRICE = { one: 39 }; // przecena z 39 zł; jedna oferta: cały Kraków
     var lang = 'en', opt = 'one', route = 'old'; // na razie w sprzedaży tylko Stare Miasto
     var flag = document.getElementById('flag'), langs = document.getElementById('langs'), pay = document.getElementById('pay');
 
@@ -533,10 +564,10 @@
     function routeDesc() {}
     function payLabel() {
       var d = T[lang];
-      pay.textContent = d.pay + ' ' + PRICE[opt] + ' zł';
+      pay.textContent = d.pay + ' ' + PRICE[opt] + ' ' + CUR[lang];
       document.getElementById('bb-name').textContent = d.oneT;
       document.getElementById('bb-sub').textContent = d.rec60 + ' · PL, EN, DE · ' + d.days7;
-      document.getElementById('bb-price').innerHTML = '· <s class="old">' + OLD_PRICE[opt] + '</s>' + PRICE[opt] + ' zł';
+      document.getElementById('bb-price').innerHTML = '· <s class="old">' + OLD_PRICE[opt] + '</s>' + PRICE[opt] + ' ' + CUR[lang];
     }
     // zrzuty ekranu w telefonach: osobne dla każdego języka (apka-<nazwa>-en.webp / -de.webp; polskie bez dopisku)
     function shotLang(l) {
@@ -550,6 +581,8 @@
     var LEGAL = { terms: { pl: '/regulamin/', en: '/en/terms/', de: '/de/agb/' }, privacy: { pl: '/prywatnosc/', en: '/en/privacy/', de: '/de/datenschutz/' }, refund: { pl: '/zwroty/', en: '/en/refunds/', de: '/de/widerruf/' } };
     function set(l) {
       lang = l; var d = T[l];
+      document.querySelectorAll('.cur').forEach(function (e) { e.textContent = CUR[l]; });
+      document.querySelectorAll('.cur-old').forEach(function (e) { e.textContent = OLD_PRICE.one + ' ' + CUR[l]; });
       document.documentElement.lang = HTML_LANG[l]; document.title = d.title;
       document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = d[el.dataset.i18n]; });
       document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = d[el.dataset.i18nPh]; });
