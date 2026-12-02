@@ -235,7 +235,10 @@
   /* ---------- KOMPUTER (od 1000 px): szerzej i większe zdjęcia; telefon bez zmian ---------- */
   @media (min-width: 1000px) {
     .wrap { max-width: 1280px; padding: 0 40px; }
-    header > .wrap { height: 76px; }
+    header > .wrap { height: 92px; }
+    /* samo duże logo (napis KrakRoam jest już na ikonie) */
+    .brand { font-size: 0; gap: 0; }
+    .brand img { width: 68px; height: 68px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
     .hdr-links { gap: 34px; }
     .hdr-links a { font-size: 16px; }
     .hero { min-height: min(88vh, 820px); display: flex; align-items: center; padding: 150px 0 110px; }
