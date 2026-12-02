@@ -228,6 +228,33 @@
   footer .legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
   footer .bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 26px; padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
+  /* ---------- KOMPUTER (od 1000 px): szerzej i większe zdjęcia; telefon bez zmian ---------- */
+  @media (min-width: 1000px) {
+    .wrap { max-width: 1280px; padding: 0 40px; }
+    header > .wrap { height: 76px; }
+    .hdr-links { gap: 34px; }
+    .hdr-links a { font-size: 16px; }
+    .hero { min-height: min(88vh, 820px); display: flex; align-items: center; padding: 150px 0 110px; }
+    .hero > .wrap { width: 100%; }
+    .hero h1 { font-size: clamp(64px, 6vw, 92px); max-width: 1000px; }
+    .hero p { font-size: 22px; max-width: 720px; margin-top: 24px; }
+    .hero .btn { padding: 20px 38px; font-size: 18px; }
+    section { padding: 112px 0; }
+    .sec-head { margin-bottom: 52px; }
+    h2 { font-size: clamp(40px, 3.6vw, 52px); }
+    .lead { font-size: 19px; max-width: 720px; }
+    .services { gap: 28px; }
+    .svc.feat .svc-media { min-height: 480px; }
+    .svc.feat .svc-body { padding: 56px; }
+    .svc.feat h3 { font-size: 40px; }
+    .svc.feat p { font-size: 18px; }
+    /* 5 usług (EN/DE): wielka karta audio na górze, pod nią 4 w jednym rzędzie */
+    .services:has(> .svc:nth-child(5)) { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .services:has(> .svc:nth-child(5)) .svc-body { padding: 20px; }
+    .services:has(> .svc:nth-child(5)) .svc h3 { font-size: 20px; }
+    .services:has(> .svc:nth-child(5)) .svc p { font-size: 14.5px; }
+    .guide-list { grid-template-columns: repeat(3, 1fr); }
+  }
   /* duży monitor: cała strona proporcjonalnie większa (telefon bez zmian) */
   @media (min-width: 1600px) and (min-height: 820px) { html { zoom: 1.1; } }
   @media (min-width: 2200px) and (min-height: 1100px) { html { zoom: 1.35; } }
