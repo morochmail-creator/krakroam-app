@@ -212,20 +212,37 @@
   .stage { width: 100vw; margin-left: calc(50% - 50vw); height: calc(100vh / var(--z, 1)); height: calc(100svh / var(--z, 1)); position: relative; }
   .stage .carousel { margin: 0; height: 100%; }
   .stage .slides { height: 100%; padding: 0; -webkit-mask-image: none; mask-image: none; }
-  .stage .slide { position: relative; height: 100%; justify-content: center; gap: 0; }
+  .stage { --ph: calc(100svh / var(--z, 1) - 190px - env(safe-area-inset-bottom)); --pw: calc(var(--ph) * 560 / 1192 + 18px); }
+  .stage .slide { position: relative; height: 100%; justify-content: flex-start; padding-top: 54px; gap: 0; }
   .stage .s-space { display: none; }
-  .stage .phone { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #0b0a08; }
-  .stage .phone img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: top center; border-radius: 0; }
+  .stage .phone { width: var(--pw); height: calc(var(--ph) + 18px); padding: 9px; border-radius: 44px; background: #0b0a08; border: 1.5px solid rgba(255,255,255,0.25); box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 0 4px rgba(255,255,255,0.05); position: relative; }
+  .stage .phone::before { content: ""; position: absolute; top: 15px; left: 50%; width: 64px; height: 6px; margin-left: -32px; border-radius: 3px; background: #0b0a08; z-index: 2; }
+  .stage .phone img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: top center; border-radius: 35px; }
   /* odtwarzacz próbki: na dole telefonu, tuż nad paskiem „Kup” */
-  .stage .slide .sample { position: absolute; left: 12px; right: 12px; bottom: calc(104px + env(safe-area-inset-bottom)); width: auto; max-width: none; margin: 0 auto; z-index: 3; }
+  .stage .slide .sample { position: absolute; bottom: calc(134px + env(safe-area-inset-bottom)); left: 50%; right: auto; width: calc(var(--pw) - 28px); max-width: none; transform: translateX(-50%); z-index: 3; }
   .stage .dots { position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 0; right: 0; margin: 0; z-index: 4; }
   .stage .arrow { z-index: 5; margin-top: -24px; width: 52px; height: 52px; }
+  /* w wąskim telefonie odtwarzacz jest mniejszy, żeby zmieścił się w ramce */
+  @media (max-width: 899px) {
+    .stage .slide .sample { padding: 8px 10px 7px 8px; gap: 8px; border-radius: 16px; }
+    .stage .slide .sample .pp { width: 40px; height: 40px; }
+    .stage .slide .sample .pp svg { width: 17px; height: 17px; }
+    .stage .slide .sample b { font-size: 12.5px; }
+    .stage .slide .sample small { font-size: 10.5px; }
+    .stage .slide .sample .bar { margin-top: 8px; }
+    .stage .slide .sample .s-row { font-size: 10.5px; margin-top: 4px; }
+    .stage .slide .sample .cur, .stage .slide .sample .dur { width: 26px; }
+    .stage .slide .sample .s-ctl { gap: 2px; }
+    .stage .slide .sample .s-back, .stage .slide .sample .s-fwd { width: 26px; height: 26px; }
+    .stage .slide .sample .s-back svg, .stage .slide .sample .s-fwd svg { width: 20px; height: 20px; }
+    .stage .slide .sample .s-rate { min-width: 32px; height: 20px; font-size: 10.5px; }
+  }
   @media (min-width: 900px) {
-    .stage { --ph: calc((100vh - 150px) / var(--z, 1)); --pw: calc(var(--ph) * 560 / 1192 + 18px); }
-    .stage .phone { width: var(--pw); height: calc(var(--ph) + 18px); padding: 9px; border-radius: 52px; border: 1.5px solid rgba(255,255,255,0.22); box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 5px rgba(255,255,255,0.04); }
-    .stage .phone img { border-radius: 42px; object-fit: cover; }
-    .stage .slide { padding-top: 14px; justify-content: flex-start; }
-    .stage .slide .sample { left: 50%; right: auto; width: calc(var(--pw) - 40px); transform: translateX(-50%); bottom: calc(110px + 14px); }
+    .stage { --ph: calc((100vh - 150px) / var(--z, 1)); }
+    .stage .phone { border-radius: 52px; }
+    .stage .phone img { border-radius: 42px; }
+    .stage .slide { padding-top: 14px; }
+    .stage .slide .sample { bottom: 124px; }
     .stage .arrow { width: 64px; height: 64px; margin-top: -40px; }
     .stage .arrow.prev { left: calc(50% - var(--pw) / 2 - 110px); }
     .stage .arrow.next { right: calc(50% - var(--pw) / 2 - 110px); }
