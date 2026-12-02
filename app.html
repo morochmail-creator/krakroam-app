@@ -2953,7 +2953,21 @@ const TITLE_TR = {
   "Mury Kazimierza":              { en: "The Walls of Kazimierz", de: "Die Mauern von Kazimierz" },
   "Szabat i czulent":             { en: "Shabbat and Cholent", de: "Schabbat und Tscholent" },
   "Lewko":                        { en: "Lewko", de: "Lewko" },
-  "Synagoga Poppera":             { en: "Popper Synagogue", de: "Popper-Synagoge" }
+  "Synagoga Poppera":             { en: "Popper Synagogue", de: "Popper-Synagoge" },
+  // Kazimierz: nagrania punktów 2, 3, 5, 8, 9 (2026-12-02)
+  "Lista Schindlera":             { en: "Schindler's List", de: "Schindlers Liste" },
+  "Dziewczynka w czerwonym płaszczyku": { en: "The Girl in the Red Coat", de: "Das Mädchen im roten Mantel" },
+  "Mural historyczny":            { en: "The Historical Mural", de: "Das historische Wandbild" },
+  "Józef II Habsburg":            { en: "Joseph II Habsburg", de: "Joseph II. von Habsburg" },
+  "Remuh":                        { en: "Remuh Synagogue", de: "Remuh-Synagoge" },
+  "Jan Karski":                   { en: "Jan Karski", de: "Jan Karski" },
+  "Stary Cmentarz Żydowski":      { en: "The Old Jewish Cemetery", de: "Der Alte Jüdische Friedhof" },
+  "Symbole na macewach":          { en: "Symbols on the Matzevot", de: "Symbole auf den Grabsteinen" },
+  "Jom Kipur":                    { en: "Yom Kippur", de: "Jom Kippur" },
+  "Żydzi i chrześcijanie":        { en: "Jews and Christians", de: "Juden und Christen" },
+  "Legenda o monstrancji":        { en: "The Legend of the Monstrance", de: "Die Legende von der Monstranz" },
+  "Bartolomeo Berecci":           { en: "Bartolomeo Berecci", de: "Bartolomeo Berecci" },
+  "Płyta pamiątkowa":             { en: "Memorial Plaque", de: "Gedenktafel" }
 };
 
 // polska nazwa → nazwa w aktualnym języku
@@ -3752,6 +3766,54 @@ const POINTS_KAZIMIERZ = [
   ]
  },
  {
+  "id": "kaz-pasaz-schindlera",
+  "name": "Pasaż Schindlera",
+  "type": "main",
+  "lat": 50.0508536,
+  "lng": 19.9441014,
+  "tracks": [
+   {
+    "number": "2.0",
+    "label": "Lista Schindlera",
+    "audio": "audio/pl/kazimierz/2_0_Lista_Schindlera.mp3"
+   },
+   {
+    "number": "2.1",
+    "label": "Pasaż Schindlera",
+    "audio": "audio/pl/kazimierz/2_1_Pasaz_Schindlera.mp3"
+   },
+   {
+    "number": "2.2",
+    "label": "Dziewczynka w czerwonym płaszczyku",
+    "audio": "audio/pl/kazimierz/2_2_Dziewczynka_w_czerwonym_plaszczyku.mp3"
+   }
+  ]
+ },
+ {
+  "id": "kaz-murale-historycznych-postaci",
+  "name": "Murale historycznych postaci",
+  "type": "main",
+  "lat": 50.0510954,
+  "lng": 19.9464322,
+  "tracks": [
+   {
+    "number": "3.0",
+    "label": "Mural historyczny",
+    "audio": "audio/pl/kazimierz/3_0_Mural_historyczny.mp3"
+   },
+   {
+    "number": "3.1",
+    "label": "Helena Rubinstein",
+    "audio": "audio/pl/kazimierz/3_1_Helena_Rubinstein.mp3"
+   },
+   {
+    "number": "3.2",
+    "label": "Józef II Habsburg",
+    "audio": "audio/pl/kazimierz/3_2_Jozef_II_Habsburg.mp3"
+   }
+  ]
+ },
+ {
   "id": "kaz-synagoga-izaaka",
   "name": "Synagoga Izaaka",
   "type": "main",
@@ -3759,77 +3821,19 @@ const POINTS_KAZIMIERZ = [
   "lng": 19.9461618,
   "tracks": [
    {
-    "number": "2.0",
+    "number": "4.0",
     "label": "Legenda o Izaaku",
     "audio": "audio/pl/kazimierz/2_0_Legenda_o_Izaaku.mp3"
    },
    {
-    "number": "2.1",
+    "number": "4.1",
     "label": "Historia Synagogi Izaaka",
     "audio": "audio/pl/kazimierz/2_1_Historia_Synagogi_Izaaka.mp3"
    },
    {
-    "number": "2.2",
+    "number": "4.2",
     "label": "Drejdel",
     "audio": "audio/pl/kazimierz/2_2_Drejdel.mp3"
-   }
-  ]
- },
- {
-  "id": "kaz-stara-synagoga",
-  "name": "Stara Synagoga",
-  "type": "main",
-  "lat": 50.0516776,
-  "lng": 19.9484659,
-  "tracks": [
-   {
-    "number": "3.0",
-    "label": "Historia synagogi",
-    "audio": "audio/pl/kazimierz/3_0_Historia_synagogi.mp3"
-   },
-   {
-    "number": "3.1",
-    "label": "Mury Kazimierza",
-    "audio": "audio/pl/kazimierz/3_1_Mury_Kazimierza.mp3"
-   },
-   {
-    "number": "3.2",
-    "label": "Szabat i czulent",
-    "audio": "audio/pl/kazimierz/3_2_Szabat_i_czulent.mp3"
-   },
-   {
-    "number": "3.3",
-    "label": "Muzeum",
-    "audio": "audio/pl/kazimierz/3_3_Muzeum.mp3"
-   }
-  ]
- },
- {
-  "id": "kaz-ulica-szeroka",
-  "name": "Ulica Szeroka",
-  "type": "main",
-  "lat": 50.0524509,
-  "lng": 19.9480887,
-  "tracks": [
-   {
-    "number": "4.0",
-    "label": "Ulica Szeroka",
-    "audio": "audio/pl/kazimierz/4_0_Ulica_Szeroka.mp3"
-   },
-   {
-    "number": "4.1",
-    "label": "Helena Rubinstein",
-    "audio": "audio/pl/kazimierz/4_1_Helena_Rubinstein.mp3"
-   },
-   {
-    "number": "4.2",
-    "label": "Lewko",
-    "audio": "audio/pl/kazimierz/4_2_Lewko.mp3"
-   },
-   {
-    "number": "4.3",
-    "label": "Synagoga Poppera",
-    "audio": "audio/pl/kazimierz/4_3_Synagoga_Poppera.mp3"
    }
   ]
  },
@@ -3842,50 +3846,86 @@ const POINTS_KAZIMIERZ = [
   "tracks": [
    {
     "number": "5.0",
-    "label": "Synagoga Remuh i Stary Cmentarz",
-    "audio": null
+    "label": "Remuh",
+    "audio": "audio/pl/kazimierz/5_0_Remuh.mp3"
+   },
+   {
+    "number": "5.1",
+    "label": "Jan Karski",
+    "audio": "audio/pl/kazimierz/5_1_Jan_Karski.mp3"
+   },
+   {
+    "number": "5.2",
+    "label": "Stary Cmentarz Żydowski",
+    "audio": "audio/pl/kazimierz/5_2_Stary_Cmentarz_Zydowski.mp3"
+   },
+   {
+    "number": "5.3",
+    "label": "Symbole na macewach",
+    "audio": "audio/pl/kazimierz/5_3_Symbole_na_macewach.mp3"
+   },
+   {
+    "number": "5.4",
+    "label": "Jom Kipur",
+    "audio": "audio/pl/kazimierz/5_4_Jom_Kipur.mp3"
    }
   ]
  },
  {
-  "id": "kaz-skwer-ozjasza-thona",
-  "name": "Skwer Ozjasza Thona",
+  "id": "kaz-ulica-szeroka",
+  "name": "Ulica Szeroka",
   "type": "main",
-  "lat": 50.0528008,
-  "lng": 19.9441586,
+  "lat": 50.0524509,
+  "lng": 19.9480887,
   "tracks": [
    {
     "number": "6.0",
-    "label": "Skwer Ozjasza Thona",
-    "audio": null
+    "label": "Ulica Szeroka",
+    "audio": "audio/pl/kazimierz/4_0_Ulica_Szeroka.mp3"
+   },
+   {
+    "number": "6.1",
+    "label": "Helena Rubinstein",
+    "audio": "audio/pl/kazimierz/4_1_Helena_Rubinstein.mp3"
+   },
+   {
+    "number": "6.2",
+    "label": "Lewko",
+    "audio": "audio/pl/kazimierz/4_2_Lewko.mp3"
+   },
+   {
+    "number": "6.3",
+    "label": "Synagoga Poppera",
+    "audio": "audio/pl/kazimierz/4_3_Synagoga_Poppera.mp3"
    }
   ]
  },
  {
-  "id": "kaz-pasaz-schindlera",
-  "name": "Pasaż Schindlera",
+  "id": "kaz-stara-synagoga",
+  "name": "Stara Synagoga",
   "type": "main",
-  "lat": 50.0508536,
-  "lng": 19.9441014,
+  "lat": 50.0516776,
+  "lng": 19.9484659,
   "tracks": [
    {
     "number": "7.0",
-    "label": "Pasaż Schindlera",
-    "audio": null
-   }
-  ]
- },
- {
-  "id": "kaz-murale-historycznych-postaci",
-  "name": "Murale historycznych postaci",
-  "type": "main",
-  "lat": 50.0510954,
-  "lng": 19.9464322,
-  "tracks": [
+    "label": "Historia synagogi",
+    "audio": "audio/pl/kazimierz/3_0_Historia_synagogi.mp3"
+   },
    {
-    "number": "8.0",
-    "label": "Murale historycznych postaci",
-    "audio": null
+    "number": "7.1",
+    "label": "Mury Kazimierza",
+    "audio": "audio/pl/kazimierz/3_1_Mury_Kazimierza.mp3"
+   },
+   {
+    "number": "7.2",
+    "label": "Szabat i czulent",
+    "audio": "audio/pl/kazimierz/3_2_Szabat_i_czulent.mp3"
+   },
+   {
+    "number": "7.3",
+    "label": "Muzeum",
+    "audio": "audio/pl/kazimierz/3_3_Muzeum.mp3"
    }
   ]
  },
@@ -3897,9 +3937,14 @@ const POINTS_KAZIMIERZ = [
   "lng": 19.9473469,
   "tracks": [
    {
-    "number": "9.0",
+    "number": "8.0",
     "label": "Synagoga Wysoka",
-    "audio": null
+    "audio": "audio/pl/kazimierz/8_0_Synagoga_Wysoka.mp3"
+   },
+   {
+    "number": "8.1",
+    "label": "Żydzi i chrześcijanie",
+    "audio": "audio/pl/kazimierz/8_1_Zydzi_i_Chrzescijanie.mp3"
    }
   ]
  },
@@ -3907,13 +3952,28 @@ const POINTS_KAZIMIERZ = [
   "id": "kaz-bazylika-bozego-ciala",
   "name": "Bazylika Bożego Ciała",
   "type": "main",
-  "lat": 50.0494431,
-  "lng": 19.9445773,
+  "lat": 50.0494087,
+  "lng": 19.9445605,
   "tracks": [
    {
-    "number": "10.0",
-    "label": "Bazylika Bożego Ciała",
-    "audio": null
+    "number": "9.0",
+    "label": "Legenda o monstrancji",
+    "audio": "audio/pl/kazimierz/9_0_Legenda_o_monstrancji.mp3"
+   },
+   {
+    "number": "9.1",
+    "label": "Historia kościoła",
+    "audio": "audio/pl/kazimierz/9_1_Historia_kosciola.mp3"
+   },
+   {
+    "number": "9.2",
+    "label": "Wnętrze",
+    "audio": "audio/pl/kazimierz/9_2_Wnetrze.mp3"
+   },
+   {
+    "number": "9.3",
+    "label": "Bartolomeo Berecci",
+    "audio": "audio/pl/kazimierz/9_3_Bartolomeo_Berecci.mp3"
    }
   ]
  },
@@ -3925,7 +3985,7 @@ const POINTS_KAZIMIERZ = [
   "lng": 19.9440237,
   "tracks": [
    {
-    "number": "11.0",
+    "number": "10.0",
     "label": "Plac Wolnica",
     "audio": null
    }
@@ -3935,11 +3995,11 @@ const POINTS_KAZIMIERZ = [
   "id": "kaz-kosciol-sw-katarzyny",
   "name": "Kościół św. Katarzyny",
   "type": "main",
-  "lat": 50.0492491,
-  "lng": 19.9417428,
+  "lat": 50.0492207,
+  "lng": 19.9415792,
   "tracks": [
    {
-    "number": "12.0",
+    "number": "11.0",
     "label": "Kościół św. Katarzyny",
     "audio": null
    }
@@ -3953,7 +4013,7 @@ const POINTS_KAZIMIERZ = [
   "lng": 19.9382349,
   "tracks": [
    {
-    "number": "13.0",
+    "number": "12.0",
     "label": "Skałka",
     "audio": null
    }
@@ -3979,12 +4039,27 @@ const POINTS_KAZIMIERZ = [
   "name": "Stradom",
   "type": "main",
   "offRoute": true,
-  "lat": 50.0532998,
-  "lng": 19.9400027,
+  "lat": 50.0532791,
+  "lng": 19.9400403,
   "tracks": [
    {
     "number": "•",
     "label": "Stradom",
+    "audio": null
+   }
+  ]
+ },
+ {
+  "id": "kaz-skwer-ozjasza-thona",
+  "name": "Skwer Ozjasza Thona",
+  "type": "main",
+  "offRoute": true,
+  "lat": 50.0528008,
+  "lng": 19.9441586,
+  "tracks": [
+   {
+    "number": "•",
+    "label": "Skwer Ozjasza Thona",
     "audio": null
    }
   ]
@@ -4007,8 +4082,8 @@ const POINTS_KAZIMIERZ = [
   "id": "kaz-plac-bawol",
   "name": "Plac Bawół",
   "type": "extra",
-  "lat": 50.0509453,
-  "lng": 19.9485518,
+  "lat": 50.0510383,
+  "lng": 19.9485035,
   "tracks": [
    {
     "number": "•",
@@ -4049,8 +4124,8 @@ const POINTS_KAZIMIERZ = [
   "id": "kaz-synagoga-kupa",
   "name": "Synagoga Kupa",
   "type": "extra",
-  "lat": 50.0529478,
-  "lng": 19.9454887,
+  "lat": 50.0524759,
+  "lng": 19.9457073,
   "tracks": [
    {
     "number": "•",
@@ -4069,20 +4144,6 @@ const POINTS_KAZIMIERZ = [
    {
     "number": "•",
     "label": "Dawne szyldy",
-    "audio": null
-   }
-  ]
- },
- {
-  "id": "kaz-okienko-na-cmentarz",
-  "name": "Okienko na cmentarz",
-  "type": "extra",
-  "lat": 50.0523933,
-  "lng": 19.9466184,
-  "tracks": [
-   {
-    "number": "•",
-    "label": "Okienko na cmentarz",
     "audio": null
    }
   ]
@@ -4273,8 +4334,8 @@ const POINTS_KAZIMIERZ = [
   "id": "kaz-graffiti",
   "name": "Graffiti",
   "type": "extra",
-  "lat": 50.0507353,
-  "lng": 19.944975,
+  "lat": 50.0508016,
+  "lng": 19.9451359,
   "tracks": [
    {
     "number": "•",
@@ -4301,8 +4362,8 @@ const POINTS_KAZIMIERZ = [
   "id": "kaz-ulica-krakowska",
   "name": "Ulica Krakowska",
   "type": "extra",
-  "lat": 50.0496873,
-  "lng": 19.9428919,
+  "lat": 50.0494875,
+  "lng": 19.9430475,
   "tracks": [
    {
     "number": "•",
@@ -4324,10 +4385,24 @@ const POINTS_KAZIMIERZ = [
     "audio": null
    }
   ]
+ },
+ {
+  "id": "kaz-plyta-pamiatkowa",
+  "name": "Płyta pamiątkowa",
+  "type": "extra",
+  "lat": 50.0486367,
+  "lng": 19.9448748,
+  "tracks": [
+   {
+    "number": "•",
+    "label": "Płyta pamiątkowa",
+    "audio": null
+   }
+  ]
  }
 ];
 
-const ROUTE_LINE_KAZIMIERZ = [[50.05185, 19.945054], [50.051762, 19.945161], [50.051657, 19.945231], [50.051547, 19.945312], [50.051569, 19.945408], [50.051447, 19.945507], [50.051335, 19.945569], [50.051392, 19.945904], [50.051506, 19.946162], [50.051511, 19.946312], [50.05155, 19.94661], [50.051597, 19.946967], [50.051707, 19.946938], [50.051751, 19.947177], [50.051783, 19.947275], [50.051839, 19.94763], [50.051757, 19.947695], [50.051791, 19.948167], [50.051767, 19.948317], [50.051721, 19.948395], [50.051678, 19.948466], [50.051743, 19.948508], [50.051828, 19.948446], [50.051892, 19.948286], [50.052036, 19.948225], [50.052251, 19.948145], [50.052398, 19.948095], [50.052451, 19.948089], [50.052525, 19.948056], [50.052621, 19.947998], [50.052664, 19.947968], [50.052668, 19.947831], [50.052742, 19.947762], [50.052883, 19.94767], [50.052977, 19.947556], [50.053114, 19.947315], [50.053286, 19.946987], [50.05335, 19.946748], [50.053235, 19.9463], [50.053109, 19.945761], [50.05293, 19.944972], [50.052776, 19.944314], [50.052801, 19.944159], [50.052629, 19.944255], [50.052729, 19.944708], [50.052673, 19.944786], [50.052179, 19.94507], [50.051805, 19.944416], [50.051735, 19.944427], [50.051536, 19.944542], [50.051319, 19.943909], [50.051055, 19.944067], [50.050854, 19.944101], [50.050588, 19.944209], [50.050735, 19.944975], [50.050798, 19.945168], [50.051095, 19.946432], [50.051227, 19.947024], [50.051158, 19.947126], [50.051168, 19.947347], [50.051053, 19.947421], [50.050569, 19.94762], [50.050105, 19.94784], [50.050029, 19.947463], [50.049921, 19.94739], [50.049668, 19.94629], [50.049763, 19.946238], [50.049392, 19.944558], [50.049291, 19.94443], [50.049101, 19.944423], [50.048813, 19.944024], [50.048982, 19.943596], [50.049018, 19.943301], [50.049644, 19.94304], [50.050151, 19.942807], [50.050119, 19.942577], [50.050708, 19.942364], [50.050563, 19.94194], [50.050313, 19.941264], [50.050253, 19.941146], [50.049249, 19.941743], [50.049217, 19.941555], [50.049173, 19.941246], [50.049062, 19.940747], [50.048988, 19.940579], [50.048599, 19.939003], [50.048507, 19.938614], [50.048471, 19.93847], [50.048475, 19.938369], [50.04842, 19.938235]];
+const ROUTE_LINE_KAZIMIERZ = [[50.05185, 19.945054], [50.051791, 19.945141], [50.051669, 19.945215], [50.051549, 19.945078], [50.051549, 19.944947], [50.051575, 19.944717], [50.051438, 19.944355], [50.051296, 19.943923], [50.051216, 19.943966], [50.051038, 19.944041], [50.050848, 19.944112], [50.050589, 19.944213], [50.050747, 19.944919], [50.050788, 19.94509], [50.050949, 19.945763], [50.051095, 19.946432], [50.051447, 19.946266], [50.051506, 19.946162], [50.052355, 19.945761], [50.052479, 19.945707], [50.052768, 19.94636], [50.053062, 19.94619], [50.053288, 19.947076], [50.053108, 19.947361], [50.052968, 19.947574], [50.052909, 19.947655], [50.052742, 19.947762], [50.052645, 19.947843], [50.052513, 19.947906], [50.052482, 19.947975], [50.052451, 19.948089], [50.052149, 19.948189], [50.051879, 19.948313], [50.051807, 19.948425], [50.051764, 19.948457], [50.051678, 19.948466], [50.051677, 19.948402], [50.05176, 19.948292], [50.051811, 19.948225], [50.051754, 19.947719], [50.051833, 19.947588], [50.051783, 19.947275], [50.05173, 19.946976], [50.051718, 19.946958], [50.051477, 19.947044], [50.051241, 19.947119], [50.051177, 19.94716], [50.051168, 19.947347], [50.051021, 19.947425], [50.050572, 19.947616], [50.050131, 19.947821], [50.050109, 19.947812], [50.050027, 19.947443], [50.049921, 19.94739], [50.04989, 19.947324], [50.049673, 19.946327], [50.049773, 19.946275], [50.049397, 19.944626], [50.049397, 19.94456], [50.049295, 19.944439], [50.049114, 19.944417], [50.048813, 19.944024], [50.048866, 19.943856], [50.048978, 19.943593], [50.048989, 19.943333], [50.049703, 19.942989], [50.050151, 19.942761], [50.050113, 19.942582], [50.050079, 19.942582], [50.049838, 19.941549], [50.049288, 19.9419], [50.049221, 19.941579], [50.049065, 19.94076], [50.048988, 19.940595], [50.048476, 19.938463], [50.048463, 19.938364], [50.04842, 19.938235]];
 const POINTS = CURRENT_ROUTE === 'kazimierz' ? POINTS_KAZIMIERZ : CURRENT_ROUTE === 'free-roam' ? POINTS_STARE_MIASTO.concat(POINTS_KAZIMIERZ) : POINTS_STARE_MIASTO;
 
 // Angielskie nagrania: audio/en/<ta sama nazwa co po polsku>.mp3. Po przełączeniu na angielski track.audio wskazuje angielski plik;
