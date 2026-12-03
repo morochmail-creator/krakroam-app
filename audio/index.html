@@ -52,7 +52,7 @@
 
   /* telefon: złota poświata, odtwarzacz na dole lekko zasłania ekran */
   /* pierwszy ekran zajmuje dokładnie ekran nad paskiem „Kup”; telefon dostaje resztę miejsca pod napisem */
-  .first { height: calc(100svh - 138px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 470px; display: flex; flex-direction: column; }
+  .first { height: calc(100svh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 470px; display: flex; flex-direction: column; }
   .stage { flex: 1; min-height: 340px; container-type: size; --ph: calc(100cqh - var(--pl, 92px) + 18px); --pw: min(calc(100cqw - 76px), calc(var(--ph) * 0.64)); position: relative; margin: 8px -16px 4px; }
   .stage::before { content: ""; position: absolute; left: 50%; top: 45%; width: 150%; max-width: 640px; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(242,176,30,0.30), rgba(242,176,30,0) 62%); pointer-events: none; }
   .carousel { position: relative; height: 100%; }
