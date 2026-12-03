@@ -315,11 +315,22 @@
   .lang-btn { color: #1b1a17; }
   .lang-btn.on { color: #9c7426; }
   .shade { background: rgba(20,17,13,0.45); }
+  /* większe przyciski odtwarzacza (łatwiej trafić palcem) */
+  @media (max-width: 899px) {
+    .stage .slide .sample .pp { width: 54px; height: 54px; }
+    .stage .slide .sample .pp svg { width: 22px; height: 22px; }
+    .stage .slide .sample .s-back, .stage .slide .sample .s-fwd { width: 44px; height: 44px; }
+    .stage .slide .sample .s-back svg, .stage .slide .sample .s-fwd svg { width: 30px; height: 30px; }
+    .stage .slide .sample .s-rate { min-width: 48px; height: 32px; font-size: 13px; }
+    .stage .slide .sample .bar { height: 6px; }
+    .stage .slide .sample .s-ctl { gap: 6px; }
+  }
+  .slide .sample .pp { width: 64px; height: 64px; }
+  .slide .sample .s-back, .slide .sample .s-fwd { width: 46px; height: 46px; }
+  .slide .sample .s-rate { min-width: 52px; height: 32px; }
   .bb-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bb-btn .old { color: rgba(255,255,255,0.85); text-decoration-color: #fff; opacity: .85; }
+  .bb-btn .disc s { text-decoration-thickness: 2px; text-decoration-color: #fff; }
   .stage .phone { box-shadow: 0 6px 16px rgba(20,17,13,0.18); }
-  /* większy telefon */
-  .stage { --H: calc(100svh / var(--z, 1) - 292px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); --ph: calc(max(var(--H), 400px) - 4px); --pw: min(calc(100vw - 16px), calc(var(--ph) * 0.62)); }
   @media (min-width: 900px) { .first .stage { --H: calc(100svh / var(--z, 1) - 40px); --ph: calc(var(--H) - 30px); --pw: calc(var(--ph) * 0.47 * 1.2 + 18px); } .first .hero h1 { font-size: clamp(44px, 3.8vw, 60px); } }
 </style>
 </head>
@@ -656,7 +667,7 @@
       pay.textContent = d.pay + ' ' + fmtP(PRICE[opt]) + ' ' + CUR[lang];
       document.getElementById('bb-name').textContent = d.oneT;
       document.getElementById('bb-sub').textContent = d.rec60 + ' · PL, EN, DE · ' + d.days7;
-      document.getElementById('bb-price').innerHTML = '<em class="disc">−' + DISC + '%</em><s class="old">' + fmtP(OLD_PRICE[opt]) + '</s> ' + fmtP(PRICE[opt]) + ' ' + CUR[lang];
+      document.getElementById('bb-price').innerHTML = '<em class="disc"><s>' + fmtP(OLD_PRICE[opt]) + ' ' + CUR[lang] + '</s></em>' + fmtP(PRICE[opt]) + ' ' + CUR[lang];
     }
     // zrzuty ekranu w telefonach: osobne dla każdego języka (apka-<nazwa>-en.webp / -de.webp; polskie bez dopisku)
     function shotLang(l) {
