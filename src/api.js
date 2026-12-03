@@ -5,7 +5,7 @@
 // Zwykłe zmienne (opcjonalnie): MAIL_FROM, MAIL_BCC
 import { mailFor } from './mail.js';
 
-const PRICE_GROSZE = 2900;          // 29 zł
+const PRICE_GROSZE = 2999;          // 29,99 zł
 const ACCESS_DAYS = 14;             // ważność od zakupu
 const DAY = 86400000;
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // bez 0/O/1/I

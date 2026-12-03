@@ -119,7 +119,8 @@
   .chip svg { width: 15px; height: 15px; color: var(--gold-deep); }
   .svc-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 20px; }
   .price { font-size: 15px; color: var(--ink-dim); line-height: 1.2; }
-  .price .was { color: #ff5a4f; font-weight: 700; text-decoration-thickness: 2px; }
+  .price .was { color: #ff5a4f; font-weight: 700; font-size: 13px; text-decoration-thickness: 2px; }
+  .price .off { display: inline-block; background: #ff3b30; color: #fff; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 2px 9px; margin-left: 8px; }
   .price b { display: block; font-size: 24px; color: var(--ink); font-weight: 800; letter-spacing: -0.02em; }
   .go { display: inline-flex; align-items: center; gap: 8px; background: var(--dark); color: #fff; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 999px; white-space: nowrap; }
   .go svg { width: 16px; height: 16px; }
@@ -460,7 +461,7 @@
           title: 'Audioprzewodnik KrakRoam',
           desc: 'Kraków w Twoich słuchawkach. Mapa z GPS, gotowe trasy i ponad 100 krótkich historii o zabytkach, legendach i mrocznych historiach miasta. Bez instalowania aplikacji, bez grupy, we własnym tempie.',
           chips: [['head', 'Telefon + słuchawki'], ['pin', 'Mapa z GPS'], ['clock', 'Dostęp na 14 dni']],
-          priceL: '39 zł', priceOld: 1, price: '29 zł', cta: 'Sprawdź', href: 'audio', free: ['Za darmo:', 'posłuchaj 3 nagrań'] },
+          priceL: '39,99 zł', priceOld: 1, price: '29,99 zł', cta: 'Sprawdź', href: 'audio', free: ['Za darmo:', 'posłuchaj 3 nagrań'] },
         { img: '/foto/trasa-stare-miasto-2.jpg', tag: 'Z przewodnikiem', tagGold: 1,
           title: 'Prywatna piesza wycieczka z przewodnikiem – Stare Miasto',
           desc: 'Spacer z licencjonowanym przewodnikiem tylko dla Ciebie i Twoich bliskich. Rynek, Kościół Mariacki, Droga Królewska i historie, których nie ma w książkach.',
@@ -472,7 +473,7 @@
           title: 'KrakRoam Audio Guide',
           desc: 'Kraków in your headphones. A GPS map, ready-made routes and 100+ short stories about landmarks, legends and the city’s darker stories. Nothing to install, no group, at your own pace.',
           chips: [['head', 'Phone + headphones'], ['pin', 'GPS map'], ['clock', '14-day access']],
-          priceL: '39 zł', priceOld: 1, price: '29 zł', cta: 'Check it out', href: 'audio', free: ['Free test:', 'listen to 3 recordings'] },
+          priceL: '39.99 PLN', priceOld: 1, price: '29.99 PLN', cta: 'Check it out', href: 'audio', free: ['Free test:', 'listen to 3 recordings'] },
         { img: '/foto/trasa-stare-miasto-2.jpg', tag: 'Private', tagGold: 1,
           title: 'Private Guided Tours',
           desc: 'A licensed guide just for you, your family or friends. Your pace, your questions, your Kraków.',
@@ -499,7 +500,7 @@
           title: 'KrakRoam Audioguide',
           desc: 'Krakau in deinen Kopfhörern. Eine Karte mit GPS, fertige Routen und über 100 kurze Geschichten über Sehenswürdigkeiten, Legenden und die dunklen Geschichten der Stadt. Ohne App-Installation, ohne Gruppe, in deinem eigenen Tempo.',
           chips: [['head', 'Handy + Kopfhörer'], ['pin', 'Karte mit GPS'], ['clock', '14 Tage Zugang']],
-          priceL: '39 zł', priceOld: 1, price: '29 zł', cta: 'Ansehen', href: 'audio', free: ['Gratis testen:', '3 Aufnahmen anhören'] }
+          priceL: '39,99 PLN', priceOld: 1, price: '29,99 PLN', cta: 'Ansehen', href: 'audio', free: ['Gratis testen:', '3 Aufnahmen anhören'] }
       ]
     };
 
@@ -606,7 +607,7 @@
           (s.phone ? '<img class="phone" src="' + s.phone + '" alt="" loading="lazy">' : '') +
           '<span class="tag' + (s.tagGold ? ' gold' : '') + '">' + esc(s.tag) + '</span></div>';
         var chips = (s.chips || []).map(function (c) { return '<span class="chip">' + IC[c[0]] + esc(c[1]) + '</span>'; }).join('');
-        var price = s.price ? '<div class="price">' + (s.priceOld ? '<s class="was">' + esc(s.priceL) + '</s>' : esc(s.priceL || '')) + '<b>' + esc(s.price) + '</b></div>' : '<div></div>';
+        var price = s.price ? '<div class="price">' + (s.priceOld ? '<s class="was">' + esc(s.priceL) + '</s><span class="off">−25%</span>' : esc(s.priceL || '')) + '<b>' + esc(s.price) + '</b></div>' : '<div></div>';
         var body = '<div class="svc-body"><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' +
           '<div class="chips">' + chips + '</div>';
         // karta z darmowym testem: dwa osobne linki, więc cała karta nie jest jednym <a>
