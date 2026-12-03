@@ -52,7 +52,7 @@
   /* telefon: złota poświata, odtwarzacz na dole lekko zasłania ekran */
   /* pierwszy ekran zajmuje dokładnie ekran nad paskiem „Kup”; telefon dostaje resztę miejsca pod napisem */
   .first { height: calc(100svh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 470px; display: flex; flex-direction: column; }
-  .stage { flex: 1; min-height: 340px; container-type: size; --ph: calc(100cqh - 30px); --pw: min(calc(100cqw - 76px), calc(var(--ph) * 0.64)); position: relative; margin: 8px -16px 4px; }
+  .stage { flex: 1; min-height: 340px; container-type: size; --ph: calc(100cqh - var(--pl, 92px) + 18px); --pw: min(calc(100cqw - 76px), calc(var(--ph) * 0.64)); position: relative; margin: 8px -16px 4px; }
   .stage::before { content: ""; position: absolute; left: 50%; top: 45%; width: 150%; max-width: 640px; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(242,176,30,0.30), rgba(242,176,30,0) 62%); pointer-events: none; }
   .carousel { position: relative; height: 100%; }
   .slides { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
@@ -134,6 +134,23 @@
   .offer .buy-inline { margin-top: 8px; }
   .offer .buy-inline span { color: #fff; font-size: inherit; }
 
+  /* „Co dostajesz” i „Jak to działa” w jednej karcie: punkty z ikonami i oś z numerami */
+  .get { background: linear-gradient(180deg, #fff8e6 0%, #fff 100%); border: 1px solid rgba(242,176,30,0.35); border-radius: 28px; padding: 22px 18px 20px; gap: 6px; }
+  .get h2 { font-size: 22px; }
+  .pts { list-style: none; padding: 0; margin: 4px 0 18px; }
+  .pts li { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid rgba(20,17,13,0.07); }
+  .pts li:last-child { border-bottom: 0; }
+  .pts i { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--gold); color: var(--dark); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(242,176,30,0.35); }
+  .pts i svg { width: 22px; height: 22px; }
+  .pts b, .tl b { display: block; font-size: 16px; color: var(--ink); }
+  .pts span, .tl span { display: block; color: var(--dim); font-size: 14px; line-height: 1.45; margin-top: 2px; }
+  .tl { list-style: none; padding: 0; margin: 8px 0 20px; counter-reset: st; }
+  .tl li { position: relative; padding: 0 0 18px 52px; min-height: 40px; }
+  .tl li::before { counter-increment: st; content: counter(st); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%; background: var(--dark); color: var(--gold); font-weight: 900; font-size: 16px; display: grid; place-items: center; z-index: 1; }
+  .tl li::after { content: ""; position: absolute; left: 17px; top: 34px; bottom: 0; width: 2px; background: repeating-linear-gradient(180deg, rgba(20,17,13,0.25) 0 4px, transparent 4px 8px); }
+  .tl li:last-child { padding-bottom: 0; }
+  .tl li:last-child::after { display: none; }
+  .get .buy2 { margin-top: 0; }
   .fine { text-align: center; color: var(--dim); font-size: 12px; line-height: 1.45; }
   .fine b { color: var(--ink); font-weight: 600; }
   .legal-fine { margin-top: -4px; font-size: 11.5px; }
@@ -253,37 +270,25 @@
   </div>
   </div>
 
-  <!-- drugi przycisk kupna (po przewinięciu) -->
-  <div class="buy2">
-    <div class="p2"><em class="disc">−25%</em><b><span class="p-now">29,99</span> <span class="cur">zł</span></b><s><span class="cur-old">39,99 zł</span></s></div>
-    <button type="button" class="buy-inline open-buy"><span data-i18n="buyNow"></span> <span class="bi-price" data-i18n="fromPrice"></span></button>
-    <p class="fine" data-i18n="fine3"></p>
-  </div>
-
-  <div class="sec about">
-    <div class="kick" data-i18n="kA"></div>
-    <h2><span data-i18n="aT1"></span> <em data-i18n="aT2"></em></h2>
-    <p data-i18n="aP1"></p>
-    <p data-i18n="aP2"></p>
-    <div class="pic" role="img" aria-label="Wawel"></div>
-  </div>
-
-  <div class="sec">
-    <div class="kick" data-i18n="kH"></div>
-    <div class="steps">
-      <div class="step"><div><b data-i18n="st1t"></b><span data-i18n="st1p"></span></div></div>
-      <div class="step"><div><b data-i18n="st2t"></b><span data-i18n="st2p"></span></div></div>
-      <div class="step"><div><b data-i18n="st3t"></b><span data-i18n="st3p"></span></div></div>
-    </div>
-  </div>
-
-  <div class="sec wide">
-    <div class="kick" data-i18n="kF"></div>
-    <div class="cards">
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><b data-i18n="c1t"></b><span data-i18n="c1p"></span></div>
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><b data-i18n="c2t"></b><span data-i18n="c2p"></span></div>
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><b data-i18n="c3t"></b><span data-i18n="c3p"></span></div>
-    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><b data-i18n="c4t"></b><span data-i18n="c4p"></span></div>
+  <!-- co dostajesz + jak to działa + przycisk kupna -->
+  <div class="sec get">
+    <h2 data-i18n="kF"></h2>
+    <ul class="pts">
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b data-i18n="c1t"></b><span data-i18n="c1p"></span></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></i><div><b data-i18n="c2t"></b><span data-i18n="c2p"></span></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></i><div><b data-i18n="c3t"></b><span data-i18n="c3p"></span></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></i><div><b data-i18n="c4t"></b><span data-i18n="c4p"></span></div></li>
+    </ul>
+    <h2 data-i18n="kH"></h2>
+    <ol class="tl">
+      <li><b data-i18n="st1t"></b><span data-i18n="st1p"></span></li>
+      <li><b data-i18n="st2t"></b><span data-i18n="st2p"></span></li>
+      <li><b data-i18n="st3t"></b><span data-i18n="st3p"></span></li>
+    </ol>
+    <div class="buy2">
+      <div class="p2"><em class="disc">−25%</em><b><span class="p-now">29,99</span> <span class="cur">zł</span></b><s><span class="cur-old">39,99 zł</span></s></div>
+      <button type="button" class="buy-inline open-buy"><span data-i18n="buyNow"></span> <span class="bi-price" data-i18n="fromPrice"></span></button>
+      <p class="fine" data-i18n="fine3"></p>
     </div>
   </div>
 
@@ -294,10 +299,12 @@
     </div>
   </div>
 
-  <div class="offer">
-    <b data-i18n="offerT"></b>
-    <span data-i18n="offerP"></span>
-    <button type="button" class="buy-inline open-buy"><span data-i18n="buyNow"></span> <span class="bi-price" data-i18n="fromPrice"></span></button>
+  <div class="sec about">
+    <div class="kick" data-i18n="kA"></div>
+    <h2><span data-i18n="aT1"></span> <em data-i18n="aT2"></em></h2>
+    <p data-i18n="aP1"></p>
+    <p data-i18n="aP2"></p>
+    <div class="pic" role="img" aria-label="Wawel"></div>
   </div>
 
   <nav class="legal-foot"><a data-legal="terms" href="/regulamin/" data-i18n="lTerms"></a><a data-legal="privacy" href="/prywatnosc/" data-i18n="lPrivacy"></a><a data-legal="refund" href="/zwroty/" data-i18n="lRefund"></a><a href="mailto:krakroam@gmail.com">krakroam@gmail.com</a></nav>
