@@ -43,9 +43,9 @@
   @keyframes fillbar { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
   .kick2 { color: var(--gold2); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
   .kick2 { display: none; } /* „1 / 6 · …” schowane (prośba Pektusa) */
-  .hero h1 { font-size: 26px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 900; margin-top: 0; min-height: 2.2em; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 0.28em; }
+  .hero h1 { font-size: min(29px, 7.4vw); line-height: 1.04; letter-spacing: -0.03em; font-weight: 900; margin-top: 0; height: 2.08em; align-content: center; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 0.28em; }
   .hero h1 em { font-style: normal; color: var(--gold2); }
-  .hero .sub { color: var(--dim); font-size: 14.5px; line-height: 1.4; margin: 6px auto 0; max-width: 330px; min-height: 2.8em; }
+  .hero .sub { color: var(--dim); font-size: 14.5px; line-height: 1.35; margin: 3px auto 0; max-width: 330px; min-height: 2.8em; }
   .hero h1, .hero .sub, .kick2 { transition: opacity .2s ease; }
   .hero.fade h1, .hero.fade .sub, .hero.fade .kick2 { opacity: 0; }
   .hero-cta { display: none; }
@@ -222,7 +222,7 @@
     .first { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 440px); gap: 50px; justify-content: center; align-items: center; height: auto; min-height: 0; }
     .first .stage { grid-column: 1; grid-row: 1; margin: 0; height: calc(100svh / var(--z, 1) - 90px); --pw: calc(var(--ph) * 0.5 + 14px); }
     .first .hero { grid-column: 2; grid-row: 1; text-align: left; }
-    .hero h1 { font-size: clamp(40px, 3.6vw, 56px); justify-content: flex-start; min-height: 2.2em; }
+    .hero h1 { font-size: clamp(40px, 3.6vw, 56px); justify-content: flex-start; height: auto; min-height: 2.2em; }
     .hero .sub { font-size: 18px; margin: 10px 0 0; max-width: 420px; }
     .hero-cta { display: block; margin-top: 24px; }
     .hero-cta .fine { margin-top: 10px; text-align: left; }
