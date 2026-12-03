@@ -28,6 +28,13 @@
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
+  /* zdjęcia Krakowa w tle (jak na /audio): rozjaśnione, zmieniają się płynnie przy przewijaniu */
+  html { background: var(--paper); }
+  body { background: transparent; }
+  .bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .bgfx div { position: absolute; inset: -20px; background: center/cover no-repeat; opacity: 0; transition: opacity 1.2s ease; filter: blur(1.5px) saturate(1.05); }
+  .bgfx div.on { opacity: 1; }
+  .bgfx::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251,250,247,0.80) 0%, rgba(251,250,247,0.68) 45%, rgba(251,250,247,0.82) 100%); }
   img { display: block; max-width: 100%; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -164,7 +171,7 @@
   }
 
   /* ---------- O NAS ---------- */
-  .about-sec { background: var(--paper-2); }
+  .about-sec { background: rgba(242,239,232,0.55); }
   .about { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; }
   .about-card { position: relative; background: var(--dark); border-radius: 28px; padding: 30px; color: #fff; overflow: hidden; }
   .about-card::before { content: ""; position: absolute; inset: 0; background: url('/www/img/stare-miasto.jpg') center/cover; opacity: 0.28; }
@@ -272,6 +279,7 @@
 </style>
 </head>
 <body>
+<div class="bgfx" id="bgfx" aria-hidden="true"><div class="on" data-bg="/www/img/bg-rynek.jpg"></div><div data-bg="/www/img/bg-stare-miasto.jpg"></div><div data-bg="/www/img/bg-kazimierz.jpg"></div><div data-bg="/www/img/wawel-m.jpg"></div><div data-bg="/www/img/bg-kopiec.jpg"></div></div>
 
 <header>
   <div class="wrap">
@@ -709,6 +717,20 @@
     var q = null;
     try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
     set(T[q] ? q : (T[saved] ? saved : nav));
+  })();
+</script>
+<script>
+  // tło: zdjęcia ładujemy od razu po wczytaniu strony, a przy przewijaniu płynnie zmieniamy
+  (function () {
+    var bgs = document.querySelectorAll('#bgfx div'), on = 0;
+    function load() { bgs.forEach(function (d) { d.style.backgroundImage = "url('" + d.dataset.bg + "')"; }); }
+    if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+    function tick() {
+      var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      var i = Math.max(0, Math.min(bgs.length - 1, Math.floor(Math.max(0, scrollY) / max * bgs.length)));
+      if (i !== on) { on = i; bgs.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
+    }
+    window.addEventListener('scroll', tick, { passive: true });
   })();
 </script>
 </body>
