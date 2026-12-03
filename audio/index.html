@@ -218,7 +218,7 @@
   .first .hero h1 em { color: #9c7426; }
   .first .hero .sub { color: #6f685c; font-size: 13.5px; min-height: 2.6em; margin-top: 4px; }
   .first .hero-cta { display: none; }
-  .stage { --H: calc(100svh / var(--z, 1) - 292px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); width: 100%; height: max(var(--H), 400px); position: relative; margin-top: 6px; --ph: calc(max(var(--H), 400px) - 60px); --pw: min(calc(100vw - 24px), calc(var(--ph) * 0.6)); }
+  .stage { --H: calc(100svh / var(--z, 1) - 304px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); width: 100%; height: max(var(--H), 400px); position: relative; margin-top: 6px; --ph: calc(max(var(--H), 400px) - 60px); --pw: min(calc(100vw - 24px), calc(var(--ph) * 0.6)); }
   .stage .carousel { margin: 0; height: 100%; }
   .stage .slides { height: 100%; padding: 0; -webkit-mask-image: none; mask-image: none; }
   .stage .slide { position: relative; height: 100%; justify-content: flex-start; gap: 0; }
@@ -273,7 +273,7 @@
   html { background: #fff; }
   body { color: #1b1a17; background: #fff; }
   .bgfx { display: none; }
-  .first { background: #fff; }
+  .first { background: #fff; padding-top: calc(62px + env(safe-area-inset-top)); }
   :root { --dim: #6f685c; --line: rgba(20,17,13,0.12); }
   .sub { color: var(--dim); }
   .first .hero h1 { font-size: 27px; min-height: 2.24em; }
@@ -315,6 +315,11 @@
   .lang-btn { color: #1b1a17; }
   .lang-btn.on { color: #9c7426; }
   .shade { background: rgba(20,17,13,0.45); }
+  /* góra: logo (powrót na główną) po lewej, język po prawej */
+  .top { left: 12px; right: 12px; justify-content: space-between; }
+  .top .brand { display: flex; color: #1b1a17; font-size: 17px; background: rgba(255,255,255,0.9); border-radius: 12px; padding: 3px 10px 3px 3px; }
+  .top .brand img { width: 38px; height: 38px; }
+  .langs { left: auto; right: 0; }
   /* większe przyciski odtwarzacza (łatwiej trafić palcem) */
   @media (max-width: 899px) {
     .stage .slide .sample .pp { width: 54px; height: 54px; }
@@ -338,7 +343,7 @@
 <div class="bgfx" id="bgfx" aria-hidden="true"><div class="on" style="background-image:url('/www/img/wawel-m.jpg')"></div><div data-bg="/www/img/bg-rynek.jpg"></div><div data-bg="/www/img/bg-stare-miasto.jpg"></div><div data-bg="/www/img/bg-kazimierz.jpg"></div><div data-bg="/www/img/bg-kopiec.jpg"></div></div>
 <div class="page">
   <div class="top">
-    <a class="brand" href="/"><img src="/icon-192.png" alt="">KrakRoam</a>
+    <a class="brand" href="https://krakroam.pl/"><img src="/icon-192.png" alt="">KrakRoam</a>
     <div class="top-r"><a class="home" href="https://krakroam.pl/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="home"></span></a>
     <button type="button" class="flag" id="flag" aria-label="Language" aria-expanded="false"></button></div>
     <div class="langs" id="langs"></div>
