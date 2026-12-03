@@ -53,7 +53,7 @@
   /* telefon: złota poświata, odtwarzacz na dole lekko zasłania ekran */
   /* pierwszy ekran zajmuje dokładnie ekran nad paskiem „Kup”; telefon dostaje resztę miejsca pod napisem */
   .first { height: calc(100svh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 470px; display: flex; flex-direction: column; }
-  .stage { flex: 1; min-height: 340px; container-type: size; --ph: calc(100cqh - var(--pl, 92px) + 18px); --pw: min(calc(100cqw - 76px), calc(var(--ph) * 0.64)); position: relative; margin: 8px -16px 4px; }
+  .stage { flex: 1; min-height: 340px; container-type: size; --ph0: calc(100cqh - var(--pl, 92px) + 18px); --pw: min(calc((var(--ph0) - 14px) * 0.4698 + 14px), calc(100cqw - 76px)); --ph: calc((var(--pw) - 14px) / 0.4698 + 14px); position: relative; margin: 8px -16px 4px; }
   .stage::before { content: ""; position: absolute; left: 50%; top: 45%; width: 150%; max-width: 640px; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(242,176,30,0.30), rgba(242,176,30,0) 62%); pointer-events: none; }
   .carousel { position: relative; height: 100%; }
   .slides { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
@@ -70,7 +70,7 @@
   .arrow.next { right: max(4px, calc(50% - var(--pw) / 2 - 58px)); }
 
   /* odtwarzacz próbki (żółty): wisi na dole telefonu i lekko na niego zachodzi */
-  .sample { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 3; width: min(max(calc(var(--pw) + 70px), 330px), calc(100vw - 20px)); display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px 8px 10px; border-radius: 20px; background: var(--gold); color: var(--dark); box-shadow: 0 14px 30px rgba(20,17,13,0.3); }
+  .sample { position: absolute; left: 50%; top: calc(var(--ph) - 18px); transform: translateX(-50%); z-index: 3; width: min(max(calc(var(--pw) + 70px), 330px), calc(100vw - 20px)); display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px 8px 10px; border-radius: 20px; background: var(--gold); color: var(--dark); box-shadow: 0 14px 30px rgba(20,17,13,0.3); }
   .sample button { border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; }
   .sample .s-main { flex: 1; min-width: 0; }
   .sample .txt { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
@@ -220,7 +220,7 @@
   @media (min-width: 900px) {
     .page { max-width: 1080px; padding-bottom: 40px; gap: 34px; }
     .first { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 440px); gap: 50px; justify-content: center; align-items: center; height: auto; min-height: 0; }
-    .first .stage { grid-column: 1; grid-row: 1; margin: 0; height: calc(100svh / var(--z, 1) - 90px); --pw: calc(var(--ph) * 0.5 + 14px); }
+    .first .stage { grid-column: 1; grid-row: 1; margin: 0; height: calc(100svh / var(--z, 1) - 90px); --pw: calc((var(--ph0) - 14px) * 0.4698 + 14px); }
     .first .hero { grid-column: 2; grid-row: 1; text-align: left; }
     .hero h1 { font-size: clamp(40px, 3.6vw, 56px); justify-content: flex-start; height: auto; min-height: 2.2em; }
     .hero .sub { font-size: 18px; margin: 10px 0 0; max-width: 420px; }
