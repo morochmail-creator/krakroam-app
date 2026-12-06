@@ -1697,6 +1697,17 @@
   .no-audio-note {
     font-size: 12.5px; color: var(--ink-dim); margin-top: 10px; text-align: center;
   }
+  /* znacznik START trasy: tabliczka pod pinezką punktu startowego (albo pod grupą, w której ten punkt jest);
+     widoczna tylko, gdy na mapie jest linia trasy (klasa .route-on na #map) */
+  .rs-tag { display: none; position: absolute; top: 59px; left: 50%; transform: translateX(-50%); z-index: 2; align-items: center; gap: 7px; background: #14110d; color: #f2b83d; border: 1.5px solid #f2b83d; border-radius: 999px; padding: 3px 11px 3px 3px; font: 900 12px/1 'Inter', -apple-system, sans-serif; letter-spacing: 0.08em; box-shadow: 0 3px 9px rgba(20,17,13,0.45); white-space: nowrap; pointer-events: none; isolation: isolate; }
+  .route-on .rs-tag { display: inline-flex; }
+  .route-on .leaflet-marker-icon:has(.rs-tag) { z-index: 100000 !important; } /* pinezka/grupa ze STARTEM zawsze na wierzchu, żeby inne jej nie zasłaniały */
+  #map.zoom-far .rs-tag { top: 77px; } /* przy oddaleniu pinezka to kółko środkiem na punkcie (41–73 px) */
+  .rs-tag .rs-dot { position: relative; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: #16a34a; border: 2px solid #fff; display: grid; place-items: center; }
+  .rs-tag .rs-dot svg { width: 12px; height: 12px; margin-left: 2px; }
+  .rs-tag .rs-glow { position: absolute; inset: -9px; z-index: -1; border-radius: 50%; background: rgba(22,163,74,0.5); animation: rsPulse 1.8s ease-out infinite; }
+  @keyframes rsPulse { 0% { transform: scale(0.55); opacity: 0.9; } 100% { transform: scale(1.15); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .rs-tag .rs-glow { animation: none; } }
 </style>
 </head>
 <body>
@@ -4852,6 +4863,18 @@ function pointPinPhoto(p) {
 }
 // bez zdjęcia: kremowe kółko z ikoną zabytku (wygląda jak reszta pinezek, a nie jak pusta złota kula)
 // punkt dodatkowy = ta sama pinezka, tylko mniejsza i z białą (nie złotą) ramką
+// (2026-12-06) START trasy: główny punkt najbliżej początku linii trasy (do 60 m). Tabliczka jest częścią
+// pinezki, więc przy zoomie jedzie razem z nią (także gdy punkt siedzi w grupie „+N”) i nic jej nie zasłania.
+let startPointId = null;
+if (ROUTE_LINE.length > 1) {
+  let best = 60;
+  POINTS.forEach(p => {
+    if (p.type !== 'main') return;
+    const d = L.latLng(p.lat, p.lng).distanceTo(ROUTE_LINE[0]);
+    if (d < best) { best = d; startPointId = p.id; }
+  });
+}
+const START_TAG = '<b class="rs-tag"><span class="rs-dot"><span class="rs-glow"></span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></span>START</b>';
 function pinHtml(p, extra, cls) {
   const kind = p.type === 'main' ? 'main' : 'extra';
   const photo = pointPinPhoto(p);
@@ -4877,7 +4900,8 @@ function clusterIcon(cluster) {
   const pool = mains.length ? mains : kids;
   const first = pool.reduce((a, m) => pointOrder[m.options.pointId] < pointOrder[a.options.pointId] ? m : a);
   const p = POINTS[pointOrder[first.options.pointId]];
-  return makePinIcon(p, `<div class="pin-count">+${count - 1}</div>`, 'pin-group');
+  const start = startPointId && kids.some(m => m.options.pointId === startPointId) ? START_TAG : '';
+  return makePinIcon(p, `<div class="pin-count">+${count - 1}</div>` + start, 'pin-group');
 }
 
 // Płynne pojawianie się i znikanie punktów (pinezek i grup) przy zoomie: nowy punkt "wyrasta" z miejsca,
@@ -5008,8 +5032,9 @@ function pointIsDone(p) {
 }
 let doneIds = POINTS.filter(pointIsDone).map(p => p.id); // zaliczone punkty (główne i dodatkowe)
 POINTS.forEach(p => {
-  const icon = makePinIcon(p);
-  const marker = L.marker([p.lat, p.lng], { icon, pointType: p.type, pointId: p.id, zIndexOffset: p.type === 'main' ? 100 : 0 });
+  const isStart = p.id === startPointId;
+  const icon = makePinIcon(p, isStart ? START_TAG : '');
+  const marker = L.marker([p.lat, p.lng], { icon, pointType: p.type, pointId: p.id, zIndexOffset: isStart ? 300 : p.type === 'main' ? 100 : 0 });
 
   marker.on('click', () => {
     sfx.play('point');
@@ -5083,11 +5108,41 @@ if (ROUTE_LINE.length > 1) {
   // trasa to złote KROPKI z ciemną obwódką (czytelne na każdym tle), a linia GPS do celu jest ciągła, niebieska i leży na wierzchu —
   // dzięki temu nigdy się nie zlewają, nawet gdy biegną tą samą ulicą;
   // interactive: false, żeby linia nigdy nie przechwytywała stuknięć przeznaczonych dla punktów
+  // (2026-12-06) linia CIĄGŁA, a co ~70 px ekranu złota strzałka „›” w tym samym stylu (pokazuje kierunek trasy)
   const routeStyle = { lineCap: 'round', lineJoin: 'round', interactive: false };
+  const arrowOutline = L.polyline([], { ...routeStyle, color: '#14110d', weight: 10, opacity: 0.6 });
+  const arrowGold = L.polyline([], { ...routeStyle, color: '#f2b83d', weight: 6, opacity: 1 });
+  // strzałki liczymy w pikselach dla bieżącego zoomu, żeby zawsze miały ten sam rozmiar i odstęp na ekranie
+  function routeArrowLatLngs() {
+    const z = map.getZoom(), pts = ROUTE_LINE.map(ll => map.project(ll, z));
+    const STEP = 70, out = [];
+    let next = 40, acc = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], seg = a.distanceTo(b);
+      if (!seg) continue;
+      const ux = (b.x - a.x) / seg, uy = (b.y - a.y) / seg;
+      while (next <= acc + seg) {
+        const t = next - acc, cx = a.x + ux * t, cy = a.y + uy * t;
+        const tip = L.point(cx + ux * 4, cy + uy * 4);
+        const w1 = L.point(cx - ux * 6 - uy * 7, cy - uy * 6 + ux * 7);
+        const w2 = L.point(cx - ux * 6 + uy * 7, cy - uy * 6 - ux * 7);
+        out.push([w1, tip, w2].map(q => map.unproject(q, z)));
+        next += STEP;
+      }
+      acc += seg;
+    }
+    return out;
+  }
+  function updateRouteArrows() { const ll = routeArrowLatLngs(); arrowOutline.setLatLngs(ll); arrowGold.setLatLngs(ll); }
+  map.on('zoomend', updateRouteArrows);
   routeLinePath = L.featureGroup([
-    L.polyline(ROUTE_LINE, { ...routeStyle, color: '#14110d', weight: 10, opacity: 0.6, dashArray: '1 12' }),
-    L.polyline(ROUTE_LINE, { ...routeStyle, color: '#f2b83d', weight: 6, opacity: 1, dashArray: '1 12' })
+    L.polyline(ROUTE_LINE, { ...routeStyle, color: '#14110d', weight: 10, opacity: 0.6 }),
+    L.polyline(ROUTE_LINE, { ...routeStyle, color: '#f2b83d', weight: 6, opacity: 1 }),
+    arrowOutline, arrowGold
   ]); // NIE dodajemy jej do mapy tutaj — pojawia się dopiero po wyborze "Stare Miasto" w menu
+  // tabliczka START pod pinezką startu widoczna tylko razem z linią trasy
+  routeLinePath.on('add', () => { updateRouteArrows(); map.getContainer().classList.add('route-on'); });
+  routeLinePath.on('remove', () => map.getContainer().classList.remove('route-on'));
 }
 
 /* ============================================================
