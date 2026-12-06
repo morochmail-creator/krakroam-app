@@ -58,7 +58,7 @@
 
   /* telefon: złota poświata, odtwarzacz na dole lekko zasłania ekran */
   /* pierwszy ekran zajmuje dokładnie ekran nad paskiem „Kup”; telefon dostaje resztę miejsca pod napisem */
-  .first { height: calc(100svh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 470px; display: flex; flex-direction: column; }
+  .first { height: calc(var(--vh, 100svh) - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 470px; display: flex; flex-direction: column; }
   .stage { flex: 1; min-height: 340px; container-type: size; --ph0: calc(100cqh - var(--pl, 92px) + 18px); --pw: min(calc((var(--ph0) - 14px) * 0.4698 + 14px), calc(100cqw - 76px)); --ph: calc((var(--pw) - 14px) / 0.4698 + 14px); position: relative; margin: 8px -16px 4px; }
   .stage::before { content: ""; position: absolute; left: 50%; top: 45%; width: 150%; max-width: 640px; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(242,176,30,0.30), rgba(242,176,30,0) 62%); pointer-events: none; }
   .carousel { position: relative; height: 100%; }
@@ -90,14 +90,14 @@
   .sample .cur, .sample .dur { width: 30px; }
   .sample .dur { text-align: right; }
   .sample .s-ctl { display: flex; align-items: center; gap: 4px; }
-  .sample .s-back, .sample .s-fwd { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; }
-  .sample .s-back svg, .sample .s-fwd svg { width: 27px; height: 27px; }
+  .sample .s-back, .sample .s-fwd { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; }
+  .sample .s-back svg, .sample .s-fwd svg { width: 32px; height: 32px; }
   .sample .s-back:active, .sample .s-fwd:active { background: rgba(20,17,13,0.1); }
-  .sample .s-rate { min-width: 44px; height: 28px; padding: 0 6px; border-radius: 999px; border: 1px solid rgba(20,17,13,0.45); color: var(--dark); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sample .s-rate { min-width: 52px; height: 34px; padding: 0 8px; border-width: 1.5px !important; border-radius: 999px; border: 1px solid rgba(20,17,13,0.45); color: var(--dark); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .sample .s-rate.on { border-color: var(--dark); background: rgba(20,17,13,0.12); }
-  .sample .pp { width: 54px; height: 54px; flex: none; border-radius: 50%; background: var(--dark); color: var(--gold); display: grid; place-items: center; transition: transform .12s; }
+  .sample .pp { width: 60px; height: 60px; flex: none; border-radius: 50%; background: var(--dark); color: var(--gold); display: grid; place-items: center; transition: transform .12s; }
   .sample .pp:active { transform: scale(0.93); }
-  .sample .pp svg { width: 22px; height: 22px; }
+  .sample .pp svg { width: 25px; height: 25px; }
   .sample .i-pause, .sample.playing .i-play { display: none; }
   .sample.playing .i-pause { display: block; }
   .sample.unavail { opacity: .55; pointer-events: none; }
@@ -226,7 +226,7 @@
   @media (min-width: 900px) {
     .page { max-width: 1080px; padding-bottom: 40px; gap: 34px; }
     .first { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 440px); gap: 50px; justify-content: center; align-items: center; height: auto; min-height: 0; }
-    .first .stage { grid-column: 1; grid-row: 1; margin: 0; height: calc(100svh / var(--z, 1) - 90px); --pw: calc((var(--ph0) - 14px) * 0.4698 + 14px); }
+    .first .stage { grid-column: 1; grid-row: 1; margin: 0; height: calc(var(--vh, 100svh) / var(--z, 1) - 90px); --pw: calc((var(--ph0) - 14px) * 0.4698 + 14px); }
     .first .hero { grid-column: 2; grid-row: 1; text-align: left; }
     .hero h1 { font-size: clamp(40px, 3.6vw, 56px); justify-content: flex-start; height: auto; min-height: 2.2em; }
     .hero .sub { font-size: 18px; margin: 10px 0 0; max-width: 420px; }
@@ -245,6 +245,15 @@
 </style>
 </head>
 <body>
+<script>
+  // telefon i odtwarzacz nie zmieniają rozmiaru przy przewijaniu: wysokość ekranu zapamiętujemy raz
+  // (pasek adresu w przeglądarce chowa się przy przewijaniu i zmieniał wysokość) — liczymy od nowa tylko przy obrocie
+  (function () {
+    var lastW = 0;
+    function fix() { if (innerWidth === lastW) return; lastW = innerWidth; document.documentElement.style.setProperty('--vh', innerHeight + 'px'); }
+    fix(); addEventListener('resize', fix); addEventListener('orientationchange', function () { lastW = 0; setTimeout(fix, 300); });
+  })();
+</script>
 <div class="bgfx" id="bgfx" aria-hidden="true"><div class="on" style="background-image:url('/www/img/wawel-m.jpg')"></div><div data-bg="/www/img/bg-rynek.jpg"></div><div data-bg="/www/img/bg-stare-miasto.jpg"></div><div data-bg="/www/img/bg-kazimierz.jpg"></div><div data-bg="/www/img/bg-kopiec.jpg"></div></div>
 <div class="page">
   <div class="top">
