@@ -754,6 +754,50 @@
     })();
 
     var players = [], sampleBtns = [];
+    // muzyka w tle pod próbkami (te same utwory co w apce, folder /muzyka): każda próbka ma swój utwór,
+    // gra cicho tylko razem z lektorem, stoi w tym samym miejscu (przewijanie, pauza, tempo), wycisza się na końcu
+    var MUSIC = ['vivaldi-wiosna', 'chopin-nokturn-es', 'mozart-eine-kleine-nachtmusik'], MUSIC_LEVEL = 0.5;
+    var musicEl = new Audio(); musicEl.preload = 'none';
+    var mCtx = null, mGain = null, mVol = 0, mRamp = null, mStopT = null, mOwner = null;
+    // iPhone ignoruje element.volume, więc głośność muzyki idzie przez Web Audio (lektor gra normalnie, na pełnej głośności)
+    function mInitCtx() {
+      if (mGain) { if (mCtx.state !== 'running') try { mCtx.resume(); } catch (e) {} return; }
+      try {
+        var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+        mCtx = new C(); var src = mCtx.createMediaElementSource(musicEl);
+        mGain = mCtx.createGain(); mGain.gain.value = mVol; src.connect(mGain); mGain.connect(mCtx.destination);
+        if (mCtx.state !== 'running') mCtx.resume();
+      } catch (e) { mGain = null; }
+    }
+    function mSetVol(v) { mVol = v; if (mGain) mGain.gain.value = v; else try { musicEl.volume = v; } catch (e) {} }
+    function mFade(to, ms, done) {
+      clearInterval(mRamp); var from = mVol, t0 = Date.now();
+      mRamp = setInterval(function () { var k = Math.min(1, (Date.now() - t0) / ms); mSetVol(from + (to - from) * k); if (k >= 1) { clearInterval(mRamp); if (done) done(); } }, 50);
+    }
+    function mAlign(au, force) {
+      if (mOwner !== au) return;
+      musicEl.playbackRate = au.playbackRate || 1;
+      if (musicEl.readyState < 1) return;
+      var t = au.currentTime || 0;
+      if (t >= (musicEl.duration || 0) - 0.05) return; // nagranie dłuższe niż utwór: muzyka już się skończyła
+      if (force || Math.abs(musicEl.currentTime - t) > 0.6) try { musicEl.currentTime = t; } catch (e) {}
+    }
+    // wołane w kliknięciu „play” (iPhone pozwala włączyć dźwięk tylko wtedy)
+    function musicStart(au, i) {
+      clearTimeout(mStopT); mInitCtx();
+      var url = '/muzyka/' + MUSIC[i % MUSIC.length] + '.mp3';
+      if (musicEl.getAttribute('src') !== url) { musicEl.pause(); mSetVol(0); musicEl.src = url; musicEl.load(); }
+      mOwner = au;
+      if (musicEl.readyState < 1) musicEl.addEventListener('loadedmetadata', function () { mAlign(au, true); }, { once: true }); else mAlign(au, true);
+      if (musicEl.paused) { mSetVol(0); var p = musicEl.play(); if (p && p.catch) p.catch(function () {}); }
+      mFade(MUSIC_LEVEL, 1500);
+    }
+    function musicStop(au, now) {
+      if (mOwner !== au) return;
+      clearTimeout(mStopT);
+      if (now) { clearInterval(mRamp); mSetVol(0); musicEl.pause(); return; }
+      mStopT = setTimeout(function () { if (mOwner === au && !au.paused) return; mFade(0, 600, function () { musicEl.pause(); }); }, 150);
+    }
     function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
     // próbki: po polsku grają polskie nagrania (audio/pl/), po angielsku i niemiecku angielskie (audio/en/) — niemieckich nagrań jeszcze nie ma
     window.sampleLang = function (l) {
@@ -776,28 +820,37 @@
       var au = new Audio(); au.preload = 'metadata'; au.src = btn.dataset.src; players.push(au); sampleBtns.push(btn);
       var fill = btn.querySelector('.fill'), bar = btn.querySelector('.bar'), cur = btn.querySelector('.cur'), dur = btn.querySelector('.dur'), dragging = false;
       var RATES = [1, 1.25, 1.5, 0.75], rateI = 0, rateBtn = btn.querySelector('.s-rate');
-      function toggle() { if (au.paused) { players.forEach(function (o) { if (o !== au) o.pause(); }); au.play(); } else au.pause(); }
+      var idx = players.length - 1;
+      function toggle() { if (au.paused) { players.forEach(function (o) { if (o !== au) o.pause(); }); au.play(); musicStart(au, idx); } else au.pause(); }
       function skip(d) { stopAuto(); if (!au.duration) return; au.currentTime = Math.max(0, Math.min(au.duration - 0.2, au.currentTime + d)); }
       btn.querySelector('.pp').addEventListener('click', function () { stopAuto(); toggle(); });
       btn.querySelector('.s-back').addEventListener('click', function () { skip(-10); });
       btn.querySelector('.s-fwd').addEventListener('click', function () { skip(10); });
       // prędkość: 1x → 1,25x → 1,5x → 0,75x → 1x
       rateBtn.addEventListener('click', function () {
-        stopAuto(); rateI = (rateI + 1) % RATES.length; au.playbackRate = au.defaultPlaybackRate = RATES[rateI];
+        stopAuto(); rateI = (rateI + 1) % RATES.length; au.playbackRate = au.defaultPlaybackRate = RATES[rateI]; if (mOwner === au) musicEl.playbackRate = RATES[rateI];
         rateBtn.textContent = (lang === 'en' ? String(RATES[rateI]) : String(RATES[rateI]).replace('.', ',')) + 'x';
         rateBtn.classList.toggle('on', rateI !== 0);
       });
       // przy dotknięciu odtwarzacza karuzela nie przewija się palcem
       btn.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
       au.addEventListener('play', function () { btn.classList.add('playing'); stopAuto(); });
-      au.addEventListener('pause', function () { btn.classList.remove('playing'); });
+      au.addEventListener('pause', function () { btn.classList.remove('playing'); musicStop(au); });
+      au.addEventListener('playing', function () { if (mOwner === au && musicEl.paused) musicStart(au, idx); });
+      au.addEventListener('seeked', function () { mAlign(au, true); });
+      au.addEventListener('emptied', function () { musicStop(au, true); });
       au.addEventListener('loadedmetadata', function () { dur.textContent = fmt(au.duration); });
       au.addEventListener('timeupdate', function () {
+        if (mOwner === au && !musicEl.paused) {
+          mAlign(au, false);
+          var rem = au.duration - au.currentTime; // ostatnie 3,5 s: muzyka cichnie razem z końcem nagrania
+          if (isFinite(rem) && rem < 3.5) { clearInterval(mRamp); mSetVol(MUSIC_LEVEL * Math.max(0, rem) / 3.5); }
+        }
         if (dragging) return;
         cur.textContent = fmt(au.currentTime);
         fill.style.width = au.duration ? (au.currentTime / au.duration * 100) + '%' : '0';
       });
-      au.addEventListener('ended', function () { au.currentTime = 0; });
+      au.addEventListener('ended', function () { musicStop(au, true); au.currentTime = 0; });
       au.addEventListener('ratechange', function () { if (au.playbackRate !== RATES[rateI]) au.playbackRate = RATES[rateI]; }); // load() przy zmianie języka zeruje prędkość
       // suwak: stuknięcie albo przeciągnięcie palcem przewija nagranie
       function seek(e, commit) {
