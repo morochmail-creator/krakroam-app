@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* ===== /audio: jasny motyw, prezentacja jak „relacje” (paski u góry), telefon z odtwarzaczem, przyklejony pasek „Kup” ===== */
-  :root { --dark: #14110d; --ink: #1b1a17; --gold: #f2b01e; --gold2: #c58a0b; --green: #1fb85a; --dim: #6f685c; --line: rgba(20,17,13,0.12); --soft: #faf6ec; }
+  /* ===== /audio: CZARNY motyw (od 2026-12-10; poprawki kolorów w bloku „czarny motyw” na końcu stylów), prezentacja jak „relacje” (paski u góry), telefon z odtwarzaczem, przyklejony pasek „Kup” ===== */
+  :root { --dark: #14110d; --ink: #f4efe4; --gold: #f2b01e; --gold2: #f5be3d; --green: #1fb85a; --dim: #b3aa99; --line: rgba(255,255,255,0.12); --soft: #1d1a15; --bg: #0e0c09; color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; background: #fff; }
   body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
@@ -243,6 +243,35 @@
   @media (min-width: 1280px) and (min-height: 680px) { html { zoom: 1.1; --z: 1.1; } .sheet { max-height: calc(92vh / 1.1); } }
   @media (min-width: 1600px) and (min-height: 820px) { html { zoom: 1.2; --z: 1.2; } .sheet { max-height: calc(92vh / 1.2); } }
   @media (min-width: 2200px) and (min-height: 1100px) { html { zoom: 1.5; --z: 1.5; } .sheet { max-height: calc(92vh / 1.5); } }
+  /* ===== czarny motyw (2026-12-10): nadpisuje jasne kolory z reguł wyżej. Żółty odtwarzacz zostaje żółty z ciemnym tekstem ===== */
+  html, body { background: var(--bg); }
+  .bgfx::after { background: linear-gradient(180deg, rgba(14,12,9,0.84) 0%, rgba(14,12,9,0.70) 45%, rgba(14,12,9,0.86) 100%); }
+  .flag { background: rgba(255,255,255,0.12); }
+  .langs { background: #1d1a15; box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
+  .lang-btn.on { color: var(--gold); }
+  .bars button::before { background-color: rgba(255,255,255,0.18); }
+  .phone { box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 22px 50px rgba(0,0,0,0.5); }
+  .arrow { background: #2a261f; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
+  .kick { color: var(--gold); }
+  .about p { color: #cfc6b5; }
+  .about .pic { box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+  .step, .card, .rlist div { border-color: rgba(255,255,255,0.08); }
+  .pts li { border-bottom-color: rgba(255,255,255,0.08); }
+  .tl li::before { background: #2a261f; border: 1.5px solid rgba(242,176,30,0.6); }
+  .tl li::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,0.25) 0 4px, transparent 4px 8px); }
+  .offer { background: #241c0e; }
+  .get { background: linear-gradient(180deg, #241c0e 0%, #16130e 100%); }
+  .get .buy2 { background: #1d1a15; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+  .buybar { background: rgba(20,17,13,0.96); box-shadow: 0 -8px 30px rgba(0,0,0,0.5); }
+  .sheet { background: #17140f; }
+  .shade { background: rgba(0,0,0,0.6); }
+  .x { background: rgba(255,255,255,0.1); }
+  .opt.on { background: #241c0e; }
+  .radio { border-color: rgba(255,255,255,0.35); }
+  .price .old { text-decoration-color: rgba(255,255,255,0.6); }
+  .desc, .warn { color: #b9b09f; }
+  .email::placeholder { color: rgba(255,255,255,0.4); }
+  .toast { background: #2a261f; border: 1px solid rgba(255,255,255,0.12); }
 </style>
 </head>
 <body>
