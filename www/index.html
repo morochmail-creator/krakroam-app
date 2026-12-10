@@ -31,8 +31,9 @@
   /* zdjęcia Krakowa w tle (jak na /audio): rozjaśnione, zmieniają się płynnie przy przewijaniu */
   html { background: var(--paper); }
   body { background: transparent; }
-  .bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .bgfx div { position: absolute; inset: -20px; background: center/cover no-repeat; opacity: 0; transition: opacity 1.2s ease; filter: blur(1.5px) saturate(1.05); }
+  /* stała wysokość (lvh): gdy na telefonie chowa się pasek adresu, zdjęcie się nie przybliża */
+  .bgfx { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; overflow: hidden; transform: translateZ(0); }
+  .bgfx div { position: absolute; inset: -20px; background: center/cover no-repeat; opacity: 0; transition: opacity 1.2s ease; filter: blur(1.5px) saturate(1.05); will-change: opacity; transform: translateZ(0); }
   .bgfx div.on { opacity: 1; }
   .bgfx::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251,250,247,0.80) 0%, rgba(251,250,247,0.68) 45%, rgba(251,250,247,0.82) 100%); }
   img { display: block; max-width: 100%; }

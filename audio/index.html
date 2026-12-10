@@ -19,8 +19,9 @@
   body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
   /* zdjęcia Krakowa w tle: rozjaśnione, zmieniają się płynnie przy przewijaniu (JS bgScroll) */
   body { background: transparent; }
-  .bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .bgfx div { position: absolute; inset: -20px; background: center/cover no-repeat; opacity: 0; transition: opacity 1.2s ease; filter: blur(1.5px) saturate(1.05); }
+  /* stała wysokość (największy ekran, lvh): gdy na telefonie chowa się pasek adresu, zdjęcie się nie przybliża */
+  .bgfx { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; overflow: hidden; transform: translateZ(0); }
+  .bgfx div { position: absolute; inset: -20px; background: center/cover no-repeat; opacity: 0; transition: opacity 1.2s ease; filter: blur(1.5px) saturate(1.05); will-change: opacity; transform: translateZ(0); }
   .bgfx div.on { opacity: 1; }
   .bgfx::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.66) 45%, rgba(255,255,255,0.80) 100%); }
   .page { max-width: 460px; margin: 0 auto; padding: 0 16px calc(120px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 22px; }
