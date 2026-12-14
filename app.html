@@ -8231,6 +8231,7 @@ function getAudioCtx() {
 }
 function setVolume(v) {
   volumeLevel = v;
+  try { musicApplyVol(); } catch (_) {}
   if (nativeVolume) { audioEl.volume = v; return; }
   if (!gainNode) {
     try {
@@ -8461,12 +8462,17 @@ function musicSetVol(v) {
         musicGain = ctx.createGain();
         src.connect(musicGain); musicGain.connect(ctx.destination);
       }
-      musicGain.gain.value = v;
+      musicGain.gain.value = v * volumeLevel; // suwak głośności ścisza też muzykę
       if (audioCtx.state !== 'running') audioCtx.resume();
       return;
     } catch (_) {}
   }
-  try { musicEl.volume = v; } catch (_) {}
+  try { musicEl.volume = v * volumeLevel; } catch (_) {}
+}
+// po ruszeniu suwaka głośności: muzyka ścisza się razem z lektorem (bez tworzenia nowych węzłów audio)
+function musicApplyVol() {
+  if (musicGain) musicGain.gain.value = musicVol * volumeLevel;
+  else if (nativeVolume) musicEl.volume = musicVol * volumeLevel;
 }
 function musicFadeTo(target, ms, done) {
   clearInterval(musicRamp);
