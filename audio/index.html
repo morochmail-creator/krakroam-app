@@ -761,6 +761,8 @@
     var mCtx = null, mGain = null, mVol = 0, mRamp = null, mStopT = null, mOwner = null;
     // iPhone ignoruje element.volume, więc głośność muzyki idzie przez Web Audio (lektor gra normalnie, na pełnej głośności)
     function mInitCtx() {
+      // iPhone w trybie cichym wycisza Web Audio (muzykę), a lektora nie; „playback” każe grać jak odtwarzacz
+      try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
       if (mGain) { if (mCtx.state !== 'running') try { mCtx.resume(); } catch (e) {} return; }
       try {
         var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
